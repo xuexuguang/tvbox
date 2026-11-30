@@ -3863,20 +3863,6 @@
       }
     },
     {
-      "key": "急救教学",
-      "name": "[62ms|潇洒] 急救 • 教学",
-      "type": 3,
-      "api": "csp_FirstAid",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 3.8
-      },
-      "gridview": "0-0-4.1"
-    },
-    {
       "key": "养生堂",
       "name": "[62ms|潇洒] 养生 • 知识",
       "type": 3,
@@ -5204,20 +5190,6 @@
       "api": "./cat/ubestkid_open.js"
     },
     {
-      "key": "dr_兔小贝",
-      "name": "[165ms|我] 儿童┃启蒙",
-      "type": 3,
-      "api": "https://ghp.ci/raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
-      "ext": "https://ghp.ci/raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/%E5%85%94%E5%B0%8F%E8%B4%9D.js",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0
-    },
-    {
       "key": "py_porn",
       "name": "[165ms|https://clun.top/fun.json] 肉视频[py]",
       "type": 3,
@@ -6115,19 +6087,6 @@
       "changeable": 0,
       "style": {
         "type": "list"
-      }
-    },
-    {
-      "key": "Aid",
-      "name": "[170ms|饭太硬] 🚑急救┃教学",
-      "type": 3,
-      "api": "csp_FirstAidGuard",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 3.8
       }
     },
     {
@@ -8528,12 +8487,6 @@
       "api": "https://catbox.n13.club/t9/bili.php?id=哔哩套餐1"
     },
     {
-      "key": "T4-软件教程",
-      "name": "[355ms|00000] B站-软件教程(T4)",
-      "type": 4,
-      "api": "https://catbox.n13.club/t9/bili.php?id=软件教程"
-    },
-    {
       "key": "T4-合集",
       "name": "[355ms|00000] B站-合集(T4)",
       "type": 4,
@@ -10529,13 +10482,6 @@
       "ext": "https://staraugust123456.oss-cn-hangzhou.aliyuncs.com/2.txt|staraugust123456|120"
     },
     {
-      "key": "光盘",
-      "name": "[845ms|https://www.ls660.com/TV/feimao.json] 📀┃光盘┃APP",
-      "type": 3,
-      "api": "csp_AppQi",
-      "ext": "https://jingyu4k-1312635929.cos.ap-nanjing.myqcloud.com/1.json|AAdgrdghjfgswerA|120"
-    },
-    {
       "key": "行动",
       "name": "[845ms|https://www.ls660.com/TV/feimao.json] 😌┃行动┃APP",
       "type": 3,
@@ -10652,33 +10598,6 @@
       "type": 3,
       "api": "csp_AppGet",
       "ext": "http://tv.yy-fun.cc|qkxnwkfjwpcnwycl"
-    },
-    {
-      "key": "csp_FirstAid",
-      "name": "[845ms|https://www.ls660.com/TV/feimao.json] 🚑┃急救┃教学",
-      "type": 3,
-      "api": "csp_FirstAid",
-      "searchable": 0,
-      "quickSearch": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 3.8
-      },
-      "gridview": "0-0-4.1"
-    },
-    {
-      "key": "儿童",
-      "name": "[845ms|https://www.ls660.com/TV/feimao.json] 📚┃儿童┃启蒙",
-      "type": 3,
-      "api": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "ext": "https://gh-proxy.net/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/%E5%85%94%E5%B0%8F%E8%B4%9D.js"
     },
     {
       "key": "DouBan",

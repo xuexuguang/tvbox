@@ -531,19 +531,6 @@
       "changeable": 0
     },
     {
-      "key": "Aid",
-      "name": "🚑急救┃教学",
-      "type": 3,
-      "api": "csp_FirstAid",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 3.8
-      }
-    },
-    {
       "key": "七夜",
       "name": "🔎┃阿里┃七夜",
       "type": 3,
@@ -2116,19 +2103,6 @@
       "ext": "./libs/bilibili.json"
     },
     {
-      "key": "Aid",
-      "name": "🚑急救┃教学",
-      "type": 3,
-      "api": "csp_FirstAid",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 3.8
-      }
-    },
-    {
       "key": "dr_童趣",
       "name": "🧗‍┃童趣┃播视",
       "type": 3,
@@ -2137,20 +2111,6 @@
       "quickSearch": 1,
       "filterable": 1,
       "ext": "./libs/js/童趣.js"
-    },
-    {
-      "key": "dr_兔小贝",
-      "name": "📚儿童┃启蒙",
-      "type": 3,
-      "api": "./libs/js/drpy2.min.js",
-      "ext": "./libs/js/兔小贝.js",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0
     },
     {
       "key": "csp_Bili",
@@ -2162,28 +2122,6 @@
       "filterable": 1,
       "jar": "./libs/jar/XBPQ.jar",
       "ext": "./libs/bili.json"
-    },
-    {
-      "key": "csp_Bili_dashan",
-      "name": "💋┃搭讪┃教程",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/搭讪.json"
-    },
-    {
-      "key": "csp_Bili__dapei",
-      "name": "💃┃搭配┃教程",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/搭配.json"
     },
     {
       "key": "js_B站精简",
