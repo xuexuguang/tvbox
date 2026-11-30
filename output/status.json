@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 19:30:07",
+  "updated_at": "2026-11-30 09:06:58",
   "repo": "xuexuguang/tvbox",
   "sources": [
     {
@@ -8,7 +8,7 @@
       "ok": true,
       "used_url": "http://www.xn--sss604efuw.net/tv (JPEG解包)",
       "error": null,
-      "request_ms": 634
+      "request_ms": 698
     },
     {
       "id": "wangerxiao",
@@ -16,7 +16,7 @@
       "ok": true,
       "used_url": "https://d.kstore.dev/download/9280/wex.json",
       "error": null,
-      "request_ms": 153
+      "request_ms": 179
     },
     {
       "id": "laoliubei",
@@ -24,7 +24,7 @@
       "ok": true,
       "used_url": "https://raw.liucn.cc/box/m.json",
       "error": null,
-      "request_ms": 348
+      "request_ms": 184
     },
     {
       "id": "ouge",
@@ -38,9 +38,9 @@
       "id": "easy",
       "name": "Easy",
       "ok": true,
-      "used_url": "(缓存)",
+      "used_url": "https://15318.kstore.space/easytv.jpg",
       "error": null,
-      "cached": true
+      "request_ms": 399
     },
     {
       "id": "xiaohezi",
@@ -48,15 +48,15 @@
       "ok": true,
       "used_url": "http://xhztv.top/xhz/",
       "error": null,
-      "request_ms": 47
+      "request_ms": 124
     },
     {
       "id": "aowu",
       "name": "嗷呜线路",
       "ok": true,
-      "used_url": "https://9763.kstore.vip/aowu.json",
+      "used_url": "(缓存)",
       "error": null,
-      "request_ms": 308
+      "cached": true
     },
     {
       "id": "hezimi",
@@ -64,7 +64,7 @@
       "ok": true,
       "used_url": "https://xn--i8sz35d1yr.top/%E7%A6%81%E6%AD%A2%E8%B4%A9%E5%8D%96",
       "error": null,
-      "request_ms": 383
+      "request_ms": 279
     },
     {
       "id": "dxawi",
@@ -72,7 +72,7 @@
       "ok": true,
       "used_url": "https://dxawi.github.io/0/0.json",
       "error": null,
-      "request_ms": 466
+      "request_ms": 206
     },
     {
       "id": "xiaohe",
@@ -80,7 +80,7 @@
       "ok": true,
       "used_url": "https://jihulab.com/z-blog/xh2/-/raw/main/t.json",
       "error": null,
-      "request_ms": 677
+      "request_ms": 666
     },
     {
       "id": "qist",
@@ -88,7 +88,7 @@
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
       "error": null,
-      "request_ms": 74
+      "request_ms": 139
     },
     {
       "id": "qist-xiaosa",
@@ -96,7 +96,7 @@
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/api.json",
       "error": null,
-      "request_ms": 76
+      "request_ms": 97
     },
     {
       "id": "dongli",
@@ -104,7 +104,7 @@
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
       "error": null,
-      "request_ms": 97
+      "request_ms": 121
     },
     {
       "id": "fish",
@@ -112,7 +112,7 @@
       "ok": true,
       "used_url": "https://6800.kstore.vip/fish.json",
       "error": null,
-      "request_ms": 496
+      "request_ms": 370
     },
     {
       "id": "noimank",
@@ -120,7 +120,7 @@
       "ok": true,
       "used_url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json",
       "error": null,
-      "request_ms": 114
+      "request_ms": 71
     },
     {
       "id": "fongmi",
@@ -128,7 +128,7 @@
       "ok": true,
       "used_url": "https://www.252035.xyz/z/FongMi.json",
       "error": null,
-      "request_ms": 420
+      "request_ms": 3671
     },
     {
       "id": "tvyuan",
@@ -136,7 +136,7 @@
       "ok": true,
       "used_url": "https://tv.cc0cd.cc.cd/",
       "error": null,
-      "request_ms": 679
+      "request_ms": 228
     },
     {
       "id": "looomix-maoyanzy-com",
@@ -144,7 +144,7 @@
       "ok": true,
       "used_url": "https://api.maoyanapi.top/api.php/provide/vod",
       "error": null,
-      "request_ms": 707
+      "request_ms": 631
     },
     {
       "id": "looomix-zuida-xyz",
@@ -152,7 +152,7 @@
       "ok": true,
       "used_url": "https://api.zuidapi.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 68
+      "request_ms": 110
     },
     {
       "id": "looomix-hongniuzy-com",
@@ -160,7 +160,7 @@
       "ok": true,
       "used_url": "https://www.hongniuzy2.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 65
+      "request_ms": 100
     },
     {
       "id": "looomix-ukuapi88-com",
@@ -168,7 +168,7 @@
       "ok": true,
       "used_url": "https://api.ukuapi88.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 91
+      "request_ms": 106
     },
     {
       "id": "looomix-haohuazy-com",
@@ -176,7 +176,7 @@
       "ok": true,
       "used_url": "https://hhzyapi.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 239
+      "request_ms": 297
     },
     {
       "id": "looomix-jinyingzy-com",
@@ -184,7 +184,7 @@
       "ok": true,
       "used_url": "https://jinyingzy.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 136
+      "request_ms": 459
     },
     {
       "id": "looomix-1080zyk-com",
@@ -192,7 +192,7 @@
       "ok": true,
       "used_url": "https://api.yyzy-tv.vip/inc/api_mac10.php",
       "error": null,
-      "request_ms": 3535
+      "request_ms": 335
     },
     {
       "id": "looomix-iqiyizyapi-com",
@@ -200,7 +200,7 @@
       "ok": true,
       "used_url": "https://iqiyizyapi.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 2225
+      "request_ms": 1401
     },
     {
       "id": "looomix-360zy-com",
@@ -208,7 +208,7 @@
       "ok": true,
       "used_url": "https://360zyzz.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 1061
+      "request_ms": 198
     },
     {
       "id": "looomix-moduzy-net",
@@ -216,7 +216,7 @@
       "ok": true,
       "used_url": "https://www.mdzyapi.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 720
+      "request_ms": 390
     },
     {
       "id": "looomix-moduapi-cc",
@@ -224,7 +224,7 @@
       "ok": true,
       "used_url": "https://caiji.moduapi.cc/api.php/provide/vod",
       "error": null,
-      "request_ms": 636
+      "request_ms": 206
     },
     {
       "id": "looomix-bdzy1-com",
@@ -232,7 +232,7 @@
       "ok": true,
       "used_url": "https://api.apibdzy.com/api.php/provide/vod",
       "error": null,
-      "request_ms": 176
+      "request_ms": 206
     }
   ]
 }
