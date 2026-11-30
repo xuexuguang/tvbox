@@ -180,21 +180,29 @@ function button(text, action, disabled = false) {
 }
 
 function enhanceFilter(select) {
-  const filter = element('details');
+  const filter = element('div');
   filter.className = 'filter-menu';
   filter.dataset.filterFor = select.id;
-  const trigger = element('summary');
+  const trigger = button('', () => setOpen(menu.hidden));
   trigger.className = 'filter-trigger';
   const label = element('span');
   trigger.append(label);
   const menu = element('div');
+  menu.id = `${select.id}-options`;
   menu.className = 'filter-options';
   menu.setAttribute('role', 'group');
   const name = select.getAttribute('aria-label');
   menu.setAttribute('aria-label', name);
+  trigger.setAttribute('aria-controls', menu.id);
+  setOpen(false);
   filter.append(trigger, menu);
   select.after(filter);
   select.hidden = true;
+
+  function setOpen(open) {
+    menu.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+  }
 
   function syncSelection() {
     label.textContent = select.selectedOptions[0]?.label ?? '';
@@ -207,14 +215,13 @@ function enhanceFilter(select) {
   function syncOptions() {
     const options = Array.from(select.options, option => {
       const choice = button(option.label, () => {
-        filter.open = false;
-        trigger.focus();
+        setOpen(false);
+        trigger.focus({ preventScroll: true });
         if (select.value === option.value) return;
         select.value = option.value;
         select.dispatchEvent(new Event('change', { bubbles: true }));
       }, option.disabled);
       choice.dataset.value = option.value;
-      choice.tabIndex = -1;
       return choice;
     });
     menu.replaceChildren(...options);
@@ -222,24 +229,24 @@ function enhanceFilter(select) {
   }
 
   select.addEventListener('change', syncSelection);
-  document.addEventListener('pointerdown', event => {
-    if (!filter.contains(event.target)) filter.open = false;
+  document.addEventListener('click', event => {
+    if (!filter.contains(event.target)) setOpen(false);
   });
   filter.addEventListener('focusout', event => {
-    if (event.relatedTarget && !filter.contains(event.relatedTarget)) filter.open = false;
+    if (event.relatedTarget && !filter.contains(event.relatedTarget)) setOpen(false);
   });
   filter.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && filter.open) {
+    if (event.key === 'Escape' && !menu.hidden) {
       event.preventDefault();
-      filter.open = false;
-      trigger.focus();
+      setOpen(false);
+      trigger.focus({ preventScroll: true });
       return;
     }
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
     const options = [...menu.querySelectorAll('button:not(:disabled)')];
     if (!options.length) return;
     event.preventDefault();
-    filter.open = true;
+    setOpen(true);
     const focused = options.indexOf(document.activeElement);
     const selected = options.findIndex(option => option.dataset.value === select.value);
     const next = {

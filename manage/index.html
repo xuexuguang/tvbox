@@ -41,7 +41,7 @@
       <div class="toolbar">
         <div class="list-heading"><h2 id="sources-title">配置源</h2><span id="source-count"></span></div>
         <input id="search" type="search" aria-label="搜索源" placeholder="搜索名称、ID 或地址">
-        <select id="filter" aria-label="按状态筛选">
+        <select id="filter" aria-label="按状态筛选" hidden>
           <option value="all">全部状态</option>
           <option value="可用">可用</option>
           <option value="缓存可用">缓存可用</option>
@@ -61,8 +61,8 @@
       <div class="toolbar site-toolbar">
         <div class="list-heading"><h2>站点管理</h2><span id="site-count"></span></div>
         <input id="site-search" type="search" aria-label="搜索站点" placeholder="搜索站点名称或 key">
-        <select id="site-source" aria-label="按来源筛选"><option value="">全部来源</option></select>
-        <select id="site-filter" aria-label="按站点状态筛选">
+        <select id="site-source" aria-label="按来源筛选" hidden><option value="">全部来源</option></select>
+        <select id="site-filter" aria-label="按站点状态筛选" hidden>
           <option value="all">全部站点</option>
           <option value="pinned">已置顶</option>
           <option value="hidden">已隐藏</option>
