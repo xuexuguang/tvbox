@@ -11,10 +11,11 @@
   4. 再按特殊源处理（调用 tsjm.py 提取饭太硬 JPEG+Base64 配置；
      若当前网络如 GitHub Actions 海外节点抓取失败，自动回退使用本地 output/fantaiying.json 缓存），
      并将饭太硬排在多仓订阅与单仓聚合的首位
-  5. 将每个源的最新配置保存到 output/<id>.json
+  5. 按 config/site_preferences.json 过滤、置顶站点后，将每个源的配置保存到 output/<id>.json
   6. 生成多仓订阅文件 output/多仓订阅.json（可直接填进影视仓的"订阅"或"多仓"）
-  7. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重）
-  8. 生成 shields 徽章。上述产物在本地运行时写入 outout_local/
+  7. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重，置顶站点排最前）
+  8. 生成站点清单 output/_sites.json（供管理页做站点过滤与置顶）和 shields 徽章。
+     上述产物在本地运行时写入 outout_local/
 兼容：本脚本同时兼容 GitHub Actions 自动运行 与 本地手动运行。
 在 GitHub Actions 中，环境变量 GITHUB_REPOSITORY 会被自动注入（格式 owner/repo），
 用于拼出多仓订阅里指向本仓库 raw 文件的完整 URL。
@@ -31,6 +32,7 @@ import tempfile
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
@@ -39,6 +41,7 @@ from source_config import load_source_config
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_FILE = os.path.join(ROOT, "config", "sources.json")
+SITE_PREFERENCES_FILE = os.path.join(ROOT, "config", "site_preferences.json")
 IS_GITHUB_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 OUTPUT_DIR = os.path.join(ROOT, "output" if IS_GITHUB_ACTIONS else "outout_local")
 CACHE_DIR = os.path.join(ROOT if IS_GITHUB_ACTIONS else OUTPUT_DIR, "source-cache")
@@ -268,12 +271,12 @@ def _merge_list(fetched, field):
     return out
 
 
-def merge_configs(fetched):
+def merge_configs(fetched, rules=None):
     """把多个单仓配置合并成一个聚合单仓：
     - 以第一个成功源为基底（保留 spider/logo/wallpaper 等）
-    - sites 按 key 去重，重复 key 加源 id 前缀
+    - sites 按 key 去重，重复 key 加源 id 前缀；命中置顶规则的站点按规则顺序排最前
     - lives/parses/doh/rules/flags/exts 等列表合并去重
-    fetched: [(sid, name, data_dict), ...]
+    fetched: [(sid, name, data_dict), ...]（data 已按规则过滤）
     """
     if not fetched:
         return None
@@ -288,11 +291,13 @@ def merge_configs(fetched):
     )
 
     seen_keys = set()
-    sites = []
+    ranked = []  # [(置顶序号, site)]，未置顶的排在所有置顶之后，保持原有顺序
+    unpinned = len(rules.pinned) if rules else 0
     for sid, _name, data in fetched:
         for s in data.get("sites", []) or []:
             if not isinstance(s, dict):
                 continue
+            rank = rules.priority(s, sid) if rules else unpinned
             key = s.get("key")
             if key is None:
                 key = json.dumps(s, ensure_ascii=False, sort_keys=True)
@@ -305,8 +310,9 @@ def merge_configs(fetched):
             if new_key != key:
                 s = dict(s)
                 s["key"] = new_key
-            sites.append(s)
-    merged["sites"] = sites
+            ranked.append((rank, s))
+    ranked.sort(key=lambda item: item[0])
+    merged["sites"] = [s for _rank, s in ranked]
 
     for field in ("lives", "parses", "doh", "rules", "flags", "exts"):
         merged[field] = _merge_list(fetched, field)
@@ -345,35 +351,90 @@ def write_config(path, data):
                 os.unlink(file.name)
 
 
-def load_site_filter(config):
-    path = os.path.join(os.path.dirname(CONFIG_FILE), "site_filter.jsonc")
-    try:
-        rules = load_source_config(path)
-    except FileNotFoundError:
-        rules = config.get("site_filter", {})
-    except (OSError, ValueError) as error:
-        raise ValueError(f"无法读取 {path}：{error}") from error
-    if not isinstance(rules, dict) or rules.keys() - {"exclude_keys", "exclude_names"}:
-        raise ValueError("site_filter 只支持 exclude_keys 和 exclude_names")
-    exclusions = {}
-    for field in ("key", "name"):
-        values = rules.get(f"exclude_{field}s", [])
-        if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
-            raise ValueError(f"site_filter.exclude_{field}s 必须是字符串数组")
-        exclusions[field] = set(values)
+def read_global_exclusions(rules):
+    if not isinstance(rules, list):
+        raise ValueError("site_preferences.global_hidden 必须是数组")
+    exclusions = {"key": set(), "name": set()}
+    allowed = {"key", "name", "note", "category"}
+    for index, rule in enumerate(rules):
+        fields = rule.keys() & exclusions.keys() if isinstance(rule, dict) else set()
+        if (len(fields) != 1 or rule.keys() - allowed
+                or any(not isinstance(value, str) for value in rule.values())):
+            raise ValueError(f"site_preferences.global_hidden[{index}] 需要一个 key 或 name，可选 note、category")
+        field = next(iter(fields))
+        exclusions[field].add(rule[field])
     return exclusions
 
 
-def publish_config(sid, data, origin, raw_base, exclusions, ancestors=frozenset()):
+def load_site_preferences():
+    try:
+        with open(SITE_PREFERENCES_FILE, encoding="utf-8") as file:
+            preferences = json.load(file)
+    except FileNotFoundError:
+        preferences = {}
+    except (OSError, ValueError) as error:
+        raise ValueError(f"无法读取 {SITE_PREFERENCES_FILE}：{error}") from error
+
+    if not isinstance(preferences, dict) or preferences.keys() - {"global_hidden", "hidden", "pinned"}:
+        raise ValueError("site_preferences 只支持 global_hidden、hidden 和 pinned")
+    sections = {"global_hidden": read_global_exclusions(preferences.get("global_hidden", []))}
+    for section in ("hidden", "pinned"):
+        items = preferences.get(section, [])
+        if not isinstance(items, list):
+            raise ValueError(f"site_preferences.{section} 必须是数组")
+        entries = {}
+        for index, item in enumerate(items):
+            fields = {"source", "key"}
+            if isinstance(item, dict) and "warehouse" in item:
+                fields.add("warehouse")
+            if (not isinstance(item, dict) or item.keys() != fields
+                    or any(not isinstance(value, str) or not value.strip() for value in item.values())):
+                raise ValueError(f"site_preferences.{section}[{index}] 需要非空 source、key，可选 warehouse")
+            identity = (item["source"], item.get("warehouse"), item["key"])
+            entries.setdefault(identity, len(entries))
+        sections[section] = entries
+    return sections
+
+
+@dataclass
+class SiteRules:
+    exclusions: dict
+    hidden: dict
+    pinned: dict
+
+    def priority(self, site, source, warehouse=None):
+        key = site.get("key") if isinstance(site, dict) else None
+        return self.pinned.get((source, warehouse, key), len(self.pinned)) if isinstance(key, str) else len(self.pinned)
+
+
+def publish_config(sid, data, origin, raw_base, rules, inventory, ancestors=frozenset(),
+                   owner=None, warehouse=None, warehouse_name=None):
+    """发布排好序的配置，返回保持原始站点顺序的过滤结果供单仓聚合。"""
+    owner = owner or sid
     published = dict(data)
     if isinstance(data.get("sites"), list):
-        published["sites"] = [
-            site for site in data["sites"]
-            if not isinstance(site, dict) or not any(
-                isinstance(site.get(field), str) and site[field] in blocked
-                for field, blocked in exclusions.items()
+        kept = []
+        for site in data["sites"]:
+            if not isinstance(site, dict):
+                kept.append(site)
+                continue
+            rule_filtered = any(
+                isinstance(site.get(field), str) and site[field] in values
+                for field, values in rules.exclusions.items()
             )
-        ]
+            key = site.get("key")
+            if isinstance(key, str) and key.strip():
+                name = site.get("name")
+                item = {"source": owner, "key": key, "name": name if isinstance(name, str) and name else key,
+                        "rule_filtered": rule_filtered}
+                if warehouse is not None:
+                    item.update(warehouse=warehouse, warehouse_name=warehouse_name)
+                inventory.append(item)
+                if (owner, warehouse, key) in rules.hidden:
+                    continue
+            if not rule_filtered:
+                kept.append(site)
+        published["sites"] = kept
 
     if ancestors:
         resource_fields = {"api", "ext", "spider", "url", "wallpaper", "logo", "jar"}
@@ -394,7 +455,7 @@ def publish_config(sid, data, origin, raw_base, exclusions, ancestors=frozenset(
         published = resolve_resources(published)
 
     warehouses = []
-    if any(exclusions.values()) and isinstance(data.get("urls"), list):
+    if isinstance(data.get("urls"), list):
         published["urls"] = []
         ancestors = ancestors | {origin}
         for entry in data["urls"]:
@@ -404,17 +465,24 @@ def publish_config(sid, data, origin, raw_base, exclusions, ancestors=frozenset(
             if urllib.parse.urlsplit(url).scheme not in {"http", "https"} or url in ancestors:
                 continue
             child_id = "warehouse-" + hashlib.sha256(url.encode()).hexdigest()
+            published_id = "_warehouse-" + hashlib.sha256(f"{owner}\n{url}".encode()).hexdigest()
             try:
-                child, child_origin, _ = load_source(child_id, [url])
+                child, child_origin, _ = load_source(child_id, [url], published_sid=published_id)
                 if child_origin in ancestors:
                     continue
                 name = entry.get("name") or url
-                _, leaves = publish_config(child_id, child, child_origin, raw_base, exclusions, ancestors)
+                warehouse_label = entry.get("name")
+                if not isinstance(warehouse_label, str) or not warehouse_label:
+                    warehouse_label = "未命名子仓"
+                _, leaves = publish_config(
+                    published_id, child, child_origin, raw_base, rules, inventory, ancestors,
+                    owner=owner, warehouse=child_id, warehouse_name=warehouse_label,
+                )
                 if leaves:
                     published["urls"].extend(leaves)
                     warehouses.extend(leaves)
                 elif any(field in child for field in TVBOX_KEYS):
-                    link = {"name": name, "url": f"{raw_base}/{child_id}.json"}
+                    link = {"name": name, "url": f"{raw_base}/{published_id}.json"}
                     published["urls"].append(link)
                     warehouses.append(link)
             except (OSError, ValueError, requests.RequestException) as error:
@@ -422,11 +490,15 @@ def publish_config(sid, data, origin, raw_base, exclusions, ancestors=frozenset(
         if not warehouses and not any(field in data for field in TVBOX_KEYS):
             raise ValueError("没有可发布的子仓")
 
-    write_config(os.path.join(OUTPUT_DIR, f"{sid}.json"), published)
+    output = published
+    if isinstance(published.get("sites"), list) and rules.pinned:
+        ordered = sorted(published["sites"], key=lambda site: rules.priority(site, owner, warehouse))
+        output = {**published, "sites": ordered}
+    write_config(os.path.join(OUTPUT_DIR, f"{sid}.json"), output)
     return published, warehouses
 
 
-def load_source(sid, urls, cms_source=None):
+def load_source(sid, urls, cms_source=None, *, published_sid=None):
     cache_path = os.path.join(CACHE_DIR, f"{sid}.json")
     last_error = "没有配置地址"
     for url in urls:
@@ -447,24 +519,29 @@ def load_source(sid, urls, cms_source=None):
     except (OSError, ValueError, KeyError, TypeError):
         pass
 
-    try:
-        with open(os.path.join(OUTPUT_DIR, f"{sid}.json"), encoding="utf-8") as file:
-            cached = json.load(file)
-        if is_valid_tvbox_config(cached):
-            return cached, next(iter(urls), ""), None
-    except (OSError, ValueError):
-        pass
+    for output_id in (published_sid, sid):
+        if output_id is None:
+            continue
+        try:
+            with open(os.path.join(OUTPUT_DIR, f"{output_id}.json"), encoding="utf-8") as file:
+                cached = json.load(file)
+            if is_valid_tvbox_config(cached):
+                return cached, next(iter(urls), ""), None
+        except (OSError, ValueError):
+            pass
     raise ValueError(last_error)
 
 
-def update_source(source, raw_base, exclusions):
+def update_source(source, raw_base, rules):
+    """返回 (状态条目, 发布后的配置, 子仓订阅列表, 站点清单)。"""
     name = source.get("name", "未知")
     sid = source.get("id", name)
     entry = {"id": sid, "name": name, "ok": False, "used_url": None, "error": None}
+    inventory = []
     try:
         cms_source = source if source.get("type") == "cms" else None
         data, origin, request_ms = load_source(sid, source.get("urls", []), cms_source)
-        data, warehouses = publish_config(sid, data, origin, raw_base, exclusions)
+        data, warehouses = publish_config(sid, data, origin, raw_base, rules, inventory)
         cached = request_ms is None
         if cached:
             entry["cached"] = True
@@ -472,18 +549,19 @@ def update_source(source, raw_base, exclusions):
             entry["request_ms"] = request_ms
         entry.update(ok=True, used_url="(缓存)" if cached else origin)
         print(f"[{'CACHE' if cached else 'OK'}] {name} <- {entry['used_url']}")
-        return entry, data, warehouses
+        return entry, data, warehouses, inventory
     except (ValueError, OSError) as error:
         entry["error"] = str(error)
         print(f"[FAIL] {name}  {error}")
-        return entry, None, []
+        return entry, None, [], []
 
 
 def main() -> int:
     cfg = load_source_config(CONFIG_FILE)
 
     try:
-        exclusions = load_site_filter(cfg)
+        preferences = load_site_preferences()
+        rules = SiteRules(preferences["global_hidden"], preferences["hidden"], preferences["pinned"])
     except ValueError as error:
         print(f"[FAIL] {error}", file=sys.stderr)
         return 1
@@ -506,14 +584,16 @@ def main() -> int:
     status = {"updated_at": now_str, "repo": repo, "sources": []}
     subscriptions = []
     fetched = []  # [(sid, name, data_dict), ...] 用于聚合单仓
+    sites = []  # 所有源过滤前的站点清单，写入 _sites.json 供管理页使用
 
     sources_list = cfg.get("sources", [])
     regular_sources = [source for source in sources_list if source.get("id") != "fantaiying"]
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        for entry, data, warehouses in executor.map(
-            lambda source: update_source(source, raw_base, exclusions), regular_sources
+        for entry, data, warehouses, inventory in executor.map(
+            lambda source: update_source(source, raw_base, rules), regular_sources
         ):
             status["sources"].append(entry)
+            sites.extend(inventory)
             if entry["ok"]:
                 sid, name = entry["id"], entry["name"]
                 if not warehouses or any(field in data for field in TVBOX_KEYS):
@@ -524,12 +604,13 @@ def main() -> int:
     # 2. 再按特殊源处理（如饭太硬：先跑 tsjm.py，失败回退本地缓存，并覆盖常规源里的同名项，排在首位）
     fty_entry, fty_sub, fty_fetched = run_fantaiying(raw_base)
     fty_warehouses = []
+    fty_sites = []
     if fty_entry["ok"]:
         sid, name, data = fty_fetched
         fty_source = next((source for source in sources_list if source.get("id") == sid), {})
         origin = next(iter(fty_source.get("urls", [])), "")
         try:
-            data, fty_warehouses = publish_config(sid, data, origin, raw_base, exclusions)
+            data, fty_warehouses = publish_config(sid, data, origin, raw_base, rules, fty_sites)
             fty_fetched = sid, name, data
         except (OSError, ValueError) as error:
             fty_entry.update(ok=False, error=str(error))
@@ -542,6 +623,7 @@ def main() -> int:
     subscriptions = [u for u in subscriptions if u.get("name") != fty_entry["name"]]
     fetched = [item for item in fetched if item[0] != fty_entry["id"]]
     if fty_entry["ok"]:
+        sites[:0] = fty_sites
         if not fty_warehouses or any(field in fty_fetched[2] for field in TVBOX_KEYS):
             fty_warehouses.insert(0, fty_sub)
         subscriptions[:0] = fty_warehouses
@@ -556,7 +638,7 @@ def main() -> int:
         json.dump({"urls": subscriptions}, f, ensure_ascii=False, indent=2)
 
     # 生成聚合单仓文件（把所有成功源的 sites/lives/parses 合并成一个单仓）
-    merged = merge_configs(fetched)
+    merged = merge_configs(fetched, rules)
     merged_path = os.path.join(OUTPUT_DIR, "单仓聚合.json")
     if merged is not None:
         with open(merged_path, "w", encoding="utf-8") as f:
@@ -568,6 +650,7 @@ def main() -> int:
     with open(os.path.join(OUTPUT_DIR, "status.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
 
+    write_config(os.path.join(OUTPUT_DIR, "_sites.json"), {"sites": sites})
     write_badge(ok_count, total)
 
     print("\n" + "=" * 50)

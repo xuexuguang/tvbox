@@ -2,7 +2,7 @@
 
 聚合 TVBox 和影视仓配置，定时检测源并生成多仓订阅与单仓聚合。
 
-[更新工作流](.github/workflows/update.yml) · [源清单](config/sources.json) · [站点过滤](config/site_filter.jsonc)
+[更新工作流](.github/workflows/update.yml) · [源清单](config/sources.json) · [站点设置](config/site_preferences.json)
 
 ## 打开管理页
 
@@ -19,16 +19,19 @@ python3 scripts/manage_server.py
 
 在页面上查看各源状态和延迟、测试单条源，或复制订阅地址。增删改需要具有仓库写权限的 GitHub 令牌。
 
+打开「站点管理」，按来源、名称或 `key` 查找站点。置顶的站点立即移到列表前面，可用同行的「上移」「下移」按钮调整顺序。切到「已置顶」可集中调整，再一次保存到 GitHub。发布完成后，在客户端重新加载订阅。单仓聚合统一置顶，多仓订阅按各仓分别置顶。命中全局过滤规则的站点显示「规则过滤」。
+
 ## 维护配置
 
 | 想做什么 | 在哪里改 |
 | --- | --- |
 | 添加源、调整主备地址 | [源清单](config/sources.json)。地址按填写顺序尝试。 |
-| 从订阅中排除站点 | [站点过滤](config/site_filter.jsonc)。按站点 `key` 或完整名称匹配。 |
+| 跨来源隐藏站点 | [站点设置](config/site_preferences.json) 中的 `global_hidden`。每条规则按站点 `key` 或完整名称精确匹配，可保留备注和分类。 |
+| 调整指定来源的站点 | 在「站点管理」操作，保存到同一文件的 `hidden` 和 `pinned`。按来源和原始 `key` 匹配，子仓另带 `warehouse`，隐藏优先生效。 |
 
-提交源清单到 `main` 会触发更新。[GitHub Actions](.github/workflows/update.yml) 也会在每天 **03:00、11:00、17:00（北京时间）** 定时运行，支持手动触发。
+提交源清单或站点设置到 `main` 会触发更新。[GitHub Actions](.github/workflows/update.yml) 也会在每天 **03:00、11:00、17:00（北京时间）** 定时运行，支持手动触发。
 
-本地可运行 `python3 scripts/update.py`，生成结果写入 `outout_local/`。
+本地可运行 `python3 scripts/update.py`，生成结果写入 `outout_local/`。管理页优先读取本地生成的站点清单。
 
 ---
 

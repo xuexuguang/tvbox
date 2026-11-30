@@ -76,8 +76,8 @@ jobs:
         run: |
           site="$RUNNER_TEMP/tvbox-pages"
           mkdir -p "$site/manage" "$site/config" "$site/output"
-          cp manage/index.html manage/app.js manage/style.css "$site/manage/"
-          cp config/sources.json "$site/config/"
+          cp manage/index.html manage/app.js manage/sites.js manage/style.css "$site/manage/"
+          cp config/sources.json config/site_preferences.json "$site/config/"
           cp output/*.json "$site/output/"
           cat > "$site/index.html" <<'EOF'
           <!doctype html>

@@ -188,3 +188,55 @@ th:last-child, td:last-child { text-align: right; }
 
 .remember-token { display: flex; align-items: center; gap: 8px; }
 #token-form input[name="token"] { font-size: 16px; }
+
+.management-tabs { display: flex; gap: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.management-tabs button {
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+.management-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+#site-count, .site-notice { color: var(--muted); font-size: 12px; }
+.site-toolbar input, .site-toolbar select { border-radius: 999px; }
+.site-toolbar select { max-width: 150px; }
+#site-search { width: 200px; }
+.site-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+#site-message:empty { display: none; }
+#site-reload { padding: 3px 8px; }
+.sites-table td { overflow-wrap: anywhere; vertical-align: middle; }
+.sites-table td:last-child button { margin: 2px 0 2px 6px; }
+.sites-table button[data-site-action="up"]::before { content: '↑ '; }
+.sites-table button[data-site-action="down"]::before { content: '↓ '; }
+.site-key { font-family: ui-monospace, monospace; }
+.site-state { color: #146745; }
+.site-state.muted { color: var(--muted); }
+.site-rank {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #eaf0ff;
+  color: #204faa;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#site-more { margin-top: 10px; }
+
+@media (max-width: 620px) {
+  #site-search { flex: 1 1 160px; min-width: 0; }
+  .site-toolbar select { min-width: 0; }
+  .sites-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+  .sites-table td:nth-child(2) { grid-area: 2 / 1; }
+  .sites-table td:nth-child(3) { grid-area: 1 / 2 / 3; text-align: end; }
+  .sites-table td:nth-child(4) { grid-area: 3 / 1 / 4 / -1; text-align: start; white-space: normal; }
+  .sites-table td:last-child button { margin: 2px 6px 2px 0; min-height: 30px; }
+  .sites-table td[colspan] { grid-column: 1 / -1; }
+}

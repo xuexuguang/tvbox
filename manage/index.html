@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TVBox 源管理</title>
   <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <script src="app.js" type="module"></script>
 </head>
 <body>
   <main>
@@ -22,7 +22,11 @@
       <div class="panel-heading"><h2 id="subscription-title">订阅地址</h2></div>
       <div class="subscription-list" id="subscriptions"></div>
     </section>
-    <section class="panel" aria-labelledby="sources-title">
+    <div class="management-tabs" role="tablist" aria-label="订阅管理">
+      <button type="button" id="sources-tab" role="tab" aria-controls="sources-panel" aria-selected="true">配置源</button>
+      <button type="button" id="sites-tab" role="tab" aria-controls="sites-panel" aria-selected="false" tabindex="-1">站点管理</button>
+    </div>
+    <section class="panel" id="sources-panel" role="tabpanel" aria-labelledby="sources-tab">
       <div class="toolbar">
         <div class="list-heading"><h2 id="sources-title">配置源</h2><span id="source-count"></span></div>
         <input id="search" type="search" aria-label="搜索源" placeholder="搜索名称、ID 或地址">
@@ -45,6 +49,32 @@
         <thead><tr><th scope="col">配置源</th><th scope="col">接口地址</th><th scope="col">状态</th><th scope="col" id="latency-heading" aria-sort="none"><button type="button" data-latency-sort aria-label="按延迟升序排序">延迟 ↕</button></th><th scope="col">操作</th></tr></thead>
         <tbody id="sources"></tbody>
       </table></div>
+    </section>
+    <section class="panel" id="sites-panel" role="tabpanel" aria-labelledby="sites-tab" hidden>
+      <div class="toolbar site-toolbar">
+        <div class="list-heading"><h2>站点管理</h2><span id="site-count"></span></div>
+        <input id="site-search" type="search" aria-label="搜索站点" placeholder="搜索站点名称或 key">
+        <select id="site-source" aria-label="按来源筛选"><option value="">全部来源</option></select>
+        <select id="site-filter" aria-label="按站点状态筛选">
+          <option value="all">全部站点</option>
+          <option value="pinned">已置顶</option>
+          <option value="hidden">已隐藏</option>
+          <option value="visible">订阅中</option>
+        </select>
+        <button type="button" class="primary" id="site-save" disabled>保存到 GitHub</button>
+      </div>
+      <div class="site-notice">
+        <p id="site-message" role="status"></p>
+        <a id="site-update-log" href="https://github.com/xuexuguang/tvbox/actions/workflows/update.yml" hidden>查看更新记录 ↗</a>
+        <button type="button" id="site-reload" hidden>重新读取并放弃草稿</button>
+      </div>
+      <div class="table-wrap">
+        <table class="sites-table">
+          <thead><tr><th scope="col">站点</th><th scope="col">来源</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead>
+          <tbody id="site-rows"></tbody>
+        </table>
+      </div>
+      <button type="button" id="site-more" hidden>显示更多站点</button>
     </section>
   </main>
   <dialog id="editor" aria-labelledby="edit-title">

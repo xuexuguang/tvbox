@@ -2,16 +2,24 @@
 
 import json
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import requests
 
-from update import CONFIG_FILE, ROOT, fetch_config, load_source_config
+from update import CONFIG_FILE, OUTPUT_DIR, ROOT, fetch_config, load_source_config
 
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
+
+    def translate_path(self, path):
+        if urlsplit(path).path == '/output/_sites.json':
+            local_catalog = Path(OUTPUT_DIR, '_sites.json')
+            if local_catalog.is_file():
+                return str(local_catalog)
+        return super().translate_path(path)
 
     def do_GET(self):
         if self.headers.get('Host') != '127.0.0.1:8765':

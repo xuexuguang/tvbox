@@ -1,6 +1,9 @@
+import { initSiteManagement } from './sites.js';
+
 const repo = 'xuexuguang/tvbox';
 const branch = 'main';
-const contents = `https://api.github.com/repos/${repo}/contents/config/sources.json`;
+const contents = `https://api.github.com/repos/${repo}/contents`;
+const sourcesPath = 'config/sources.json';
 const raw = `https://raw.githubusercontent.com/${repo}/${branch}`;
 const $ = id => document.getElementById(id);
 const editor = $('editor');
@@ -22,15 +25,29 @@ async function readJson(url, options = {}) {
   return response.json();
 }
 
-function githubHeaders() {
-  return { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` };
+function githubHeaders(accessToken) {
+  return { Accept: 'application/vnd.github+json', Authorization: `Bearer ${accessToken}` };
 }
 
-async function loadRemoteConfig() {
-  const file = await readJson(`${contents}?ref=${branch}`, { headers: githubHeaders() });
+async function readGithubFile(path, accessToken) {
+  const file = await readJson(`${contents}/${path}?ref=${branch}`, { headers: githubHeaders(accessToken) });
   const bytes = Uint8Array.from(atob(file.content), char => char.charCodeAt(0));
-  config = JSON.parse(new TextDecoder().decode(bytes));
-  sha = file.sha;
+  return { data: JSON.parse(new TextDecoder().decode(bytes)), sha: file.sha };
+}
+
+async function writeGithubFile(path, accessToken, sha, data, message) {
+  const bytes = new TextEncoder().encode(`${JSON.stringify(data, null, 2)}\n`);
+  const response = await fetch(`${contents}/${path}`, {
+    method: 'PUT',
+    headers: { ...githubHeaders(accessToken), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ branch, sha, message, content: btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join('')) }),
+  });
+  if (!response.ok) {
+    const error = new Error(`GitHub 保存失败（HTTP ${response.status}），请检查令牌权限或分支规则。`);
+    error.status = response.status;
+    throw error;
+  }
+  return (await response.json()).content.sha;
 }
 
 function stateOf(source) {
@@ -168,21 +185,15 @@ async function save(change, description) {
   render();
   try {
     const next = { ...config, sources: change(config.sources) };
-    const bytes = new TextEncoder().encode(`${JSON.stringify(next, null, 2)}\n`);
-    const response = await fetch(contents, {
-      method: 'PUT',
-      headers: { ...githubHeaders(), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ branch, sha, message: description, content: btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join('')) }),
-    });
-    if (response.status === 409) {
+    sha = await writeGithubFile(sourcesPath, token, sha, next, description);
+    config = next;
+    $('message').textContent = '已保存到 GitHub。可在更新记录中查看订阅生成进度。';
+  } catch (error) {
+    if (error.status === 409) {
       sha = undefined;
       throw new Error('源清单已被修改。请重新加载页面，再核对并保存。');
     }
-    if (!response.ok) throw new Error(`GitHub 保存失败（HTTP ${response.status}），请检查令牌权限或分支规则。`);
-    const saved = await response.json();
-    sha = saved.content.sha;
-    config = next;
-    $('message').textContent = '已保存到 GitHub。可在更新记录中查看订阅生成进度。';
+    throw error;
   } finally {
     writing = false;
     render();
@@ -253,7 +264,10 @@ async function connectToken(value, remember, restoring = false) {
   writing = true;
   render();
   try {
-    await loadRemoteConfig();
+    const remote = await readGithubFile(sourcesPath, token);
+    config = remote.data;
+    sha = remote.sha;
+    siteManagement.setToken(token);
     const stored = restoring || storeToken(remember ? token : '');
     $('auth').textContent = '管理 GitHub 令牌';
     $('message').textContent = stored ? '已连接 GitHub，可以编辑源。' : '已连接 GitHub，但浏览器无法更新令牌保存设置。';
@@ -275,6 +289,7 @@ $('auth').addEventListener('click', () => {
 $('clear-token').addEventListener('click', () => {
   token = '';
   sha = undefined;
+  siteManagement.setToken('');
   const cleared = storeToken('');
   $('auth').textContent = '设置 GitHub 令牌';
   $('message').textContent = cleared ? '已清除令牌。' : '无法清除浏览器保存的令牌，请清除此网站的数据。';
@@ -316,7 +331,7 @@ for (const [label, filename, accelerated] of [
       copy.textContent = '已复制';
       window.setTimeout(() => { copy.textContent = '复制'; }, 1500);
     } catch {
-      $('message').textContent = url;
+      $($('sites-panel').hidden ? 'message' : 'site-message').textContent = url;
     }
   });
   copy.setAttribute('aria-label', `复制${label}`);
@@ -396,7 +411,13 @@ async function start() {
   } else if (!config) {
     $('message').textContent = '无法读取配置源，请刷新后重试。';
   }
+  siteManagement.render();
 }
+
+const siteManagement = initSiteManagement({
+  readJson, readGithubFile, writeGithubFile, element, button,
+  getSources: () => config?.sources ?? [],
+});
 start();
 const savedToken = rememberedToken();
 if (savedToken) void connectToken(savedToken, true, true);
