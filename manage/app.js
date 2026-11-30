@@ -19,7 +19,7 @@ let token = '';
 let editingId;
 let writing = false;
 let latencySort = 'none';
-let publishMessage = '';
+let publishFeedback = {};
 let publishConflict = false;
 
 async function readJson(url, options = {}) {
@@ -92,12 +92,15 @@ function renderPublish() {
   $('publish').disabled = writing || publishConflict || !changes.length;
   $('reload-published').hidden = !publishConflict;
   $('reload-published').disabled = writing;
-  const summary = changes.length ? `待发布 · ${changes.map(change => change.label).join('、')}` : '';
-  $('publish-message').textContent = [summary, publishMessage].filter(Boolean).join('。');
+  $('publish-summary').textContent = changes.length ? `待发布 · ${changes.map(change => change.label).join('、')}` : '';
+  const message = $('publish-message');
+  message.dataset.state = publishFeedback.state ?? '';
+  const text = publishFeedback.text ?? '';
+  if (message.textContent !== text) message.textContent = text;
 }
 
 function onDraftChange() {
-  if (!publishConflict) publishMessage = '';
+  if (!publishConflict) publishFeedback = {};
   renderPublish();
 }
 
@@ -139,16 +142,16 @@ async function publish() {
     return;
   }
   writing = true;
-  publishMessage = '正在提交到 GitHub…';
+  publishFeedback = { state: 'pending', text: '发布中，正在提交到 GitHub…' };
   renderManagement();
   try {
     await publishDrafts(token, changes);
     if (sourceChanged()) sourceBaseline = config;
     if (siteManagement.changes()) siteManagement.markPublished();
-    publishMessage = '已提交到 GitHub，等待订阅更新。';
+    publishFeedback = { state: 'success', text: '发布成功。GitHub 上的配置已确认，订阅等待更新。' };
   } catch (error) {
     const reason = error.message === 'HTTP 404' ? 'GitHub 上的配置暂不可用，请在配置上线后重试' : error.message;
-    publishMessage = `${reason}。草稿已保留。`;
+    publishFeedback = { state: 'error', text: `发布失败：${reason}。草稿已保留。` };
   } finally {
     writing = false;
     renderManagement();
@@ -424,10 +427,10 @@ async function connectToken(value, remember, restoring = false) {
     token = value;
     const stored = restoring || storeToken(remember ? token : '');
     $('auth').textContent = '管理 GitHub 令牌';
-    if (!publishConflict) publishMessage = stored ? '' : '已连接 GitHub，浏览器无法保存令牌。';
+    if (!publishConflict) publishFeedback = { text: stored ? '' : '已连接 GitHub，浏览器无法保存令牌。' };
   } catch (error) {
     if (restoring && error.message === 'HTTP 401') storeToken('');
-    publishMessage = `GitHub 读取失败（${error.message}），请检查令牌或网络。`;
+    publishFeedback = { state: 'error', text: `GitHub 读取失败（${error.message}），请检查令牌或网络。` };
   } finally {
     writing = false;
     renderManagement();
@@ -444,7 +447,7 @@ $('clear-token').addEventListener('click', () => {
   token = '';
   const cleared = storeToken('');
   $('auth').textContent = '设置 GitHub 令牌';
-  publishMessage = cleared ? '已清除令牌。' : '无法清除浏览器保存的令牌，请清除此网站的数据。';
+  publishFeedback = { text: cleared ? '已清除令牌。' : '无法清除浏览器保存的令牌，请清除此网站的数据。' };
   tokenForm.reset();
   tokenDialog.close();
   renderPublish();
@@ -478,9 +481,9 @@ $('reload-published').addEventListener('click', async () => {
     siteManagement.usePublished(sites, true);
     sourceBaseline = config = sources;
     publishConflict = false;
-    publishMessage = '已读取 GitHub 上的配置。';
+    publishFeedback = { text: '已读取 GitHub 上的配置。' };
   } catch (error) {
-    publishMessage = `GitHub 读取失败（${error.message}）。草稿已保留。`;
+    publishFeedback = { state: 'error', text: `GitHub 读取失败（${error.message}）。草稿已保留。` };
   } finally {
     writing = false;
     renderManagement();
