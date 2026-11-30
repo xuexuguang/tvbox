@@ -15,9 +15,19 @@
         <span class="pill good" id="available" hidden></span>
         <span class="pill bad" id="failed" hidden></span>
         <span class="pill" id="updated">正在读取更新状态…</span>
-        <button class="pill" id="auth">设置 GitHub 令牌</button>
+        <button id="auth">设置 GitHub 令牌</button>
+        <button type="button" class="primary" id="publish" aria-describedby="publish-schedule" disabled>发布更改</button>
       </div>
     </header>
+    <div class="publish-notice">
+      <!-- Keep these times in sync with .github/workflows/update.yml. -->
+      <p id="publish-schedule">
+        自动更新计划于每天 <strong><time>03:00</time>、<time>11:00</time>、<time>17:00</time>（北京时间）</strong>启动。
+        临近这些时段，建议先保留草稿，在「<a id="update-log" href="https://github.com/xuexuguang/tvbox/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">更新记录</a>」确认任务结束后再发布。
+      </p>
+      <p id="publish-message" role="status"></p>
+      <button id="reload-published" type="button" hidden>放弃草稿并读取 GitHub</button>
+    </div>
     <section class="panel subscriptions" aria-labelledby="subscription-title">
       <div class="panel-heading"><h2 id="subscription-title">订阅地址</h2></div>
       <div class="subscription-list" id="subscriptions"></div>
@@ -30,19 +40,15 @@
       <div class="toolbar">
         <div class="list-heading"><h2 id="sources-title">配置源</h2><span id="source-count"></span></div>
         <input id="search" type="search" aria-label="搜索源" placeholder="搜索名称、ID 或地址">
-        <details class="status-filter" id="filter">
-          <summary aria-label="按状态筛选"><span id="filter-label">全部状态</span></summary>
-          <div class="status-options" role="group" aria-label="状态选项">
-            <button type="button" data-filter="all" aria-pressed="true">全部状态</button>
-            <button type="button" data-filter="可用" aria-pressed="false">可用</button>
-            <button type="button" data-filter="缓存可用" aria-pressed="false">缓存可用</button>
-            <button type="button" data-filter="失败" aria-pressed="false">失败</button>
-            <button type="button" data-filter="待检测" aria-pressed="false">待检测</button>
-          </div>
-        </details>
+        <select id="filter" aria-label="按状态筛选">
+          <option value="all">全部状态</option>
+          <option value="可用">可用</option>
+          <option value="缓存可用">缓存可用</option>
+          <option value="失败">失败</option>
+          <option value="待检测">待检测</option>
+        </select>
         <button type="button" class="mobile-latency-sort" data-latency-sort aria-label="按延迟升序排序">延迟 ↕</button>
-        <button id="add" class="primary" disabled>＋ 新增源</button>
-        <a class="control" href="https://github.com/xuexuguang/tvbox/actions/workflows/update.yml">更新记录 ↗</a>
+        <button id="add" disabled>＋ 新增源</button>
       </div>
       <p id="message" role="status"></p>
       <div class="table-wrap"><table>
@@ -61,12 +67,9 @@
           <option value="hidden">已隐藏</option>
           <option value="visible">订阅中</option>
         </select>
-        <button type="button" class="primary" id="site-save" disabled>保存到 GitHub</button>
       </div>
       <div class="site-notice">
         <p id="site-message" role="status"></p>
-        <a id="site-update-log" href="https://github.com/xuexuguang/tvbox/actions/workflows/update.yml" hidden>查看更新记录 ↗</a>
-        <button type="button" id="site-reload" hidden>重新读取并放弃草稿</button>
       </div>
       <div class="table-wrap">
         <table class="sites-table">
@@ -77,6 +80,12 @@
       <button type="button" id="site-more" hidden>显示更多站点</button>
     </section>
   </main>
+  <dialog id="copy-dialog" aria-labelledby="copy-title" aria-describedby="copy-instructions">
+    <h2 id="copy-title">手动复制订阅地址</h2>
+    <p id="copy-instructions">长按或右键点击下方地址，选择「复制」。</p>
+    <label><span id="copy-label">订阅地址</span><textarea id="copy-address" rows="4" readonly></textarea></label>
+    <div class="actions"><button type="button" id="select-copy-address">全选地址</button><button type="button" data-close="copy-dialog">关闭</button></div>
+  </dialog>
   <dialog id="editor" aria-labelledby="edit-title">
     <form id="edit-form">
       <h2 id="edit-title"></h2>
@@ -84,7 +93,7 @@
       <label>源 ID<input name="id" required pattern="[a-z0-9][a-z0-9_\-]*"></label>
       <label>接口地址（每行一个，按尝试顺序排列）<textarea name="urls" rows="5" required></textarea></label>
       <p id="edit-message" role="status"></p>
-      <div class="actions"><button type="button" data-close="editor">取消</button><button class="primary" type="submit">保存到 GitHub</button></div>
+      <div class="actions"><button type="button" data-close="editor">取消</button><button class="primary" type="submit">加入草稿</button></div>
     </form>
   </dialog>
   <dialog id="token-dialog" aria-labelledby="token-title">

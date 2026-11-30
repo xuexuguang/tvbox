@@ -1,8 +1,8 @@
-import { initSiteManagement } from './sites.js';
+import { initSiteManagement, preferencesPath } from './sites.js';
 
 const repo = 'xuexuguang/tvbox';
 const branch = 'main';
-const contents = `https://api.github.com/repos/${repo}/contents`;
+const githubRepo = `https://api.github.com/repos/${repo}`;
 const sourcesPath = 'config/sources.json';
 const raw = `https://raw.githubusercontent.com/${repo}/${branch}`;
 const $ = id => document.getElementById(id);
@@ -13,11 +13,14 @@ const tokenForm = $('token-form');
 const tokenStorageKey = 'tvbox.githubToken';
 const statusById = new Map();
 let config;
-let sha;
+let sourceBaseline;
+let localSources = [];
 let token = '';
 let editingId;
 let writing = false;
 let latencySort = 'none';
+let publishMessage = '';
+let publishConflict = false;
 
 async function readJson(url, options = {}) {
   const response = await fetch(url, { cache: 'no-store', ...options });
@@ -29,25 +32,127 @@ function githubHeaders(accessToken) {
   return { Accept: 'application/vnd.github+json', Authorization: `Bearer ${accessToken}` };
 }
 
-async function readGithubFile(path, accessToken) {
-  const file = await readJson(`${contents}/${path}?ref=${branch}`, { headers: githubHeaders(accessToken) });
+async function readGithubFile(path, accessToken, ref = branch) {
+  const file = await readJson(`${githubRepo}/contents/${path}?ref=${encodeURIComponent(ref)}`, { headers: githubHeaders(accessToken) });
   const bytes = Uint8Array.from(atob(file.content), char => char.charCodeAt(0));
-  return { data: JSON.parse(new TextDecoder().decode(bytes)), sha: file.sha };
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-async function writeGithubFile(path, accessToken, sha, data, message) {
+function encodeFile(data) {
   const bytes = new TextEncoder().encode(`${JSON.stringify(data, null, 2)}\n`);
-  const response = await fetch(`${contents}/${path}`, {
-    method: 'PUT',
+  return btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+}
+
+async function readHead(accessToken) {
+  const ref = await readJson(`${githubRepo}/git/ref/heads/${branch}`, { headers: githubHeaders(accessToken) });
+  return ref.object.sha;
+}
+
+async function commitChanges(accessToken, head, changes) {
+  const response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
     headers: { ...githubHeaders(accessToken), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ branch, sha, message, content: btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join('')) }),
+    body: JSON.stringify({
+      query: `mutation PublishChanges($input: CreateCommitOnBranchInput!) {
+        createCommitOnBranch(input: $input) { commit { oid } }
+      }`,
+      variables: { input: {
+        branch: { repositoryNameWithOwner: repo, branchName: branch },
+        expectedHeadOid: head,
+        message: { headline: '更新 TVBox 订阅设置' },
+        fileChanges: { additions: changes.map(({ path, data }) => ({ path, contents: encodeFile(data) })) },
+      } },
+    }),
   });
-  if (!response.ok) {
-    const error = new Error(`GitHub 保存失败（HTTP ${response.status}），请检查令牌权限或分支规则。`);
-    error.status = response.status;
-    throw error;
+  if (!response.ok) throw new Error(`GitHub 提交失败（HTTP ${response.status}）`);
+  const result = await response.json();
+  if (!result.data?.createCommitOnBranch?.commit?.oid) {
+    throw new Error(result.errors?.[0]?.message || 'GitHub 未返回提交结果');
   }
-  return (await response.json()).content.sha;
+}
+
+function comparableJson(data) {
+  return JSON.stringify(data, (_key, value) => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+    return Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]]));
+  });
+}
+
+function sourceChanged() {
+  return Boolean(sourceBaseline && JSON.stringify(config) !== JSON.stringify(sourceBaseline));
+}
+
+function pendingChanges() {
+  const sources = sourceChanged() ? { path: sourcesPath, label: '配置源', baseline: sourceBaseline, data: config } : undefined;
+  return [sources, siteManagement.changes()].filter(Boolean);
+}
+
+function renderPublish() {
+  const changes = pendingChanges();
+  $('publish').disabled = writing || publishConflict || !changes.length;
+  $('reload-published').hidden = !publishConflict;
+  $('reload-published').disabled = writing;
+  const summary = changes.length ? `待发布 · ${changes.map(change => change.label).join('、')}` : '';
+  $('publish-message').textContent = [summary, publishMessage].filter(Boolean).join('。');
+}
+
+function onDraftChange() {
+  if (!publishConflict) publishMessage = '';
+  renderPublish();
+}
+
+async function publishDrafts(accessToken, changes) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const head = await readHead(accessToken);
+    const files = await Promise.all(changes.map(change => readGithubFile(change.path, accessToken, head)));
+    const toCommit = changes.filter((change, index) => {
+      const remote = comparableJson(files[index]);
+      if (remote === comparableJson(change.data)) return false;
+      if (remote !== comparableJson(change.baseline)) {
+        publishConflict = true;
+        throw new Error(`GitHub 上的${change.label}已有更新`);
+      }
+      return true;
+    });
+    if (!toCommit.length) return;
+    try {
+      await commitChanges(accessToken, head, toCommit);
+      return;
+    } catch (error) {
+      if (attempt || await readHead(accessToken) === head) throw error;
+    }
+  }
+}
+
+function renderManagement() {
+  $('auth').disabled = writing;
+  render();
+  siteManagement.render();
+  renderPublish();
+}
+
+async function publish() {
+  const changes = pendingChanges();
+  if (writing || publishConflict || !changes.length) return;
+  if (!token) {
+    openTokenDialog();
+    return;
+  }
+  writing = true;
+  publishMessage = '正在提交到 GitHub…';
+  renderManagement();
+  try {
+    await publishDrafts(token, changes);
+    if (sourceChanged()) sourceBaseline = config;
+    if (siteManagement.changes()) siteManagement.markPublished();
+    publishMessage = '已提交到 GitHub，等待订阅更新。';
+  } catch (error) {
+    const reason = error.message === 'HTTP 404' ? 'GitHub 上的配置暂不可用，请在配置上线后重试' : error.message;
+    publishMessage = `${reason}。草稿已保留。`;
+  } finally {
+    writing = false;
+    renderManagement();
+  }
 }
 
 function stateOf(source) {
@@ -71,10 +176,86 @@ function button(text, action, disabled = false) {
   return node;
 }
 
+function enhanceFilter(select) {
+  const filter = element('details');
+  filter.className = 'filter-menu';
+  filter.dataset.filterFor = select.id;
+  const trigger = element('summary');
+  trigger.className = 'filter-trigger';
+  const label = element('span');
+  trigger.append(label);
+  const menu = element('div');
+  menu.className = 'filter-options';
+  menu.setAttribute('role', 'group');
+  const name = select.getAttribute('aria-label');
+  menu.setAttribute('aria-label', name);
+  filter.append(trigger, menu);
+  select.after(filter);
+  select.hidden = true;
+
+  function syncSelection() {
+    label.textContent = select.selectedOptions[0]?.label ?? '';
+    trigger.setAttribute('aria-label', `${name} · ${label.textContent}`);
+    for (const option of menu.children) {
+      option.setAttribute('aria-pressed', String(option.dataset.value === select.value));
+    }
+  }
+
+  function syncOptions() {
+    const options = Array.from(select.options, option => {
+      const choice = button(option.label, () => {
+        filter.open = false;
+        trigger.focus();
+        if (select.value === option.value) return;
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }, option.disabled);
+      choice.dataset.value = option.value;
+      choice.tabIndex = -1;
+      return choice;
+    });
+    menu.replaceChildren(...options);
+    syncSelection();
+  }
+
+  select.addEventListener('change', syncSelection);
+  document.addEventListener('pointerdown', event => {
+    if (!filter.contains(event.target)) filter.open = false;
+  });
+  filter.addEventListener('focusout', event => {
+    if (event.relatedTarget && !filter.contains(event.relatedTarget)) filter.open = false;
+  });
+  filter.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && filter.open) {
+      event.preventDefault();
+      filter.open = false;
+      trigger.focus();
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    const options = [...menu.querySelectorAll('button:not(:disabled)')];
+    if (!options.length) return;
+    event.preventDefault();
+    filter.open = true;
+    const focused = options.indexOf(document.activeElement);
+    const selected = options.findIndex(option => option.dataset.value === select.value);
+    const next = {
+      ArrowDown: focused < 0 ? Math.max(0, selected) : Math.min(options.length - 1, focused + 1),
+      ArrowUp: focused < 0 ? Math.max(0, selected) : Math.max(0, focused - 1),
+      Home: 0,
+      End: options.length - 1,
+    }[event.key];
+    options[next].focus();
+  });
+
+  syncOptions();
+  return syncOptions;
+}
+
 function render() {
   if (!config) return;
   const query = $('search').value.trim().toLowerCase();
-  const filter = $('filter').querySelector('[aria-pressed="true"]').dataset.filter;
+  const filter = $('filter').value;
   const visible = config.sources.filter(source => {
     const searchable = [source.name, source.id, ...source.urls].join(' ').toLowerCase();
     return searchable.includes(query) && (filter === 'all' || stateOf(source) === filter);
@@ -132,7 +313,8 @@ async function probe(source, result, control) {
   result.textContent = '正在测试…';
   const errors = [];
   try {
-    if (location.origin === 'http://127.0.0.1:8765') {
+    const localSource = localSources.find(item => item.id === source.id);
+    if (location.origin === 'http://127.0.0.1:8765' && comparableJson(localSource) === comparableJson(source)) {
       const response = await fetch(`probe?id=${encodeURIComponent(source.id)}`, { method: 'POST' });
       if (response.ok) {
         const tested = await response.json();
@@ -178,32 +360,16 @@ function openEditor(source) {
   editor.showModal();
 }
 
-async function save(change, description) {
-  if (!token) throw new Error('请先在页面顶部设置 GitHub 令牌。');
-  if (!sha) throw new Error('请重新设置令牌，读取 GitHub 上的最新源清单。');
-  writing = true;
+function changeSources(sources) {
+  config = { ...config, sources };
   render();
-  try {
-    const next = { ...config, sources: change(config.sources) };
-    sha = await writeGithubFile(sourcesPath, token, sha, next, description);
-    config = next;
-    $('message').textContent = '已保存到 GitHub。可在更新记录中查看订阅生成进度。';
-  } catch (error) {
-    if (error.status === 409) {
-      sha = undefined;
-      throw new Error('源清单已被修改。请重新加载页面，再核对并保存。');
-    }
-    throw error;
-  } finally {
-    writing = false;
-    render();
-  }
+  siteManagement.render();
+  onDraftChange();
 }
 
-form.addEventListener('submit', async event => {
+form.addEventListener('submit', event => {
   event.preventDefault();
-  const submit = event.submitter;
-  submit.disabled = true;
+  if (writing) return;
   try {
     const { name, id, urls } = Object.fromEntries(new FormData(form));
     const addresses = urls.split(/\r?\n/).map(url => url.trim()).filter(Boolean);
@@ -214,29 +380,17 @@ form.addEventListener('submit', async event => {
     const previous = config.sources.find(source => source.id === editingId);
     if (!previous && config.sources.some(source => source.id === id)) throw new Error('这个源 ID 已存在。');
     const updated = { ...previous, id, name: name.trim(), urls: addresses };
-    await save(sources => previous ? sources.map(source => source.id === id ? updated : source) : [...sources, updated], `${previous ? '编辑' : '新增'} TVBox 源 ${id}`);
     statusById.delete(id);
-    render();
+    changeSources(previous ? config.sources.map(source => source.id === id ? updated : source) : [...config.sources, updated]);
     editor.close();
   } catch (error) {
     $('edit-message').textContent = error.message;
-  } finally {
-    submit.disabled = false;
   }
 });
 
-async function removeSource(source) {
-  if (!token) {
-    tokenDialog.showModal();
-    return;
-  }
-  if (!confirm(`从订阅中删除「${source.name}」？`)) return;
-  try {
-    await save(sources => sources.filter(item => item.id !== source.id), `删除 TVBox 源 ${source.id}`);
-    statusById.delete(source.id);
-  } catch (error) {
-    $('message').textContent = error.message;
-  }
+function removeSource(source) {
+  if (!confirm(`将删除「${source.name}」的操作加入草稿？`)) return;
+  changeSources(config.sources.filter(item => item.id !== source.id));
 }
 
 function rememberedToken() {
@@ -258,43 +412,42 @@ function storeToken(value) {
 }
 
 async function connectToken(value, remember, restoring = false) {
-  const previousToken = token;
-  token = value;
-  $('auth').disabled = true;
   writing = true;
-  render();
+  renderManagement();
   try {
-    const remote = await readGithubFile(sourcesPath, token);
-    config = remote.data;
-    sha = remote.sha;
-    siteManagement.setToken(token);
+    const [sources, sites] = await Promise.allSettled([
+      readGithubFile(sourcesPath, value), readGithubFile(preferencesPath, value),
+    ]);
+    if (sources.status === 'rejected') throw sources.reason;
+    if (!sourceChanged()) sourceBaseline = config = sources.value;
+    if (sites.status === 'fulfilled') siteManagement.usePublished(sites.value);
+    token = value;
     const stored = restoring || storeToken(remember ? token : '');
     $('auth').textContent = '管理 GitHub 令牌';
-    $('message').textContent = stored ? '已连接 GitHub，可以编辑源。' : '已连接 GitHub，但浏览器无法更新令牌保存设置。';
+    if (!publishConflict) publishMessage = stored ? '' : '已连接 GitHub，浏览器无法保存令牌。';
   } catch (error) {
-    token = previousToken;
     if (restoring && error.message === 'HTTP 401') storeToken('');
-    $('message').textContent = `GitHub 读取失败（${error.message}），请检查令牌或网络。`;
+    publishMessage = `GitHub 读取失败（${error.message}），请检查令牌或网络。`;
   } finally {
-    $('auth').disabled = false;
     writing = false;
-    render();
+    renderManagement();
   }
 }
 
-$('auth').addEventListener('click', () => {
+function openTokenDialog() {
   tokenForm.elements.remember.checked = Boolean(rememberedToken());
   tokenDialog.showModal();
-});
+}
+
+$('auth').addEventListener('click', openTokenDialog);
 $('clear-token').addEventListener('click', () => {
   token = '';
-  sha = undefined;
-  siteManagement.setToken('');
   const cleared = storeToken('');
   $('auth').textContent = '设置 GitHub 令牌';
-  $('message').textContent = cleared ? '已清除令牌。' : '无法清除浏览器保存的令牌，请清除此网站的数据。';
+  publishMessage = cleared ? '已清除令牌。' : '无法清除浏览器保存的令牌，请清除此网站的数据。';
   tokenForm.reset();
   tokenDialog.close();
+  renderPublish();
 });
 tokenForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -309,9 +462,82 @@ tokenForm.addEventListener('submit', event => {
   tokenDialog.close();
   void connectToken(value, remember);
 });
+$('publish').addEventListener('click', publish);
+$('reload-published').addEventListener('click', async () => {
+  if (!token) {
+    openTokenDialog();
+    return;
+  }
+  writing = true;
+  renderManagement();
+  try {
+    const head = await readHead(token);
+    const [sources, sites] = await Promise.all([
+      readGithubFile(sourcesPath, token, head), readGithubFile(preferencesPath, token, head),
+    ]);
+    siteManagement.usePublished(sites, true);
+    sourceBaseline = config = sources;
+    publishConflict = false;
+    publishMessage = '已读取 GitHub 上的配置。';
+  } catch (error) {
+    publishMessage = `GitHub 读取失败（${error.message}）。草稿已保留。`;
+  } finally {
+    writing = false;
+    renderManagement();
+  }
+});
+window.addEventListener('beforeunload', event => {
+  if (!pendingChanges().length) return;
+  event.preventDefault();
+  event.returnValue = true;
+});
 for (const control of document.querySelectorAll('[data-close]')) {
   control.addEventListener('click', () => $(control.dataset.close).close());
 }
+
+function selectAddress(field) {
+  field.focus({ preventScroll: true });
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+}
+
+async function copySubscriptionAddress(url) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      return true;
+    }
+  } catch {
+    // The host browser can reject Async Clipboard while still allowing selection-based copying.
+  }
+
+  if (typeof document.execCommand !== 'function') return false;
+  const previousFocus = document.activeElement;
+  const field = element('textarea');
+  field.className = 'clipboard-buffer';
+  field.value = url;
+  field.readOnly = true;
+  field.tabIndex = -1;
+  document.body.append(field);
+  try {
+    selectAddress(field);
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+const copyDialog = $('copy-dialog');
+const copyAddress = $('copy-address');
+let copyTrigger;
+let copyFeedback;
+let copyingSubscription = false;
+$('select-copy-address').addEventListener('click', () => selectAddress(copyAddress));
+copyDialog.addEventListener('close', () => copyTrigger?.focus({ preventScroll: true }));
+
 for (const [label, filename, accelerated] of [
   ['多仓聚合', '多仓订阅.json', false],
   ['单仓聚合', '单仓聚合.json', false],
@@ -325,44 +551,35 @@ for (const [label, filename, accelerated] of [
   badge.className = accelerated ? 'route accelerated' : 'route';
   const address = element('code', url);
   address.title = url;
+  const feedback = element('p');
+  feedback.className = 'subscription-feedback';
+  feedback.setAttribute('role', 'status');
   const copy = button('复制', async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      copy.textContent = '已复制';
-      window.setTimeout(() => { copy.textContent = '复制'; }, 1500);
-    } catch {
-      $($('sites-panel').hidden ? 'message' : 'site-message').textContent = url;
-    }
+    if (copyingSubscription) return;
+    copyingSubscription = true;
+    if (copyFeedback) copyFeedback.textContent = '';
+    copyFeedback = feedback;
+    feedback.dataset.copied = 'false';
+    feedback.textContent = '正在复制…';
+    const copied = await copySubscriptionAddress(url);
+    copyingSubscription = false;
+    feedback.dataset.copied = String(copied);
+    feedback.textContent = copied ? '已复制订阅地址。' : '自动复制未成功，请手动复制。';
+    if (copied) return;
+
+    copyTrigger = copy;
+    $('copy-label').textContent = `${label}订阅地址`;
+    copyAddress.value = url;
+    if (!copyDialog.open) copyDialog.showModal();
+    selectAddress(copyAddress);
   });
   copy.setAttribute('aria-label', `复制${label}`);
-  row.append(badge, address, copy);
+  row.append(badge, address, copy, feedback);
   $('subscriptions').append(row);
 }
 $('search').addEventListener('input', render);
-const statusFilter = $('filter');
-const statusTrigger = statusFilter.querySelector('summary');
-
-statusFilter.addEventListener('click', event => {
-  const option = event.target.closest('[data-filter]');
-  if (!option) return;
-  statusFilter.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-  option.setAttribute('aria-pressed', 'true');
-  $('filter-label').textContent = option.textContent;
-  statusFilter.open = false;
-  statusTrigger.focus();
-  render();
-});
-
-statusFilter.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !statusFilter.open) return;
-  event.preventDefault();
-  statusFilter.open = false;
-  statusTrigger.focus();
-});
-
-document.addEventListener('click', event => {
-  if (!statusFilter.contains(event.target)) statusFilter.open = false;
-});
+enhanceFilter($('filter'));
+$('filter').addEventListener('change', render);
 const latencySortButtons = document.querySelectorAll('[data-latency-sort]');
 for (const control of latencySortButtons) {
   control.addEventListener('click', () => {
@@ -406,7 +623,8 @@ async function start() {
     $('updated').textContent = '暂时无法读取更新状态';
   }
   if (sources.status === 'fulfilled') {
-    config ??= sources.value;
+    localSources = sources.value.sources;
+    if (!config) sourceBaseline = config = sources.value;
     render();
   } else if (!config) {
     $('message').textContent = '无法读取配置源，请刷新后重试。';
@@ -415,8 +633,10 @@ async function start() {
 }
 
 const siteManagement = initSiteManagement({
-  readJson, readGithubFile, writeGithubFile, element, button,
+  readJson, element, button, enhanceFilter,
   getSources: () => config?.sources ?? [],
+  isWriting: () => writing,
+  onDraftChange,
 });
 start();
 const savedToken = rememberedToken();

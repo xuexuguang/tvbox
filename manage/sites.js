@@ -1,4 +1,4 @@
-const preferencesPath = 'config/site_preferences.json';
+export const preferencesPath = 'config/site_preferences.json';
 const pageSize = 50;
 const emptyPreferences = () => ({ hidden: [], pinned: [] });
 const identity = ({ source, warehouse, key }) => JSON.stringify([source, warehouse ?? null, key]);
@@ -36,7 +36,7 @@ function readPreferences(data) {
   return preferences;
 }
 
-export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, element, button, getSources }) {
+export function initSiteManagement({ readJson, element, button, enhanceFilter, getSources, isWriting, onDraftChange }) {
   const $ = id => document.getElementById(id);
   const sourceTab = $('sources-tab');
   const siteTab = $('sites-tab');
@@ -45,8 +45,8 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
   const search = $('site-search');
   const sourceFilter = $('site-source');
   const stateFilter = $('site-filter');
-  const saveButton = $('site-save');
-  const reloadButton = $('site-reload');
+  const syncSources = enhanceFilter(sourceFilter);
+  enhanceFilter(stateFilter);
   const moreButton = $('site-more');
   const rows = $('site-rows');
 
@@ -55,7 +55,6 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
   let preferencesError = '';
   let draft = emptyPreferences();
   let baseline;
-  let session;
   let visibleCount = pageSize;
 
   function hasChanges() {
@@ -64,16 +63,8 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
 
   function render(revealId) {
     if (sitePanel.hidden) return;
-    const canEdit = Boolean(catalog && baseline && !session?.busy);
-    const dirty = hasChanges();
-    saveButton.disabled = !canEdit || !session?.sha || session.conflict || !dirty;
-    reloadButton.hidden = !session?.retry;
-    reloadButton.disabled = Boolean(session?.busy);
-    reloadButton.textContent = session?.conflict && dirty ? '重新读取并放弃草稿' : '重新读取 GitHub';
-    $('site-update-log').hidden = !session?.pending;
-    const connectionMessage = session?.message || (!session && '可以先调整，连接 GitHub 后保存。');
-    $('site-message').textContent = catalogError || (!baseline && preferencesError)
-      || [dirty && '有未保存的站点调整。', connectionMessage].filter(Boolean).join(' ');
+    const canEdit = Boolean(catalog && baseline && !isWriting());
+    $('site-message').textContent = catalogError || (!baseline && preferencesError) || '';
 
     const pinned = new Map(draft.pinned.map((site, index) => [identity(site), index]));
     const hidden = new Set(draft.hidden.map(identity));
@@ -83,9 +74,16 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
     }
     const sourceNames = new Map(getSources().map(source => [source.id, source.name]));
     const sourceIds = [...new Set([...sites.values()].map(site => site.source))];
-    const selectedSource = sourceFilter.value;
-    sourceFilter.replaceChildren(new Option('全部来源', ''), ...sourceIds.map(id => new Option(sourceNames.get(id) ?? id, id)));
-    sourceFilter.value = sourceIds.includes(selectedSource) ? selectedSource : '';
+    const choices = [['', '全部来源'], ...sourceIds.map(id => [id, sourceNames.get(id) ?? id])];
+    if (sourceFilter.length !== choices.length || choices.some(([id, name], index) => {
+      const option = sourceFilter.options[index];
+      return option.value !== id || option.label !== name;
+    })) {
+      const selectedSource = sourceFilter.value;
+      sourceFilter.replaceChildren(...choices.map(([id, name]) => new Option(name, id)));
+      sourceFilter.value = sourceIds.includes(selectedSource) ? selectedSource : '';
+      syncSources();
+    }
 
     const state = stateFilter.value;
     const query = search.value.trim().toLowerCase();
@@ -178,7 +176,7 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
 
   function updateDraft(next, revealId) {
     draft = next;
-    if (session && !session.retry) session.message = '';
+    onDraftChange();
     render(revealId);
   }
 
@@ -194,37 +192,6 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
     const pinned = [...draft.pinned];
     [pinned[index], pinned[target]] = [pinned[target], pinned[index]];
     updateDraft({ ...draft, pinned });
-  }
-
-  async function loadRemote(current, discardDraft = false) {
-    current.busy = true;
-    current.message = '正在读取 GitHub 上的站点设置…';
-    render();
-    try {
-      const file = await readGithubFile(preferencesPath, current.token);
-      if (session !== current) return;
-      const remote = readPreferences(file.data);
-      const dirty = hasChanges();
-      if (dirty && !discardDraft && JSON.stringify(remote) !== JSON.stringify(baseline)) {
-        current.conflict = current.retry = true;
-        current.message = 'GitHub 站点设置已有更新。可以继续查看草稿，重新读取会放弃本页调整。';
-        return;
-      }
-      baseline = remote;
-      if (!dirty || discardDraft) draft = remote;
-      current.sha = file.sha;
-      current.retry = current.conflict = false;
-      current.message = '';
-    } catch (error) {
-      current.sha = undefined;
-      current.retry = true;
-      current.message = error.message === 'HTTP 404'
-        ? 'GitHub 上的站点设置待发布。可以先在当前页面调整，发布后重新读取即可保存。'
-        : `无法读取 GitHub 上的站点设置（${error.message}）。`;
-    } finally {
-      current.busy = false;
-      render();
-    }
   }
 
   async function loadCatalog() {
@@ -276,40 +243,17 @@ export function initSiteManagement({ readJson, readGithubFile, writeGithubFile, 
   sourceFilter.addEventListener('change', resetList);
   stateFilter.addEventListener('change', resetList);
   moreButton.addEventListener('click', () => { visibleCount += pageSize; render(); });
-  reloadButton.addEventListener('click', () => { if (session) void loadRemote(session, session.conflict); });
-  saveButton.addEventListener('click', async () => {
-    const current = session;
-    if (!current?.sha || current.busy || current.conflict || !hasChanges()) return;
-    current.busy = true;
-    current.message = '正在保存站点设置…';
-    render();
-    try {
-      current.sha = await writeGithubFile(preferencesPath, current.token, current.sha, draft, '更新 TVBox 站点设置');
-      if (session !== current) return;
-      baseline = draft;
-      current.pending = true;
-      current.message = '已保存，待发布。';
-    } catch (error) {
-      if (error.status === 409) {
-        current.conflict = current.retry = true;
-        current.message = '站点设置已被其他人修改，草稿已保留。请核对后重新读取。';
-      } else {
-        current.message = error.message;
-      }
-    } finally {
-      current.busy = false;
-      render();
-    }
-  });
-
   void loadCatalog();
   return {
     render,
-    setToken(token) {
-      if (session?.token === token) return;
-      session = token ? { token } : undefined;
-      if (session) void loadRemote(session);
-      else render();
+    changes() {
+      return hasChanges() ? { path: preferencesPath, label: '站点设置', baseline, data: draft } : undefined;
+    },
+    usePublished(data, discardDraft = false) {
+      if (discardDraft || !hasChanges()) baseline = draft = readPreferences(data);
+    },
+    markPublished() {
+      baseline = draft;
     },
   };
 }
