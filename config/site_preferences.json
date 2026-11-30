@@ -87,6 +87,10 @@
     {
       "source": "tvyuan",
       "key": "csp_FirstAid"
+    },
+    {
+      "source": "fantaiying",
+      "key": "seed"
     }
   ],
   "pinned": [],
