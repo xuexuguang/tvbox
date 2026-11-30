@@ -5017,7 +5017,7 @@
       "ext": "Y360"
     },
     {
-      "name": "📂┃资源┃中心",
+      "name": "📂️┃资源┃中心",
       "key": "MyAll",
       "type": 3,
       "api": "csp_MyAllAmns",
@@ -7007,15 +7007,6 @@
       }
     },
     {
-      "key": "qist_云播",
-      "name": "云播 • APP",
-      "type": 3,
-      "api": "csp_AppYB",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "未来",
       "name": "未来 • APP",
       "type": 3,
@@ -7274,7 +7265,22 @@
       "ext": {
         "site": "https://allinadmin.oss-cn-hangzhou.aliyuncs.com/bk/9.txt",
         "dataKey": "88689667dce61725",
-        "dataIv": "88689667dce61725"
+        "dataIv": "88689667dce61725",
+        "ua": "ExoPlayerLib/2.18.1"
+      }
+    },
+    {
+      "key": "ACFun",
+      "name": "ACFun • 合集",
+      "type": 3,
+      "api": "csp_ACFun",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.433
       }
     },
     {
@@ -7493,13 +7499,6 @@
         "type": "list"
       },
       "timeout": 60
-    },
-    {
-      "key": "红果短剧",
-      "name": "红果 • 短剧",
-      "type": 3,
-      "api": "./py/红果短剧.py",
-      "genre": "shortdrama"
     },
     {
       "key": "qist_七猫短剧",
@@ -8397,15 +8396,6 @@
       }
     },
     {
-      "key": "qist-xiaosa_云播",
-      "name": "云播 • APP",
-      "type": 3,
-      "api": "csp_AppYB",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "qist-xiaosa_未来",
       "name": "未来 • APP",
       "type": 3,
@@ -8664,7 +8654,22 @@
       "ext": {
         "site": "https://allinadmin.oss-cn-hangzhou.aliyuncs.com/bk/9.txt",
         "dataKey": "88689667dce61725",
-        "dataIv": "88689667dce61725"
+        "dataIv": "88689667dce61725",
+        "ua": "ExoPlayerLib/2.18.1"
+      }
+    },
+    {
+      "key": "qist-xiaosa_ACFun",
+      "name": "ACFun • 合集",
+      "type": 3,
+      "api": "csp_ACFun",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.433
       }
     },
     {
@@ -8889,13 +8894,6 @@
         "type": "list"
       },
       "timeout": 60
-    },
-    {
-      "key": "qist-xiaosa_红果短剧",
-      "name": "红果 • 短剧",
-      "type": 3,
-      "api": "./py/红果短剧.py",
-      "genre": "shortdrama"
     },
     {
       "key": "qist-xiaosa_七猫短剧",
@@ -15419,7 +15417,7 @@
       "timeout": 60
     },
     {
-      "key": "tvyuan_红果短剧",
+      "key": "红果短剧",
       "name": "[62ms|潇洒] 红果 • 短剧",
       "type": 3,
       "api": "./py/红果短剧.py",
