@@ -42,17 +42,6 @@
       "ext": {}
     },
     {
-      "key": "seed",
-      "name": "💡聚剧┃四盘",
-      "type": 3,
-      "api": "csp_SeedhubGuard",
-      "ext": "5++kwLhNYm9UrO9wh7Dl7eKamTee4s/5",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "indexs": 0
-    },
-    {
       "key": "粤迷",
       "name": "🦊粤迷┃港剧",
       "type": 3,
@@ -17677,7 +17666,7 @@
       "ext": {}
     },
     {
-      "key": "tvyuan_seed",
+      "key": "seed",
       "name": "[170ms|饭太硬] 💡聚剧┃四盘",
       "type": 3,
       "api": "csp_SeedhubGuard",
