@@ -586,8 +586,14 @@ def main() -> int:
     fetched = []  # [(sid, name, data_dict), ...] 用于聚合单仓
     sites = []  # 所有源过滤前的站点清单，写入 _sites.json 供管理页使用
 
-    sources_list = cfg.get("sources", [])
-    regular_sources = [source for source in sources_list if source.get("id") != "fantaiying"]
+    active_sources = []
+    disabled_sources = []
+    for source in cfg.get("sources", []):
+        if source.get("enabled") is False:
+            disabled_sources.append({"id": source["id"], "name": source["name"], "enabled": False, "ok": False})
+        else:
+            active_sources.append(source)
+    regular_sources = [source for source in active_sources if source.get("id") != "fantaiying"]
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         for entry, data, warehouses, inventory in executor.map(
             lambda source: update_source(source, raw_base, rules), regular_sources
@@ -602,35 +608,37 @@ def main() -> int:
                 fetched.append((sid, name, data))
 
     # 2. 再按特殊源处理（如饭太硬：先跑 tsjm.py，失败回退本地缓存，并覆盖常规源里的同名项，排在首位）
-    fty_entry, fty_sub, fty_fetched = run_fantaiying(raw_base)
-    fty_warehouses = []
-    fty_sites = []
-    if fty_entry["ok"]:
-        sid, name, data = fty_fetched
-        fty_source = next((source for source in sources_list if source.get("id") == sid), {})
-        origin = next(iter(fty_source.get("urls", [])), "")
-        try:
-            data, fty_warehouses = publish_config(sid, data, origin, raw_base, rules, fty_sites)
-            fty_fetched = sid, name, data
-        except (OSError, ValueError) as error:
-            fty_entry.update(ok=False, error=str(error))
-    status["sources"] = [
-        s for s in status["sources"]
-        if s.get("id") != fty_entry["id"] and s.get("name") != fty_entry["name"]
-    ]
-    status["sources"].insert(0, fty_entry)
+    fty_source = next((source for source in active_sources if source.get("id") == "fantaiying"), None)
+    if fty_source is not None:
+        fty_entry, fty_sub, fty_fetched = run_fantaiying(raw_base)
+        fty_warehouses = []
+        fty_sites = []
+        if fty_entry["ok"]:
+            sid, name, data = fty_fetched
+            origin = next(iter(fty_source.get("urls", [])), "")
+            try:
+                data, fty_warehouses = publish_config(sid, data, origin, raw_base, rules, fty_sites)
+                fty_fetched = sid, name, data
+            except (OSError, ValueError) as error:
+                fty_entry.update(ok=False, error=str(error))
+        status["sources"] = [
+            s for s in status["sources"]
+            if s.get("id") != fty_entry["id"] and s.get("name") != fty_entry["name"]
+        ]
+        status["sources"].insert(0, fty_entry)
 
-    subscriptions = [u for u in subscriptions if u.get("name") != fty_entry["name"]]
-    fetched = [item for item in fetched if item[0] != fty_entry["id"]]
-    if fty_entry["ok"]:
-        sites[:0] = fty_sites
-        if not fty_warehouses or any(field in fty_fetched[2] for field in TVBOX_KEYS):
-            fty_warehouses.insert(0, fty_sub)
-        subscriptions[:0] = fty_warehouses
-        fetched.insert(0, fty_fetched)
+        subscriptions = [u for u in subscriptions if u.get("name") != fty_entry["name"]]
+        fetched = [item for item in fetched if item[0] != fty_entry["id"]]
+        if fty_entry["ok"]:
+            sites[:0] = fty_sites
+            if not fty_warehouses or any(field in fty_fetched[2] for field in TVBOX_KEYS):
+                fty_warehouses.insert(0, fty_sub)
+            subscriptions[:0] = fty_warehouses
+            fetched.insert(0, fty_fetched)
 
     ok_count = sum(1 for s in status["sources"] if s.get("ok"))
     total = len(status["sources"])
+    status["sources"].extend(disabled_sources)
 
     # 生成多仓订阅文件（影视仓"订阅/多仓"格式）
     sub_path = os.path.join(OUTPUT_DIR, "多仓订阅.json")
@@ -638,7 +646,7 @@ def main() -> int:
         json.dump({"urls": subscriptions}, f, ensure_ascii=False, indent=2)
 
     # 生成聚合单仓文件（把所有成功源的 sites/lives/parses 合并成一个单仓）
-    merged = merge_configs(fetched, rules)
+    merged = merge_configs(fetched, rules) if active_sources else {"sites": []}
     merged_path = os.path.join(OUTPUT_DIR, "单仓聚合.json")
     if merged is not None:
         with open(merged_path, "w", encoding="utf-8") as f:
@@ -656,7 +664,7 @@ def main() -> int:
     print("\n" + "=" * 50)
     print(f"本次更新：{ok_count}/{total} 个源成功")
     print(f"多仓订阅：{sub_path}")
-    if ok_count == 0:
+    if active_sources and ok_count == 0:
         print("没有任何源更新成功，返回非 0 退出码。")
         return 1
     return 0

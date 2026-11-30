@@ -37,6 +37,7 @@ small { display: block; }
 [data-state="可用"] { color: #176543; }
 [data-state="缓存可用"] { color: #835400; }
 [data-state="失败"] { color: #a2233d; }
+[data-state="已禁用"] { color: var(--muted); }
 dialog { width: min(480px, calc(100% - 24px)); border: 1px solid var(--line); border-radius: 10px; padding: 24px; color: var(--ink); }
 dialog::backdrop { background: #16274288; }
 label { display: grid; gap: 4px; margin: 12px 0; }

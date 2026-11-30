@@ -159,10 +159,16 @@ async function publish() {
 }
 
 function stateOf(source) {
-  const status = statusById.get(source.id);
+  if (source.enabled === false) return '已禁用';
+  const status = sourceHealth(source);
   if (!status) return '待检测';
   if (status.cached) return '缓存可用';
   return status.ok ? '可用' : '失败';
+}
+
+function sourceHealth(source) {
+  const status = statusById.get(source.id);
+  return source.enabled === false || status?.enabled === false ? undefined : status;
 }
 
 function element(tag, text) {
@@ -273,8 +279,8 @@ function render() {
   if (latencySort !== 'none') {
     const direction = latencySort === 'ascending' ? 1 : -1;
     visible.sort((left, right) => {
-      const leftMs = statusById.get(left.id)?.request_ms;
-      const rightMs = statusById.get(right.id)?.request_ms;
+      const leftMs = sourceHealth(left)?.request_ms;
+      const rightMs = sourceHealth(right)?.request_ms;
       if (leftMs == null) return rightMs == null ? 0 : 1;
       if (rightMs == null) return -1;
       return direction * (leftMs - rightMs);
@@ -287,7 +293,7 @@ function render() {
     badge.textContent = `${label} ${config.sources.filter(source => stateOf(source) === label).length}`;
   }
   $('sources').replaceChildren(...visible.map(source => {
-    const status = statusById.get(source.id);
+    const status = sourceHealth(source);
     const row = document.createElement('tr');
     const name = row.insertCell();
     name.append(element('strong', source.name), element('small', source.id));
@@ -306,6 +312,7 @@ function render() {
     const result = element('small', '');
     result.setAttribute('role', 'status');
     actions.append(button('测试', event => probe(source, result, event.currentTarget)), ' ',
+      button(source.enabled === false ? '启用' : '禁用', () => toggleSource(source), writing), ' ',
       button('编辑', () => openEditor(source), writing), ' ',
       button('删除', () => removeSource(source), writing), result);
     return row;
@@ -324,7 +331,8 @@ async function probe(source, result, control) {
   const errors = [];
   try {
     const localSource = localSources.find(item => item.id === source.id);
-    if (location.origin === 'http://127.0.0.1:8765' && comparableJson(localSource) === comparableJson(source)) {
+    if (location.origin === 'http://127.0.0.1:8765' && localSource
+        && comparableJson({ ...localSource, enabled: undefined }) === comparableJson({ ...source, enabled: undefined })) {
       const response = await fetch(`probe?id=${encodeURIComponent(source.id)}`, { method: 'POST' });
       if (response.ok) {
         const tested = await response.json();
@@ -375,6 +383,13 @@ function changeSources(sources) {
   render();
   siteManagement.render();
   onDraftChange();
+}
+
+function toggleSource(source) {
+  const updated = { ...source, enabled: source.enabled === false };
+  const baseline = sourceBaseline?.sources.find(item => item.id === source.id);
+  if (updated.enabled && baseline?.enabled === undefined) delete updated.enabled;
+  changeSources(config.sources.map(item => item.id === source.id ? updated : item));
 }
 
 form.addEventListener('submit', event => {
