@@ -4886,6 +4886,12 @@
     },
     {
       "source": "qist",
+      "key": "红果短剧",
+      "name": "红果 • 短剧",
+      "rule_filtered": false
+    },
+    {
+      "source": "qist",
       "key": "热播影视",
       "name": "热播 • APP",
       "rule_filtered": false
