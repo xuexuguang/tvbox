@@ -29,7 +29,6 @@ python3 scripts/manage_server.py
 | --- | --- |
 | 添加源、调整主备地址 | [源清单](config/sources.json)。地址按填写顺序尝试。 |
 | 暂停或恢复配置源 | 每条源可选 `enabled`，默认启用。设为 `false` 后，下次更新会跳过抓取，并将该源及其子仓移出订阅和站点清单。已复制的独立源链接仍可读取上次生成的文件。全部禁用时生成空订阅。 |
-| 跨来源隐藏站点 | [站点设置](config/site_preferences.json) 中的 `global_hidden`。每条规则按站点 `key` 或完整名称精确匹配，可保留备注和分类。 |
 | 调整指定来源的站点 | 在「站点管理」操作，发布后写入同一文件的 `hidden` 和 `pinned`。按来源和原始 `key` 匹配，子仓另带 `warehouse`，隐藏优先生效。 |
 
 提交源清单或站点设置到 `main` 会触发更新。[GitHub Actions](.github/workflows/update.yml) 也会在每天 **03:00、11:00、17:00（北京时间）** 定时运行，支持手动触发。
