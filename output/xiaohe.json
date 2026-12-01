@@ -505,16 +505,6 @@
       "ext": "./lib/哔哩经典.json"
     },
     {
-      "key": "py_cctv_企鹅",
-      "name": "📺体育｜直播",
-      "type": 3,
-      "api": "py_cctv_full",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "./lib/py_企鹅体育.py"
-    },
-    {
       "key": "mtv_xp_动漫巴士",
       "name": "🐼动漫丨巴士",
       "type": 3,
@@ -533,16 +523,6 @@
       "quickSearch": 1,
       "filterable": 1,
       "ext": "./lib/维奇动漫.json"
-    },
-    {
-      "key": "csp_Yj1211",
-      "name": "🎧综合｜直播",
-      "type": 3,
-      "api": "csp_Yj1211",
-      "playerType": 1,
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0
     },
     {
       "key": "小灯塔科学",

@@ -150,18 +150,6 @@
       "changeable": 1
     },
     {
-      "key": "游戏 | 直播",
-      "name": "游戏 | 直播",
-      "type": 3,
-      "api": "csp_Living",
-      "searchable": 1,
-      "changeable": 0,
-      "ext": {
-        "siteUrl": "https://bt.muxia.fun/api",
-        "commonConfig": "./json/peizhi.json"
-      }
-    },
-    {
       "key": "玩偶 | 木偶",
       "name": "玩偶 | 木偶",
       "type": 3,
