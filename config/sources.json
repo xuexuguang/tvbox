@@ -9,7 +9,8 @@
         "http://www.xn--sss604efuw.net/tv",
         "http://www.xn--sss604efuw.cc/tv",
         "http://www.xn--sss604efuw.xyz/tv"
-      ]
+      ],
+      "pin_order": 1
     },
     {
       "id": "wangerxiao",
@@ -55,14 +56,16 @@
       "name": "嗷呜线路",
       "urls": [
         "https://9763.kstore.vip/aowu.json"
-      ]
+      ],
+      "pin_order": 3
     },
     {
       "id": "hezimi",
       "name": "🚀盒子迷",
       "urls": [
         "https://盒子迷.top/禁止贩卖"
-      ]
+      ],
+      "pin_order": 2
     },
     {
       "id": "dxawi",
