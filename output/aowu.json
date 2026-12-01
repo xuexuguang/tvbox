@@ -328,60 +328,6 @@
       "changeable": 1
     },
     {
-      "name": "🐱┃嗷嗚┃动漫",
-      "key": "DMlmm",
-      "type": 3,
-      "api": "csp_DMlmmAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🐱┃新帆┃动漫",
-      "key": "DMxifan",
-      "type": 3,
-      "api": "csp_DMxifanAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🐱┃牛来┃动漫",
-      "key": "DMox",
-      "type": 3,
-      "api": "csp_DMoxAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🐱┃贝斯┃动漫",
-      "key": "DMbus",
-      "type": 3,
-      "api": "csp_DMbusAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🐱┃冬瓜┃动漫",
-      "key": "DMxigua",
-      "type": 3,
-      "api": "csp_DMxiguaAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🐱┃魔都┃动漫",
-      "key": "DMmodu",
-      "type": 3,
-      "api": "csp_DMmoduAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
       "name": "🛸┃厂长┃蓝光",
       "key": "Czzy",
       "type": 3,
@@ -572,44 +518,6 @@
         "type": "rect",
         "ratio": 1.433
       }
-    },
-    {
-      "name": "🏆┃瓜子┃体育",
-      "key": "GuaziLive",
-      "type": 3,
-      "api": "csp_GuaziLiveAmns",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 1,
-      "ext": "GuaziLive"
-    },
-    {
-      "name": "🏆┃飞球┃体育",
-      "key": "FeiqLive",
-      "type": 3,
-      "api": "csp_FeiqLiveAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🏆┃叭叭┃体育",
-      "key": "BbkqLive",
-      "type": 3,
-      "api": "csp_BbkqLiveAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "BbkqLive"
-    },
-    {
-      "name": "🏆┃咖啡┃体育",
-      "key": "KafLive",
-      "type": 3,
-      "api": "csp_KafLiveAmns",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 1
     },
     {
       "name": "🎉┃合集┃哔哩",

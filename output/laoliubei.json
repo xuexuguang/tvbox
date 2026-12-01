@@ -434,42 +434,6 @@
       "ext": "./libs/xyq/电影牛.json"
     },
     {
-      "key": "csp_Ysj",
-      "name": "🎀┃异界┃动漫",
-      "type": 3,
-      "api": "csp_Ysj",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "key": "csp_Dm84",
-      "name": "🚌┃动漫┃巴士",
-      "type": 3,
-      "api": "csp_Dm84",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "key": "csp_Anime1",
-      "name": "🌸┃日本┃动漫",
-      "type": 3,
-      "api": "csp_Anime1",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "key": "csp_Ying",
-      "name": "💮┃樱花┃动漫",
-      "type": 3,
-      "api": "csp_Ying",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
       "key": "聚短视频js",
       "name": "📽️聚短┃视频",
       "type": 3,
@@ -1838,17 +1802,6 @@
       "filterable": 1
     },
     {
-      "key": "mtv_xp_维奇动漫",
-      "name": "🐼维奇丨动漫",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/维奇动漫.json"
-    },
-    {
       "key": "cctv",
       "name": "📺央视｜大全",
       "type": 3,
@@ -1879,16 +1832,6 @@
       "filterable": 1,
       "jar": "./libs/jar/HCCX.jar",
       "ext": "./libs/hccx/哔哩经典.json"
-    },
-    {
-      "key": "py_qie",
-      "name": "🏀┃企鹅┃体育",
-      "type": 3,
-      "api": "py_qie",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "./libs/qie.py"
     },
     {
       "key": "py_cctv",
@@ -2013,27 +1956,6 @@
       "ext": "./libs/js/童趣.js"
     },
     {
-      "key": "csp_Bili",
-      "name": "🅱️┃哔哩┃合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/XBPQ.jar",
-      "ext": "./libs/bili.json"
-    },
-    {
-      "key": "js_B站精简",
-      "name": "🅱️┃哔哩┃精简",
-      "type": 3,
-      "api": "./libs/js/drpy2.min.js",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "./libs/js/B站精简.js"
-    },
-    {
       "key": "csp_Bili_meishi",
       "name": "🅱️┃美食┃合集",
       "type": 3,
@@ -2043,28 +1965,6 @@
       "filterable": 1,
       "jar": "./libs/jar/HCCX.jar",
       "ext": "./libs/hccx/美食合集.json"
-    },
-    {
-      "key": "csp_Bili_zyy",
-      "name": "🅱️┃中医┃药区",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/中医.json"
-    },
-    {
-      "key": "csp_Bili_TYjs",
-      "name": "🅱️┃体育┃健身",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/体育.json"
     },
     {
       "key": "csp_Bili_FBqx",
@@ -2078,17 +1978,6 @@
       "ext": "./libs/hccx/球队.json"
     },
     {
-      "key": "csp_Bili_Meinvw",
-      "name": "🅱️┃美女┃舞蹈",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/美女.json"
-    },
-    {
       "key": "csp_Bili_yanchh",
       "name": "🅱️┃歌手┃合集",
       "type": 3,
@@ -2098,17 +1987,6 @@
       "filterable": 1,
       "jar": "./libs/jar/HCCX.jar",
       "ext": "./libs/hccx/歌手.json"
-    },
-    {
-      "key": "csp_Bili_Nvtuan",
-      "name": "🅱️┃女团┃热舞",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/女团.json"
     },
     {
       "key": "csp_Bili_Yinl2",
@@ -2129,26 +2007,6 @@
       "searchable": 1,
       "changeable": 0,
       "ext": "./libs/js/alist1.json"
-    },
-    {
-      "key": "WebDAV",
-      "name": "WebDAV",
-      "type": 3,
-      "api": "csp_WebDAV",
-      "searchable": 1,
-      "changeable": 0,
-      "ext": "./libs/js/webdav.json"
-    },
-    {
-      "key": "短视频",
-      "name": "📱┃网红┃美女",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 0,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/短视频聚合.json"
     }
   ],
   "parses": [

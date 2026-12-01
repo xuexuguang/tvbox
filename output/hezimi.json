@@ -187,24 +187,6 @@
       "quickSearch": 1
     },
     {
-      "key": "双星99",
-      "name": "🌈双星｜动漫",
-      "type": 3,
-      "api": "csp_App99",
-      "ext": {
-        "host": "http://111.180.139.119:19987/app/bn",
-        "LoginPath": "https://gh-proxy.com/app/log",
-        "appkey": "®ë[×nÞãÎ8õý;ÝÍéæôßw",
-        "versionName": "6.4.9",
-        "name": "双子星动漫",
-        "package": "com.haiwang.liangxia.my.ym",
-        "buildNumber": "2001",
-        "buildSignature": "\u0003\u0003\u0003Í\u0000çÐõï@\u0003Þt\b]y\u000b_\u0002ã\u0003ã°7ô\u001dº÷ÏCð\u001e¸Ð@ïA\u0003½A\u0017Â"
-      },
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
       "key": "养生堂",
       "name": "📚养生｜知识",
       "type": 3,
