@@ -505,26 +505,6 @@
       "ext": "./lib/哔哩经典.json"
     },
     {
-      "key": "mtv_xp_动漫巴士",
-      "name": "🐼动漫丨巴士",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./lib/动漫巴士.json"
-    },
-    {
-      "key": "mtv_xp_维奇动漫",
-      "name": "🐼维奇丨动漫",
-      "type": 3,
-      "api": "csp_XBPQ",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./lib/维奇动漫.json"
-    },
-    {
       "key": "小灯塔科学",
       "name": "🌏小灯塔科学",
       "type": 3,
@@ -563,16 +543,6 @@
       "quickSearch": 1,
       "filterable": 1,
       "ext": "./lib/小灯塔国学.json"
-    },
-    {
-      "key": "兴趣健身",
-      "name": "🅱兴趣｜健身",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 1,
-      "filterable": 1,
-      "ext": "./lib/哔哩健身.json"
     },
     {
       "key": "天下美食",
