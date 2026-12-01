@@ -1918,7 +1918,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 11.27-1"
+      "name": "本机影库 | 12.01"
     },
     {
       "source": "easy",
@@ -2024,11 +2024,6 @@
       "source": "easy",
       "key": "双星",
       "name": "双子星 | 4K"
-    },
-    {
-      "source": "easy",
-      "key": "TVB云播",
-      "name": "无线 | 免扫4K"
     },
     {
       "source": "easy",
@@ -2172,22 +2167,22 @@
     },
     {
       "source": "easy",
-      "key": "dodotv22",
+      "key": "渡渡鸟",
       "name": "渡渡鸟 | 朝鲜族"
     },
     {
       "source": "easy",
-      "key": "showtv20",
-      "name": "秀映 | 朝鲜族"
-    },
-    {
-      "source": "easy",
-      "key": "meetgo17",
+      "key": "邂逅",
       "name": "邂逅 | 朝鲜族"
     },
     {
       "source": "easy",
-      "key": "tvzzang5",
+      "key": "秀映",
+      "name": "秀映 | 朝鲜族"
+    },
+    {
+      "source": "easy",
+      "key": "电视王",
       "name": "电视王 | 朝鲜族"
     },
     {
@@ -2217,13 +2212,18 @@
     },
     {
       "source": "easy",
+      "key": "ACFun",
+      "name": "AC饭 | 合集"
+    },
+    {
+      "source": "easy",
       "key": "哔哩合集",
-      "name": "小电视 | 合集"
+      "name": "BB小电视 | 合集"
     },
     {
       "source": "easy",
       "key": "哔哩视频",
-      "name": "小电视 | 视频"
+      "name": "BB小电视 | 视频"
     },
     {
       "source": "easy",
@@ -2289,11 +2289,6 @@
       "source": "easy",
       "key": "瓜子影视",
       "name": "葵花籽 | 影视"
-    },
-    {
-      "source": "easy",
-      "key": "厂长影视",
-      "name": "厂主 | 影视"
     },
     {
       "source": "easy",
@@ -4064,6 +4059,11 @@
       "source": "qist",
       "key": "红果短剧",
       "name": "红果 • 短剧"
+    },
+    {
+      "source": "qist",
+      "key": "jsdb",
+      "name": "金陵 • 影视"
     },
     {
       "source": "qist",
