@@ -10,13 +10,13 @@
       "source": "fantaiying",
       "key": "MDrive",
       "name": "🗂我的云盘┃配置",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "玩偶",
       "name": "👽玩偶哥哥┃4K弹幕",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -34,7 +34,7 @@
       "source": "fantaiying",
       "key": "MTV1",
       "name": "🎙️易听┃音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -118,7 +118,7 @@
       "source": "fantaiying",
       "key": "剧迷",
       "name": "🍊橘猫┃多线",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -172,7 +172,7 @@
       "source": "fantaiying",
       "key": "多多",
       "name": "🏀多多┃回放",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -184,13 +184,13 @@
       "source": "fantaiying",
       "key": "MTV",
       "name": "🎶明星┃MV",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "有声小说",
       "name": "🎧有声┃小说",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -214,7 +214,7 @@
       "source": "fantaiying",
       "key": "ZPan",
       "name": "🎈盘搜┃四盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -238,13 +238,13 @@
       "source": "fantaiying",
       "key": "抠搜",
       "name": "🌶️抠抠┃搜搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "UC",
       "name": "🌈优汐┃搜搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -256,7 +256,7 @@
       "source": "fantaiying",
       "key": "Biliych",
       "name": "🅱哔哔演唱会┃弹幕",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
@@ -268,43 +268,43 @@
       "source": "fantaiying",
       "key": "少儿教育",
       "name": "📚少儿┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "小学课堂",
       "name": "📚小学┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "初中课堂",
       "name": "📚初中┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "高中教育",
       "name": "📚高中┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "push_agent",
       "name": "🛴手机┃推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fantaiying",
       "key": "cc",
       "name": "请勿信视频中任何广告",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "Douban",
       "name": "🐮【免费分享】🐮",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
@@ -316,13 +316,13 @@
       "source": "wangerxiao",
       "key": "Wexconfig",
       "name": "🐮配置┃中心🐮",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MyPan",
       "name": "🐮我的┃网盘🐮",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
@@ -334,7 +334,7 @@
       "source": "wangerxiao",
       "key": "玩偶",
       "name": "💓‍玩偶┃4K💓‍",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
@@ -628,25 +628,25 @@
       "source": "wangerxiao",
       "key": "BookHongGuo",
       "name": "🎃‍小红┃听书🎃",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "BookHeMa",
       "name": "🎃‍小马┃听书🎃",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "BookAiYueTing",
       "name": "🎃‍悦庭┃听书🎃",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "BookAi23TingShu",
       "name": "🎃‍爱上┃听书🎃",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
@@ -670,49 +670,49 @@
       "source": "wangerxiao",
       "key": "MusicAiTangDou",
       "name": "💃跳舞┃教学💃",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAiLiYuan",
       "name": "🎎戏曲┃秒播🎎",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAiQingTing",
       "name": "🎼蜻蜓┃电台🎼",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAiIKtv",
       "name": "🎼KTV┃音乐🎼",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAiKuWoa",
       "name": "🎼小酷┃音乐🎼",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAi163",
       "name": "🎼易听┃音乐🎼",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAiKuWo",
       "name": "🎼酷听┃音乐🎼",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "MusicAiLunHui",
       "name": "🎼轮回┃舞曲🎼",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
@@ -802,43 +802,43 @@
       "source": "wangerxiao",
       "key": "bilixiqu",
       "name": " 🅱‍哔哩┃戏曲🅱‍",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "biliych",
       "name": " 🅱‍哔哩┃歌曲🅱‍",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "少儿教育",
       "name": "📚少儿┃教育📚",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "小学课堂",
       "name": "📚小学┃课堂📚",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "初中课堂",
       "name": "📚初中┃课堂📚",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "高中教育",
       "name": "📚高中┃课堂📚",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
       "key": "SoAiHaiYin",
       "name": "🎠盘搜┃综合🎠",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "wangerxiao",
@@ -868,7 +868,7 @@
       "source": "wangerxiao",
       "key": "push_agent",
       "name": "推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -880,7 +880,7 @@
       "source": "laoliubei",
       "key": "csp_KungFu404",
       "name": "🔥┃设置Token",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -910,7 +910,7 @@
       "source": "laoliubei",
       "key": "玩偶",
       "name": "👽玩偶哥哥┃4K弹幕",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -928,13 +928,13 @@
       "source": "laoliubei",
       "key": "米搜",
       "name": "🦋┃米盘┃搜搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "抠搜",
       "name": "🍄┃抠抠┃搜搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1138,7 +1138,7 @@
       "source": "laoliubei",
       "key": "csp_Duopan",
       "name": "🖍︎┃蜡笔┃云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1216,7 +1216,7 @@
       "source": "laoliubei",
       "key": "有声小说js",
       "name": "🎧有声┃小说",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1228,43 +1228,43 @@
       "source": "laoliubei",
       "key": "米搜",
       "name": "🦋米搜┃搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "夸搜",
       "name": "🐌夸搜┃搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "YiSo",
       "name": "🎯易搜┃搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "PanSou",
       "name": "📀盘搜┃搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "UpYun",
       "name": "🌤️Up搜┃搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "PanSearch",
       "name": "🏵️盘Se┃搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "push_agent",
       "name": "🛴手机┃推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1594,13 +1594,13 @@
       "source": "laoliubei",
       "key": "cc_相声",
       "name": "📻┃相声┃合集",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "cc_评书",
       "name": "📻┃评书┃合集",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1924,7 +1924,7 @@
       "source": "laoliubei",
       "key": "csp_Xunlei8",
       "name": "🧲迅雷吧",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1972,7 +1972,7 @@
       "source": "laoliubei",
       "key": "MV_vod",
       "name": "🎶明星┃MV",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -1984,7 +1984,7 @@
       "source": "laoliubei",
       "key": "csp_酷奇",
       "name": "🎤┃酷奇┃音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2008,7 +2008,7 @@
       "source": "laoliubei",
       "key": "酷奇js",
       "name": "🎤酷奇┃MV",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2020,7 +2020,7 @@
       "source": "laoliubei",
       "key": "js_a8音乐",
       "name": "🎸┃奥迪┃音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2038,7 +2038,7 @@
       "source": "laoliubei",
       "key": "有声小说js",
       "name": "🎧有声┃小说",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2068,7 +2068,7 @@
       "source": "laoliubei",
       "key": "Biliych",
       "name": "🅱哔哔┃歌曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2092,25 +2092,25 @@
       "source": "laoliubei",
       "key": "少儿教育",
       "name": "📚少儿┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "小学课堂",
       "name": "📚小学┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "初中课堂",
       "name": "📚初中┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "高中教育",
       "name": "📚高中┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2146,25 +2146,25 @@
       "source": "laoliubei",
       "key": "csp_Bili_youer",
       "name": "🅱️┃幼儿┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "csp_Bili_xiaoxue",
       "name": "🅱️┃小学┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "csp_Bili_czxx",
       "name": "🅱️┃初中┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "csp_Bili_gaozxx",
       "name": "🅱️┃高中┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2176,7 +2176,7 @@
       "source": "laoliubei",
       "key": "csp_Bili_xuqu1",
       "name": "🅱️┃戏曲┃合集",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2188,7 +2188,7 @@
       "source": "laoliubei",
       "key": "csp_Bili_xiangsh",
       "name": "🅱️┃相声┃小品",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2218,13 +2218,13 @@
       "source": "laoliubei",
       "key": "MV_vod",
       "name": "🎹┃MTV┃合集",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "csp_Bili_MTV",
       "name": "🅱️┃歌曲┃演唱",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2242,13 +2242,13 @@
       "source": "laoliubei",
       "key": "drpy_js_Alist",
       "name": "网盘 | Alist[js]",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
       "key": "本地",
       "name": "本地存储",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2266,7 +2266,7 @@
       "source": "laoliubei",
       "key": "csp_AList",
       "name": "小雅｜云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "laoliubei",
@@ -2282,20 +2282,8 @@
     },
     {
       "source": "ouge",
-      "key": "夸快2",
-      "name": "❤重新领取",
-      "rule_filtered": false
-    },
-    {
-      "source": "ouge",
       "key": "应用商店",
       "name": "🛒本地包更新",
-      "rule_filtered": false
-    },
-    {
-      "source": "ouge",
-      "key": "py_douban",
-      "name": "📢接口软件永远免费",
       "rule_filtered": false
     },
     {
@@ -2308,13 +2296,13 @@
       "source": "easy",
       "key": "配置中心",
       "name": "配置中心 | 本接口免费",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "本地",
       "name": "本机影库 | 11.27-1",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2332,7 +2320,7 @@
       "source": "easy",
       "key": "玩偶",
       "name": "布偶 | 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2344,7 +2332,7 @@
       "source": "easy",
       "key": "木偶",
       "name": "傀儡 | 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2356,13 +2344,13 @@
       "source": "easy",
       "key": "蜡笔",
       "name": "彩笔 | 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "多多",
       "name": "满满 | 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2374,7 +2362,7 @@
       "source": "easy",
       "key": "虎斑",
       "name": "虎纹 | 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2860,7 +2848,7 @@
       "source": "easy",
       "key": "迅雷吧",
       "name": "疾雷吧 | 磁力",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2872,49 +2860,49 @@
       "source": "easy",
       "key": "夸克网盘",
       "name": "夸父 | 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "UC网盘",
       "name": "UC | 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "百度网盘",
       "name": "千度 | 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "迅雷云盘",
       "name": "疾雷 | 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "阿里云盘",
       "name": "阿里 | 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "光鸭网盘",
       "name": "光羽 | 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "天翼云盘",
       "name": "天翅 | 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "123云盘",
       "name": "壹贰叁 | 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -2962,67 +2950,67 @@
       "source": "easy",
       "key": "听友听书",
       "name": "听众 | 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "世界听书",
       "name": "寰宇 | 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "堇夏听书",
       "name": "紫夏 | 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "博看听书",
       "name": "广览 | 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "戏曲多多",
       "name": "梨园 | 戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "童趣",
       "name": "童趣 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "兔小贝",
       "name": "兔宝宝 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "贝乐虎",
       "name": "宝乐虎 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "哔哩哔哩音乐",
       "name": "BB小电视 | 音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "哔哩哔哩听书",
       "name": "BB小电视 | 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "哔哩哔哩相声",
       "name": "BB小电视 | 相声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -3034,31 +3022,31 @@
       "source": "easy",
       "key": "哔哩哔哩戏曲",
       "name": "BB小电视 | 戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "少儿教育",
       "name": "少儿 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "小学课堂",
       "name": "小学 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "初中课堂",
       "name": "中学 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
       "key": "高中课堂",
       "name": "高校 | 知识",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "easy",
@@ -3256,25 +3244,25 @@
       "source": "xiaohezi",
       "key": "YiSo",
       "name": "🆎易搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
       "key": "PanSou",
       "name": "📀盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
       "key": "UpYun",
       "name": "☁️UP云搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
       "key": "PanSearch",
       "name": "🙀盘搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
@@ -3292,7 +3280,7 @@
       "source": "xiaohezi",
       "key": "push_agent",
       "name": "🍭推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
@@ -3346,7 +3334,7 @@
       "source": "xiaohezi",
       "key": "drpy_js_有声小说吧",
       "name": "有声小说吧",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
@@ -3364,7 +3352,7 @@
       "source": "xiaohezi",
       "key": "酷奇MV",
       "name": "🎸酷奇MV",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
@@ -3376,13 +3364,13 @@
       "source": "xiaohezi",
       "key": "相声小品",
       "name": "🅱️相声小品",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
       "key": "戏曲",
       "name": "🅱️戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
@@ -3394,25 +3382,25 @@
       "source": "xiaohezi",
       "key": "小学",
       "name": "🅱️小学",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
       "key": "初中",
       "name": "🅱️初中",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohezi",
       "key": "高中",
       "name": "🅱️高中",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "Douban",
       "name": "🔥┃豆瓣┃主线：http://嗷呜.cc/tv",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
@@ -3424,7 +3412,7 @@
       "source": "aowu",
       "key": "MyConfig",
       "name": "⚙️┃配置┃中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
@@ -3664,7 +3652,7 @@
       "source": "aowu",
       "key": "Libvio",
       "name": "🛸┃LBV┃蓝光",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
@@ -3808,73 +3796,73 @@
       "source": "aowu",
       "key": "BiliGequ",
       "name": "🎉┃歌曲┃哔哩",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "BiliXiqu",
       "name": "🎉┃戏曲┃哔哩",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "BiliSer",
       "name": "📚┃少儿┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "BiliXxue",
       "name": "📚┃小学┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "BiliCzong",
       "name": "📚┃初中┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "BiliGzong",
       "name": "📚┃高中┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "TSaowu",
       "name": "📖┃嗷嗚┃听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "TSty",
       "name": "📖┃富强┃听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "TStzg",
       "name": "📖┃文明┃听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "Czyy",
       "name": "🎸┃橙子┃音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "KuGou",
       "name": "🎸┃酷狗┃音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "Kuwo",
       "name": "🎸┃酷听┃音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
@@ -3898,19 +3886,19 @@
       "source": "aowu",
       "key": "PSfish",
       "name": "🔍┃飞鱼┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "PSdju",
       "name": "🔍┃觅寻┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "aowu",
       "key": "push_agent",
       "name": "🛴┃推送┃播放",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
@@ -3922,7 +3910,7 @@
       "source": "hezimi",
       "key": "配置中心",
       "name": "🌐配置｜中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
@@ -4006,43 +3994,43 @@
       "source": "hezimi",
       "key": "童趣",
       "name": "📚童趣｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "兔小贝",
       "name": "📚兔小贝｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "贝乐虎",
       "name": "📚贝乐虎｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "少儿教育",
       "name": "📚少儿｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "小学课堂",
       "name": "📚小学｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "初中课堂",
       "name": "📚初中｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "高中课堂",
       "name": "📚高中｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
@@ -4066,13 +4054,13 @@
       "source": "hezimi",
       "key": "二小",
       "name": "🌐二小｜4K自扫",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
       "key": "至臻",
       "name": "🌐至臻｜4K自扫",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "hezimi",
@@ -4084,7 +4072,7 @@
       "source": "hezimi",
       "key": "push_agent",
       "name": "🛴手机｜推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
@@ -4156,7 +4144,7 @@
       "source": "dxawi",
       "key": "玩偶",
       "name": "玩偶哥哥(网盘)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
@@ -4240,25 +4228,25 @@
       "source": "dxawi",
       "key": "米搜",
       "name": "小米(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "抠搜",
       "name": "抠抠(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "UC",
       "name": "优汐(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "抠搜",
       "name": "抠抠(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
@@ -4276,31 +4264,31 @@
       "source": "dxawi",
       "key": "夸搜",
       "name": "夸搜(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "YiSo",
       "name": "易搜(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "PanSou",
       "name": "盘搜(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "PanSearch",
       "name": "盘Se(网盘搜索)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "push_agent",
       "name": "手机推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
@@ -4342,7 +4330,7 @@
       "source": "dxawi",
       "key": "Biliych",
       "name": "哔哔演唱会┃弹幕",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
@@ -4354,25 +4342,25 @@
       "source": "dxawi",
       "key": "少儿教育",
       "name": "少儿┃教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "小学课堂",
       "name": "小学┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "初中课堂",
       "name": "初中┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dxawi",
       "key": "高中教育",
       "name": "高中┃课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4384,7 +4372,7 @@
       "source": "xiaohe",
       "key": "AliYunPan",
       "name": "🅱️云盘登录|T签到",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4432,7 +4420,7 @@
       "source": "xiaohe",
       "key": "影巢",
       "name": "🅱️网盘影巢|T追剧",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4660,7 +4648,7 @@
       "source": "xiaohe",
       "key": "push_agent",
       "name": "🅱️辅助推送|T功能",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4672,13 +4660,13 @@
       "source": "xiaohe",
       "key": "PanSou",
       "name": "🔍阿里|盘搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
       "key": "UpYun",
       "name": "🔍阿里|优盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4732,7 +4720,7 @@
       "source": "xiaohe",
       "key": "哔哩音乐",
       "name": "🎧哔哩｜音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4762,25 +4750,25 @@
       "source": "xiaohe",
       "key": "幼儿教育",
       "name": "🅱幼小｜衔接",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
       "key": "哔哩小学",
       "name": "🅱小学｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
       "key": "哔哩初中",
       "name": "🅱初中｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
       "key": "哔哩高中",
       "name": "🅱高中｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4792,7 +4780,7 @@
       "source": "xiaohe",
       "key": "相声小品",
       "name": "🅱相声｜小品",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "xiaohe",
@@ -4804,7 +4792,7 @@
       "source": "xiaohe",
       "key": "戏曲杂苑",
       "name": "🅱戏曲｜杂苑",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -4816,13 +4804,13 @@
       "source": "qist",
       "key": "配置中心",
       "name": "配置 • 中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "本地",
       "name": "本地 • 视频",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5026,7 +5014,7 @@
       "source": "qist",
       "key": "玩偶",
       "name": "玩偶 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5038,13 +5026,13 @@
       "source": "qist",
       "key": "木偶",
       "name": "木偶 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "蜡笔",
       "name": "蜡笔 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5056,13 +5044,13 @@
       "source": "qist",
       "key": "多多",
       "name": "多多 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "虎斑",
       "name": "虎斑 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5296,7 +5284,7 @@
       "source": "qist",
       "key": "迅雷吧",
       "name": "迅雷吧 • 磁力",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5308,49 +5296,49 @@
       "source": "qist",
       "key": "阿里云盘",
       "name": "阿里 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "夸克网盘",
       "name": "夸克 • 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "UC网盘",
       "name": "UC • 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "百度网盘",
       "name": "百度 • 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "迅雷云盘",
       "name": "迅雷 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "光鸭云盘",
       "name": "光鸭 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "天翼云盘",
       "name": "天翼 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "123云盘",
       "name": "123 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5362,7 +5350,7 @@
       "source": "qist",
       "key": "盘搜",
       "name": "盘搜 • 搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5428,67 +5416,67 @@
       "source": "qist",
       "key": "听友听书",
       "name": "听友 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "世界听书",
       "name": "世界 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "堇夏听书",
       "name": "堇夏 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "博看听书",
       "name": "博看 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "戏曲多多",
       "name": "戏曲 • 多多",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "童趣",
       "name": "童趣 • 儿童",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "兔小贝",
       "name": "兔小贝 • 儿童",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "贝乐虎",
       "name": "贝乐虎 • 儿童",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "哔哩哔哩音乐",
       "name": "哔哩 • 音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "哔哩哔哩听书",
       "name": "哔哩 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "哔哩哔哩相声",
       "name": "哔哩 • 相声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5500,31 +5488,31 @@
       "source": "qist",
       "key": "哔哩哔哩戏曲",
       "name": "哔哩 • 戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "少儿教育",
       "name": "少儿 • 教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "小学课堂",
       "name": "小学 • 课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "初中课堂",
       "name": "初中 • 课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "高中课堂",
       "name": "高中 • 课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5698,13 +5686,13 @@
       "source": "qist",
       "key": "drpy_js_A8音乐",
       "name": "音频 • A8音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "drpy_js_DJ音乐",
       "name": "音频 • DJ音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5716,25 +5704,25 @@
       "source": "qist",
       "key": "drpy_js_爱上你听书网",
       "name": "听书 • 爱上你听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "drpy_js_博看听书",
       "name": "听书 • 博看听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "drpy_js_海洋听书",
       "name": "听书 • 海洋听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "drpy_js_有声小说",
       "name": "听书 • 有声小说",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
@@ -5758,19 +5746,19 @@
       "source": "qist",
       "key": "push_agent",
       "name": "手机｜推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "bb",
       "name": "配置接口完全免费",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist",
       "key": "cc",
       "name": "请勿相信视频中任何广告",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -5782,13 +5770,13 @@
       "source": "qist-xiaosa",
       "key": "配置中心",
       "name": "配置 • 中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "本地",
       "name": "本地 • 视频",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -5938,7 +5926,7 @@
       "source": "qist-xiaosa",
       "key": "玩偶",
       "name": "玩偶 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -5950,13 +5938,13 @@
       "source": "qist-xiaosa",
       "key": "木偶",
       "name": "木偶 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "蜡笔",
       "name": "蜡笔 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -5968,13 +5956,13 @@
       "source": "qist-xiaosa",
       "key": "多多",
       "name": "多多 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "虎斑",
       "name": "虎斑 • 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -6208,7 +6196,7 @@
       "source": "qist-xiaosa",
       "key": "迅雷吧",
       "name": "迅雷吧 • 磁力",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -6220,49 +6208,49 @@
       "source": "qist-xiaosa",
       "key": "阿里云盘",
       "name": "阿里 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "夸克网盘",
       "name": "夸克 • 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "UC网盘",
       "name": "UC • 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "百度网盘",
       "name": "百度 • 网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "迅雷云盘",
       "name": "迅雷 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "光鸭云盘",
       "name": "光鸭 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "天翼云盘",
       "name": "天翼 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "123云盘",
       "name": "123 • 云盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -6274,7 +6262,7 @@
       "source": "qist-xiaosa",
       "key": "盘搜",
       "name": "盘搜 • 搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -6340,67 +6328,67 @@
       "source": "qist-xiaosa",
       "key": "听友听书",
       "name": "听友 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "世界听书",
       "name": "世界 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "堇夏听书",
       "name": "堇夏 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "博看听书",
       "name": "博看 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "戏曲多多",
       "name": "戏曲 • 多多",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "童趣",
       "name": "童趣 • 儿童",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "兔小贝",
       "name": "兔小贝 • 儿童",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "贝乐虎",
       "name": "贝乐虎 • 儿童",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "哔哩哔哩音乐",
       "name": "哔哩 • 音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "哔哩哔哩听书",
       "name": "哔哩 • 听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "哔哩哔哩相声",
       "name": "哔哩 • 相声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -6412,31 +6400,31 @@
       "source": "qist-xiaosa",
       "key": "哔哩哔哩戏曲",
       "name": "哔哩 • 戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "少儿教育",
       "name": "少儿 • 教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "小学课堂",
       "name": "小学 • 课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "初中课堂",
       "name": "初中 • 课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
       "key": "高中课堂",
       "name": "高中 • 课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "qist-xiaosa",
@@ -6454,19 +6442,19 @@
       "source": "qist-xiaosa",
       "key": "push_agent",
       "name": "手机 • 推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "Douban",
       "name": "🌀｜剑澜｜青萍",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "配置",
       "name": "⚔️｜配置｜中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6508,85 +6496,85 @@
       "source": "dongli",
       "key": "wogg",
       "name": "💗｜玩偶｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "木偶",
       "name": "💗｜木偶｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "蜡笔",
       "name": "💗｜蜡笔｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "至臻",
       "name": "💗｜至臻｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "多多",
       "name": "💗｜多多｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "欧哥",
       "name": "💗｜欧哥｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "二小",
       "name": "💗｜二小｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "虎斑",
       "name": "💗｜虎斑｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "老张",
       "name": "💗｜老张｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "小飒",
       "name": "💗｜小飒｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "Libvio",
       "name": "💗｜立播｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "KuaKeS",
       "name": "💗｜夸社｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "人人",
       "name": "💗｜人人｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "FourKZn",
       "name": "💗｜指南｜网盘",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6718,7 +6706,7 @@
       "source": "dongli",
       "key": "xiqu",
       "name": "♦｜戏曲┃大全",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6736,13 +6724,13 @@
       "source": "dongli",
       "key": "爱听音乐py",
       "name": "♦｜爱听｜音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "tingchina",
       "name": "📚｜海盗｜听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6754,19 +6742,19 @@
       "source": "dongli",
       "key": "哔哩哔哩演唱会",
       "name": "🌈｜哔哩｜音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "哔哩哔哩听书",
       "name": "🌈｜哔哩｜听书",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "哔哩哔哩相声",
       "name": "🌈｜哔哩｜相声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6778,31 +6766,31 @@
       "source": "dongli",
       "key": "哔哩哔哩戏曲",
       "name": "🌈｜哔哩｜戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "少儿教育",
       "name": "🌈｜少儿｜教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "小学课堂",
       "name": "🌈｜小学｜课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "初中课堂",
       "name": "🌈｜初中｜课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "高中课堂",
       "name": "🌈｜高中｜课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6874,7 +6862,7 @@
       "source": "dongli",
       "key": "push_agent",
       "name": "📢｜推送｜中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6886,7 +6874,7 @@
       "source": "dongli",
       "key": "本地文件",
       "name": "🗂️｜本地｜文件",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6910,7 +6898,7 @@
       "source": "dongli",
       "key": "song_1a48b",
       "name": "🗄️｜网络数据库KTV",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6940,7 +6928,7 @@
       "source": "dongli",
       "key": "myxunlei",
       "name": "❤️｜我的┃迅雷",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
@@ -6964,61 +6952,61 @@
       "source": "dongli",
       "key": "PanSouQuark",
       "name": "㊣｜夸克┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSouUc",
       "name": "㊣｜优囍┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSouXunlei",
       "name": "㊣｜迅雷┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSouAli",
       "name": "㊣｜阿里┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSouBaidu",
       "name": "㊣｜百度┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSou123",
       "name": "㊣｜123┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSou189",
       "name": "㊣｜天翼┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSou139",
       "name": "㊣｜移动┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "dongli",
       "key": "PanSouMagnet",
       "name": "㊣｜磁力┃盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "Douban",
       "name": "🌕️┆片单┆精选",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7030,13 +7018,13 @@
       "source": "fish",
       "key": "FishConfig",
       "name": "🍼┆设置┆中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "Local",
       "name": "📁┆文件┆浏览",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7060,7 +7048,7 @@
       "source": "fish",
       "key": "FishPs",
       "name": "🐟┆鱼鱼┆盘搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7282,7 +7270,7 @@
       "source": "fish",
       "key": "Libvio",
       "name": "📺┆立播┆4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7498,25 +7486,25 @@
       "source": "fish",
       "key": "Buguyy",
       "name": "🐦┆布谷┆音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "ChuXin",
       "name": "💕┆初心┆音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "aiting",
       "name": "🎧┆爱听┆音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "Music24bit",
       "name": "🎼┆无损┆音乐",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7534,25 +7522,25 @@
       "source": "fish",
       "key": "少儿教育",
       "name": "🧒┆少儿┆教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "小学课堂",
       "name": "📚┆小学┆课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "初中课堂",
       "name": "📐┆初中┆课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "高中教育",
       "name": "🎓┆高中┆课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7564,7 +7552,7 @@
       "source": "fish",
       "key": "BiliGequ",
       "name": "🎉┆笔璃┆歌曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7600,31 +7588,31 @@
       "source": "fish",
       "key": "TingBook",
       "name": "📻┆六月┆有声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "TingBookJinXia",
       "name": "🎙️┆堇夏┆有声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "TingYou",
       "name": "🎧┆听友┆有声",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "Market",
       "name": "🛒┆网盘┆市场",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
       "key": "push_agent",
       "name": "💌┆推送┆接收",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fish",
@@ -7690,7 +7678,7 @@
       "source": "noimank",
       "key": "csp_CandyMuj_cokemv",
       "name": "💖Cokemv",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
@@ -7876,31 +7864,31 @@
       "source": "noimank",
       "key": "csp_Bili_1",
       "name": "💕少儿教育",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
       "key": "csp_Bili_2",
       "name": "💕小学课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
       "key": "csp_Bili_3",
       "name": "💕初中课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
       "key": "csp_Bili_4",
       "name": "💕高中课堂",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
       "key": "csp_Bili_5",
       "name": "💕戏曲",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
@@ -7918,19 +7906,19 @@
       "source": "noimank",
       "key": "drpy_js_有声绘本网",
       "name": "💥有声绘本(少儿)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
       "key": "csp_Local",
       "name": "💕本地",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
       "key": "csp_AList",
       "name": "💕AList",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "noimank",
@@ -8020,7 +8008,7 @@
       "source": "noimank",
       "key": "push_agent",
       "name": "💤推送(播放页链接或磁力)",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8038,7 +8026,7 @@
       "source": "fongmi",
       "key": "ConfigCenter",
       "name": "配置中心",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8068,25 +8056,25 @@
       "source": "fongmi",
       "key": "FourKZN",
       "name": "网盘 | 4k指南",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
       "key": "观影",
       "name": "网盘 | 观影",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
       "key": "网盘集合",
       "name": "网盘集合 | 4K",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
       "key": "网盘 | 片库",
       "name": "网盘 | 片库",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8176,7 +8164,7 @@
       "source": "fongmi",
       "key": "星剧社",
       "name": "网盘 | 星剧社",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8188,7 +8176,7 @@
       "source": "fongmi",
       "key": "盤搜天意",
       "name": "网盘 | 盤搜天意",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8218,13 +8206,13 @@
       "source": "fongmi",
       "key": "盘Ta",
       "name": "网盘 | 盘Ta",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
       "key": "小雷",
       "name": "网盘 | 小雷",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8236,13 +8224,13 @@
       "source": "fongmi",
       "key": "盤搜索",
       "name": "网盘 | 盤搜索",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
       "key": "紙條搜",
       "name": "网盘 | 紙條搜",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
@@ -8254,7 +8242,7 @@
       "source": "fongmi",
       "key": "push_agent",
       "name": "推送",
-      "rule_filtered": true
+      "rule_filtered": false
     },
     {
       "source": "fongmi",
