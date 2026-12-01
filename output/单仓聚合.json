@@ -217,22 +217,6 @@
       }
     },
     {
-      "key": "Bili",
-      "name": "🅱哔哔合集┃弹幕",
-      "type": 3,
-      "api": "csp_BiliGuard",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://nos.netease.com/ysf/0075389dca9afadd4614e9713765ff17.txt"
-      }
-    },
-    {
       "key": "花卷",
       "name": "💓花卷┃4K💓‍",
       "type": 3,
@@ -2869,7 +2853,7 @@
       }
     },
     {
-      "key": "laoliubei_Bili",
+      "key": "Bili",
       "name": "🅱哔哔┃合集",
       "type": 3,
       "api": "csp_Bili",
@@ -5797,22 +5781,6 @@
       "name": "贝乐虎[cat]",
       "type": 3,
       "api": "./cat/ubestkid_open.js"
-    },
-    {
-      "key": "dxawi_Bili",
-      "name": "哔哔合集┃弹幕",
-      "type": 3,
-      "api": "csp_Bili",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": {
-        "json": "https://ghp.ci/raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/bilibili.json"
-      }
     },
     {
       "key": "js_豆瓣热播",
