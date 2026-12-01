@@ -276,7 +276,7 @@ def merge_configs(fetched, rules=None):
     - 以第一个成功源为基底（保留 spider/logo/wallpaper 等）
     - sites 按 key 去重，重复 key 加源 id 前缀；命中置顶规则的站点按规则顺序排最前
     - lives/parses/doh/rules/flags/exts 等列表合并去重
-    fetched: [(sid, name, data_dict), ...]（data 已按规则过滤）
+    fetched: [(sid, name, data_dict), ...]（data 已按站点设置过滤）
     """
     if not fetched:
         return None
@@ -351,21 +351,6 @@ def write_config(path, data):
                 os.unlink(file.name)
 
 
-def read_global_exclusions(rules):
-    if not isinstance(rules, list):
-        raise ValueError("site_preferences.global_hidden 必须是数组")
-    exclusions = {"key": set(), "name": set()}
-    allowed = {"key", "name", "note", "category"}
-    for index, rule in enumerate(rules):
-        fields = rule.keys() & exclusions.keys() if isinstance(rule, dict) else set()
-        if (len(fields) != 1 or rule.keys() - allowed
-                or any(not isinstance(value, str) for value in rule.values())):
-            raise ValueError(f"site_preferences.global_hidden[{index}] 需要一个 key 或 name，可选 note、category")
-        field = next(iter(fields))
-        exclusions[field].add(rule[field])
-    return exclusions
-
-
 def load_site_preferences():
     try:
         with open(SITE_PREFERENCES_FILE, encoding="utf-8") as file:
@@ -375,9 +360,9 @@ def load_site_preferences():
     except (OSError, ValueError) as error:
         raise ValueError(f"无法读取 {SITE_PREFERENCES_FILE}：{error}") from error
 
-    if not isinstance(preferences, dict) or preferences.keys() - {"global_hidden", "hidden", "pinned"}:
-        raise ValueError("site_preferences 只支持 global_hidden、hidden 和 pinned")
-    sections = {"global_hidden": read_global_exclusions(preferences.get("global_hidden", []))}
+    if not isinstance(preferences, dict) or preferences.keys() - {"hidden", "pinned"}:
+        raise ValueError("site_preferences 只支持 hidden 和 pinned")
+    sections = {}
     for section in ("hidden", "pinned"):
         items = preferences.get(section, [])
         if not isinstance(items, list):
@@ -398,7 +383,6 @@ def load_site_preferences():
 
 @dataclass
 class SiteRules:
-    exclusions: dict
     hidden: dict
     pinned: dict
 
@@ -418,22 +402,16 @@ def publish_config(sid, data, origin, raw_base, rules, inventory, ancestors=froz
             if not isinstance(site, dict):
                 kept.append(site)
                 continue
-            rule_filtered = any(
-                isinstance(site.get(field), str) and site[field] in values
-                for field, values in rules.exclusions.items()
-            )
             key = site.get("key")
             if isinstance(key, str) and key.strip():
                 name = site.get("name")
-                item = {"source": owner, "key": key, "name": name if isinstance(name, str) and name else key,
-                        "rule_filtered": rule_filtered}
+                item = {"source": owner, "key": key, "name": name if isinstance(name, str) and name else key}
                 if warehouse is not None:
                     item.update(warehouse=warehouse, warehouse_name=warehouse_name)
                 inventory.append(item)
                 if (owner, warehouse, key) in rules.hidden:
                     continue
-            if not rule_filtered:
-                kept.append(site)
+            kept.append(site)
         published["sites"] = kept
 
     if ancestors:
@@ -569,7 +547,7 @@ def main() -> int:
 
     try:
         preferences = load_site_preferences()
-        rules = SiteRules(preferences["global_hidden"], preferences["hidden"], preferences["pinned"])
+        rules = SiteRules(preferences["hidden"], preferences["pinned"])
     except ValueError as error:
         print(f"[FAIL] {error}", file=sys.stderr)
         return 1

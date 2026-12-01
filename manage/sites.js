@@ -5,21 +5,11 @@ const identity = ({ source, warehouse, key }) => JSON.stringify([source, warehou
 
 function readPreferences(data) {
   const invalid = () => new Error('站点设置格式有误');
-  const sections = ['hidden', 'pinned', 'global_hidden'];
+  const sections = ['hidden', 'pinned'];
   if (!data || typeof data !== 'object' || Array.isArray(data)
       || Object.keys(data).some(key => !sections.includes(key))) throw invalid();
   const preferences = emptyPreferences();
-  if (Object.hasOwn(data, 'global_hidden')) {
-    const rules = data.global_hidden;
-    if (!Array.isArray(rules)) throw invalid();
-    for (const rule of rules) {
-      if (!rule || Object.hasOwn(rule, 'key') === Object.hasOwn(rule, 'name')
-          || Object.entries(rule).some(([field, value]) =>
-            !['key', 'name', 'note', 'category'].includes(field) || typeof value !== 'string')) throw invalid();
-    }
-    preferences.global_hidden = rules;
-  }
-  for (const section of ['hidden', 'pinned']) {
+  for (const section of sections) {
     const entries = Object.hasOwn(data, section) ? data[section] : [];
     if (!Array.isArray(entries)) throw invalid();
     const unique = new Map();
@@ -36,7 +26,7 @@ function readPreferences(data) {
   return preferences;
 }
 
-export function initSiteManagement({ readJson, element, button, enhanceFilter, getSources, isWriting, onDraftChange }) {
+export function initSiteManagement({ readJson, element, button, enhanceFilter, getSources, pinnedSourceIds, isWriting, onDraftChange }) {
   const $ = id => document.getElementById(id);
   const sourceTab = $('sources-tab');
   const siteTab = $('sites-tab');
@@ -72,7 +62,8 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
     for (const site of [...draft.hidden, ...draft.pinned]) {
       if (!sites.has(identity(site))) sites.set(identity(site), { ...site, name: site.key, missing: true });
     }
-    const sourceNames = new Map(getSources().map(source => [source.id, source.name]));
+    const sources = getSources();
+    const sourceNames = new Map(sources.map(source => [source.id, source.name]));
     const sourceIds = [...new Set([...sites.values()].map(site => site.source))];
     const choices = [['', '全部来源'], ...sourceIds.map(id => [id, sourceNames.get(id) ?? id])];
     if (sourceFilter.length !== choices.length || choices.some(([id, name], index) => {
@@ -92,10 +83,10 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
     for (const [id, site] of sites) {
       if (sourceFilter.value && sourceFilter.value !== site.source) continue;
       if (query && !`${site.name} ${site.key}`.toLowerCase().includes(query)) continue;
-      const blocked = hidden.has(id) || site.rule_filtered;
-      const subscribed = !blocked && !site.missing;
+      const isHidden = hidden.has(id);
+      const subscribed = !isHidden && !site.missing;
       const rank = pinned.get(id);
-      if (state === 'hidden' && !blocked) continue;
+      if (state === 'hidden' && !isHidden) continue;
       if (state === 'pinned' && rank === undefined) continue;
       if (state === 'visible' && !subscribed) continue;
       if (rank !== undefined && (state === 'pinned' || subscribed)) matchingPins.push([id, site]);
@@ -103,6 +94,13 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
     }
     matchingPins.sort(([left], [right]) => pinned.get(left) - pinned.get(right));
     const pinPositions = new Map(matchingPins.map(([id], index) => [id, index]));
+    const sourcePins = pinnedSourceIds(sources);
+    const sourcePinRanks = new Map(sourcePins.map((id, index) => [id, index]));
+    matching.sort(([, left], [, right]) => {
+      const leftRank = sourcePinRanks.get(left.source) ?? sourcePins.length;
+      const rightRank = sourcePinRanks.get(right.source) ?? sourcePins.length;
+      return leftRank - rightRank;
+    });
     const visible = [...matchingPins, ...matching];
     $('site-count').textContent = catalog ? `共 ${sites.size} 个 · 匹配 ${visible.length} 个` : '';
     moreButton.hidden = visible.length <= visibleCount;
@@ -125,8 +123,8 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
       const rank = pinned.get(id);
       const isHidden = hidden.has(id);
       const status = element('td');
-      const label = element('span', site.rule_filtered ? '规则过滤' : isHidden ? '已隐藏' : site.missing ? '本次未收录' : '订阅中');
-      label.className = site.rule_filtered || isHidden || site.missing ? 'site-state muted' : 'site-state';
+      const label = element('span', isHidden ? '已隐藏' : site.missing ? '本次未收录' : '订阅中');
+      label.className = isHidden || site.missing ? 'site-state muted' : 'site-state';
       status.append(label);
       if (rank !== undefined) {
         const order = element('span', `置顶 ${rank + 1}`);
@@ -150,10 +148,10 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
         addAction('up', '上移', () => movePin(rank, pinned.get(previous[0])), !previous);
         addAction('down', '下移', () => movePin(rank, pinned.get(next[0])), !next);
       }
-      if (rank !== undefined || (!site.rule_filtered && !isHidden && !site.missing)) {
+      if (rank !== undefined || (!isHidden && !site.missing)) {
         addAction('pin', rank === undefined ? '置顶' : '取消置顶', () => changePreference('pinned', reference));
       }
-      if (isHidden || (!site.rule_filtered && !site.missing)) {
+      if (isHidden || !site.missing) {
         addAction('hide', isHidden ? '恢复' : '从订阅隐藏', () => changePreference('hidden', reference));
       }
       row.append(name, source, status, actions);
@@ -200,8 +198,7 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
       catalog = new Map();
       for (const site of data.sites) {
         const id = identity(site);
-        const previous = catalog.get(id);
-        if (!previous || (previous.rule_filtered && !site.rule_filtered)) catalog.set(id, site);
+        if (!catalog.has(id)) catalog.set(id, site);
       }
     } catch {
       catalog = undefined;

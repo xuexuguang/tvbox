@@ -273,13 +273,17 @@ function sourcePinOrder(source) {
   return Number.isSafeInteger(order) && order > 0 ? order : 0;
 }
 
+function pinnedSourceIds(sources) {
+  return sources.filter(sourcePinOrder)
+    .sort((left, right) => sourcePinOrder(left) - sourcePinOrder(right))
+    .map(source => source.id);
+}
+
 function render(revealId) {
   if (!config) return;
   const query = $('search').value.trim().toLowerCase();
   const filter = $('filter').value;
-  const pins = config.sources.filter(sourcePinOrder)
-    .sort((left, right) => sourcePinOrder(left) - sourcePinOrder(right))
-    .map(source => source.id);
+  const pins = pinnedSourceIds(config.sources);
   const pinRanks = new Map(pins.map((id, index) => [id, index]));
   const visible = config.sources.filter(source => {
     const searchable = [source.name, source.id, ...source.urls].join(' ').toLowerCase();
@@ -634,13 +638,60 @@ let copyingSubscription = false;
 $('select-copy-address').addEventListener('click', () => selectAddress(copyAddress));
 copyDialog.addEventListener('close', () => copyTrigger?.focus({ preventScroll: true }));
 
-for (const [label, filename, accelerated] of [
-  ['多仓聚合', '多仓订阅.json', false],
-  ['单仓聚合', '单仓聚合.json', false],
-  ['多仓 · 加速', '多仓订阅.json', true],
-  ['单仓 · 加速', '单仓聚合.json', true],
+function subscriptionCacheExpiry(headers, requestedAt, receivedAt) {
+  const directives = new Map((headers.get('Cache-Control') ?? '').toLowerCase().split(',').map(directive => {
+    const [name, value] = directive.split('=').map(part => part.trim());
+    return [name, value];
+  }));
+  if (directives.has('no-cache') || directives.has('no-store')) return receivedAt;
+
+  const maxAge = directives.get('s-maxage') ?? directives.get('max-age');
+  const age = headers.get('Age');
+  const date = Date.parse(headers.get('Date'));
+  if (/^\d+$/.test(maxAge) && /^\d+$/.test(age)) {
+    const apparentAge = Number.isFinite(date) ? receivedAt - date : 0;
+    const currentAge = Math.max(apparentAge, Number(age) * 1000 + receivedAt - requestedAt);
+    return receivedAt + Number(maxAge) * 1000 - currentAge;
+  }
+  return Date.parse(headers.get('Expires'));
+}
+
+async function readSubscriptionRoute(url, options) {
+  const requestedAt = Date.now();
+  const response = await fetch(url, options);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const expiresAt = subscriptionCacheExpiry(response.headers, requestedAt, Date.now());
+  const data = await response.json().catch(() => undefined);
+  return { data, expiresAt };
+}
+
+async function checkSubscriptionCache(url, path, listField) {
+  const referenceUrl = `${githubRepo}/contents/${path}?ref=${branch}&check=${crypto.randomUUID()}`;
+  const options = { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(20000) };
+  const [route, reference] = await Promise.allSettled([
+    readSubscriptionRoute(url, options),
+    readJson(referenceUrl, { ...options, headers: { Accept: 'application/vnd.github.raw+json' } }),
+  ]);
+  const { data, expiresAt } = route.value ?? {};
+  if (!Array.isArray(data?.[listField]) || !Array.isArray(reference.value?.[listField])) {
+    return { text: '暂无法确认版本，请稍后重试。', expiresAt };
+  }
+  const matches = comparableJson(data) === comparableJson(reference.value);
+  return {
+    state: matches ? 'current' : 'different',
+    text: matches ? '已同步，与 GitHub 当前生成版一致。' : '版本不一致，请稍后重查。',
+    expiresAt,
+  };
+}
+
+for (const [label, filename, listField, accelerated] of [
+  ['多仓聚合', '多仓订阅.json', 'urls', false],
+  ['单仓聚合', '单仓聚合.json', 'sites', false],
+  ['多仓 · 加速', '多仓订阅.json', 'urls', true],
+  ['单仓 · 加速', '单仓聚合.json', 'sites', true],
 ]) {
-  const url = `${accelerated ? 'https://gh-proxy.org/' : ''}${raw}/output/${encodeURIComponent(filename)}`;
+  const path = `output/${encodeURIComponent(filename)}`;
+  const url = `${accelerated ? 'https://gh-proxy.org/' : ''}${raw}/${path}`;
   const row = element('div', '');
   row.className = 'subscription-row';
   const badge = element('span', label);
@@ -670,7 +721,53 @@ for (const [label, filename, accelerated] of [
     selectAddress(copyAddress);
   });
   copy.setAttribute('aria-label', `复制${label}`);
-  row.append(badge, address, copy, feedback);
+  const actions = element('div');
+  actions.className = 'subscription-actions';
+  const cacheStatus = element('p');
+  cacheStatus.className = 'subscription-feedback';
+  cacheStatus.hidden = true;
+  const cacheMessage = element('span');
+  cacheMessage.setAttribute('role', 'status');
+  const cacheTime = element('span');
+  cacheStatus.append(cacheMessage, cacheTime);
+  let countdown;
+  const check = button('检查缓存', async () => {
+    check.disabled = true;
+    window.clearInterval(countdown);
+    cacheStatus.hidden = false;
+    cacheStatus.dataset.cache = '';
+    cacheMessage.textContent = '正在检查…';
+    cacheTime.textContent = '';
+    try {
+      const result = await checkSubscriptionCache(url, path, listField);
+      cacheStatus.dataset.cache = result.state ?? '';
+      cacheMessage.textContent = result.text;
+      if (!Number.isFinite(result.expiresAt)) {
+        cacheTime.textContent = ' 暂无法确定缓存剩余时间。';
+        return;
+      }
+      const showRemaining = () => {
+        const seconds = Math.ceil((result.expiresAt - Date.now()) / 1000);
+        if (seconds <= 0) {
+          cacheTime.textContent = ' 缓存预计已到期，可重新检查。';
+          window.clearInterval(countdown);
+          return;
+        }
+        const minutes = Math.floor(seconds / 60);
+        const remaining = minutes ? `${minutes} 分 ${seconds % 60} 秒` : `${seconds} 秒`;
+        cacheTime.textContent = ` 缓存预计还剩 ${remaining}。`;
+      };
+      countdown = window.setInterval(showRemaining, 1000);
+      showRemaining();
+    } catch {
+      cacheMessage.textContent = '暂无法检测，请稍后重试。';
+    } finally {
+      check.disabled = false;
+    }
+  });
+  check.setAttribute('aria-label', `检查缓存 · ${label}`);
+  actions.append(check, copy);
+  row.append(badge, address, actions, feedback, cacheStatus);
   $('subscriptions').append(row);
 }
 $('search').addEventListener('input', () => render());
@@ -730,6 +827,7 @@ async function start() {
 const siteManagement = initSiteManagement({
   readJson, element, button, enhanceFilter,
   getSources: () => config?.sources ?? [],
+  pinnedSourceIds,
   isWriting: () => writing,
   onDraftChange,
 });
