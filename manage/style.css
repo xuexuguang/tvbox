@@ -225,6 +225,7 @@ th:last-child, td:last-child { text-align: right; }
 }
 
 #sources td:last-child small { overflow-wrap: anywhere; max-width: 230px; margin-left: auto; }
+#sources td:last-child button { margin-block: 2px; }
 
 .remember-token { display: flex; align-items: center; gap: 8px; }
 #token-form input[name="token"] { font-size: 16px; }
@@ -269,12 +270,12 @@ th:last-child, td:last-child { text-align: right; }
 #site-message:empty, #publish-summary:empty { display: none; }
 .sites-table td { overflow-wrap: anywhere; vertical-align: middle; }
 .sites-table td:last-child button { margin: 2px 0 2px 6px; }
-.sites-table button[data-site-action="up"]::before { content: '↑ '; }
-.sites-table button[data-site-action="down"]::before { content: '↓ '; }
+button:is([data-site-action="up"], [data-source-action="up"])::before { content: '↑ '; }
+button:is([data-site-action="down"], [data-source-action="down"])::before { content: '↓ '; }
 .site-key { font-family: ui-monospace, monospace; }
 .site-state { color: #146745; }
 .site-state.muted { color: var(--muted); }
-.site-rank {
+.pin-rank {
   display: inline-block;
   margin-inline-start: 6px;
   padding: 1px 5px;

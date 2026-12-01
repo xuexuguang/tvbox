@@ -10,9 +10,9 @@
      或 多仓订阅（顶层含 urls 数组）
   4. 再按特殊源处理（调用 tsjm.py 提取饭太硬 JPEG+Base64 配置；
      若当前网络如 GitHub Actions 海外节点抓取失败，自动回退使用本地 output/fantaiying.json 缓存），
-     并将饭太硬排在多仓订阅与单仓聚合的首位
+     并将可用的饭太硬排在多仓订阅未置顶源与单仓聚合的首位
   5. 按 config/site_preferences.json 过滤、置顶站点后，将每个源的配置保存到 output/<id>.json
-  6. 生成多仓订阅文件 output/多仓订阅.json（可直接填进影视仓的"订阅"或"多仓"）
+  6. 生成多仓订阅文件 output/多仓订阅.json，置顶配置源及其子仓排在最前
   7. 生成聚合单仓 output/单仓聚合.json（所有源 sites/lives/parses 合并去重，置顶站点排最前）
   8. 生成站点清单 output/_sites.json（供管理页做站点过滤与置顶）和 shields 徽章。
      上述产物在本地运行时写入 outout_local/
@@ -556,6 +556,14 @@ def update_source(source, raw_base, rules):
         return entry, None, [], []
 
 
+def _subscription_priority(source, index):
+    rank = source.get("pin_order")
+    # 与管理页的 Number.isSafeInteger 保持一致。
+    if type(rank) in (int, float) and 0 < rank <= 2**53 - 1 and rank == int(rank):
+        return int(rank), index
+    return float("inf"), 0
+
+
 def main() -> int:
     cfg = load_source_config(CONFIG_FILE)
 
@@ -582,34 +590,37 @@ def main() -> int:
     raw_base = f"https://gh-proxy.org/https://raw.githubusercontent.com/{repo}/main/output"
 
     status = {"updated_at": now_str, "repo": repo, "sources": []}
-    subscriptions = []
+    subscription_groups = []
     fetched = []  # [(sid, name, data_dict), ...] 用于聚合单仓
     sites = []  # 所有源过滤前的站点清单，写入 _sites.json 供管理页使用
 
     active_sources = []
     disabled_sources = []
-    for source in cfg.get("sources", []):
+    for index, source in enumerate(cfg.get("sources", [])):
         if source.get("enabled") is False:
             disabled_sources.append({"id": source["id"], "name": source["name"], "enabled": False, "ok": False})
         else:
-            active_sources.append(source)
-    regular_sources = [source for source in active_sources if source.get("id") != "fantaiying"]
+            active_sources.append((index, source))
+    regular_sources = [item for item in active_sources if item[1].get("id") != "fantaiying"]
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        for entry, data, warehouses, inventory in executor.map(
-            lambda source: update_source(source, raw_base, rules), regular_sources
-        ):
+        results = executor.map(
+            lambda source: update_source(source, raw_base, rules),
+            (source for _, source in regular_sources),
+        )
+        for (index, source), (entry, data, warehouses, inventory) in zip(regular_sources, results):
             status["sources"].append(entry)
             sites.extend(inventory)
             if entry["ok"]:
                 sid, name = entry["id"], entry["name"]
                 if not warehouses or any(field in data for field in TVBOX_KEYS):
-                    subscriptions.append({"name": name, "url": f"{raw_base}/{sid}.json"})
-                subscriptions.extend(warehouses)
+                    warehouses = [{"name": name, "url": f"{raw_base}/{sid}.json"}, *warehouses]
+                subscription_groups.append((_subscription_priority(source, index), warehouses))
                 fetched.append((sid, name, data))
 
-    # 2. 再按特殊源处理（如饭太硬：先跑 tsjm.py，失败回退本地缓存，并覆盖常规源里的同名项，排在首位）
-    fty_source = next((source for source in active_sources if source.get("id") == "fantaiying"), None)
-    if fty_source is not None:
+    # 处理饭太硬，覆盖同名订阅并保留默认优先顺序。
+    fty_config = next((item for item in active_sources if item[1].get("id") == "fantaiying"), None)
+    if fty_config is not None:
+        index, fty_source = fty_config
         fty_entry, fty_sub, fty_fetched = run_fantaiying(raw_base)
         fty_warehouses = []
         fty_sites = []
@@ -627,13 +638,16 @@ def main() -> int:
         ]
         status["sources"].insert(0, fty_entry)
 
-        subscriptions = [u for u in subscriptions if u.get("name") != fty_entry["name"]]
+        subscription_groups = [
+            (priority, [link for link in group if link.get("name") != fty_entry["name"]])
+            for priority, group in subscription_groups
+        ]
         fetched = [item for item in fetched if item[0] != fty_entry["id"]]
         if fty_entry["ok"]:
             sites[:0] = fty_sites
             if not fty_warehouses or any(field in fty_fetched[2] for field in TVBOX_KEYS):
                 fty_warehouses.insert(0, fty_sub)
-            subscriptions[:0] = fty_warehouses
+            subscription_groups.insert(0, (_subscription_priority(fty_source, index), fty_warehouses))
             fetched.insert(0, fty_fetched)
 
     ok_count = sum(1 for s in status["sources"] if s.get("ok"))
@@ -641,6 +655,8 @@ def main() -> int:
     status["sources"].extend(disabled_sources)
 
     # 生成多仓订阅文件（影视仓"订阅/多仓"格式）
+    subscription_groups.sort(key=lambda group: group[0])
+    subscriptions = [link for _, group in subscription_groups for link in group]
     sub_path = os.path.join(OUTPUT_DIR, "多仓订阅.json")
     with open(sub_path, "w", encoding="utf-8") as f:
         json.dump({"urls": subscriptions}, f, ensure_ascii=False, indent=2)

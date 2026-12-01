@@ -130,7 +130,7 @@ export function initSiteManagement({ readJson, element, button, enhanceFilter, g
       status.append(label);
       if (rank !== undefined) {
         const order = element('span', `置顶 ${rank + 1}`);
-        order.className = 'site-rank';
+        order.className = 'pin-rank';
         status.append(order);
       }
 

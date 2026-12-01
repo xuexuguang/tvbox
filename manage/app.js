@@ -268,35 +268,63 @@ function enhanceFilter(select) {
   return syncOptions;
 }
 
-function render() {
+function sourcePinOrder(source) {
+  const order = source.pin_order;
+  return Number.isSafeInteger(order) && order > 0 ? order : 0;
+}
+
+function render(revealId) {
   if (!config) return;
   const query = $('search').value.trim().toLowerCase();
   const filter = $('filter').value;
+  const pins = config.sources.filter(sourcePinOrder)
+    .sort((left, right) => sourcePinOrder(left) - sourcePinOrder(right))
+    .map(source => source.id);
+  const pinRanks = new Map(pins.map((id, index) => [id, index]));
   const visible = config.sources.filter(source => {
     const searchable = [source.name, source.id, ...source.urls].join(' ').toLowerCase();
-    return searchable.includes(query) && (filter === 'all' || stateOf(source) === filter);
+    const matchesFilter = filter === 'pinned' ? pinRanks.has(source.id) : filter === 'all' || stateOf(source) === filter;
+    return searchable.includes(query) && matchesFilter;
   });
-  if (latencySort !== 'none') {
-    const direction = latencySort === 'ascending' ? 1 : -1;
-    visible.sort((left, right) => {
-      const leftMs = sourceHealth(left)?.request_ms;
-      const rightMs = sourceHealth(right)?.request_ms;
-      if (leftMs == null) return rightMs == null ? 0 : 1;
-      if (rightMs == null) return -1;
-      return direction * (leftMs - rightMs);
-    });
-  }
+  const direction = latencySort === 'ascending' ? 1 : -1;
+  visible.sort((left, right) => {
+    const leftRank = pinRanks.get(left.id);
+    const rightRank = pinRanks.get(right.id);
+    if (leftRank !== undefined || rightRank !== undefined) {
+      return (leftRank ?? pins.length) - (rightRank ?? pins.length);
+    }
+    if (latencySort === 'none') return 0;
+    const leftMs = sourceHealth(left)?.request_ms;
+    const rightMs = sourceHealth(right)?.request_ms;
+    if (leftMs == null) return rightMs == null ? 0 : 1;
+    if (rightMs == null) return -1;
+    return direction * (leftMs - rightMs);
+  });
+  const visiblePins = visible.filter(source => pinRanks.has(source.id));
+  const pinPositions = new Map(visiblePins.map((source, index) => [source.id, index]));
+  $('latency-heading').setAttribute('aria-sort', visiblePins.length && latencySort !== 'none' ? 'other' : latencySort);
   $('source-count').textContent = `共 ${config.sources.length} 条 · 显示 ${visible.length} 条`;
   for (const [id, label] of [['available', '可用'], ['failed', '失败']]) {
     const badge = $(id);
     badge.hidden = !statusById.size;
     badge.textContent = `${label} ${config.sources.filter(source => stateOf(source) === label).length}`;
   }
-  $('sources').replaceChildren(...visible.map(source => {
+  const focused = document.activeElement;
+  const focusId = focused?.closest('tr')?.dataset.source;
+  const focusAction = focused?.dataset.sourceAction;
+  const rows = visible.map(source => {
     const status = sourceHealth(source);
     const row = document.createElement('tr');
+    row.dataset.source = source.id;
     const name = row.insertCell();
-    name.append(element('strong', source.name), element('small', source.id));
+    name.append(element('strong', source.name));
+    const rank = pinRanks.get(source.id);
+    if (rank !== undefined) {
+      const order = element('span', `置顶 ${rank + 1}`);
+      order.className = 'pin-rank';
+      name.append(order);
+    }
+    name.append(element('small', source.id));
     const addresses = row.insertCell();
     addresses.append(element('code', source.urls[0] || '无地址'));
     addresses.append(...source.urls.slice(1).map(url => element('small', url)));
@@ -309,6 +337,23 @@ function render() {
     latency.textContent = status?.request_ms != null ? `${status.request_ms} ms` : '—';
     if (status?.error) health.append(element('small', status.error));
     const actions = row.insertCell();
+    const addPinAction = (action, text, handler, disabled = false) => {
+      const control = button(text, handler, writing || disabled);
+      control.dataset.sourceAction = action;
+      control.setAttribute('aria-label', `${text} ${source.name}`);
+      actions.append(control, ' ');
+    };
+    if (rank !== undefined && visiblePins.length > 1) {
+      const position = pinPositions.get(source.id);
+      const previous = visiblePins[position - 1];
+      const next = visiblePins[position + 1];
+      addPinAction('up', '上移', () => moveSourcePin(pins, rank, pinRanks.get(previous.id)), !previous);
+      addPinAction('down', '下移', () => moveSourcePin(pins, rank, pinRanks.get(next.id)), !next);
+    }
+    addPinAction('pin', rank === undefined ? '置顶' : '取消置顶', () => {
+      if (rank === undefined) changeSourcePins([...pins, source.id], source.id);
+      else changeSourcePins(pins.filter(id => id !== source.id));
+    });
     const result = element('small', '');
     result.setAttribute('role', 'status');
     actions.append(button('测试', event => probe(source, result, event.currentTarget)), ' ',
@@ -316,13 +361,21 @@ function render() {
       button('编辑', () => openEditor(source), writing), ' ',
       button('删除', () => removeSource(source), writing), result);
     return row;
-  }));
+  });
+  $('sources').replaceChildren(...rows);
   if (!visible.length) {
     const cell = $('sources').insertRow().insertCell();
     cell.colSpan = 5;
     cell.textContent = '没有符合条件的源';
   }
   $('add').disabled = writing;
+  if (focusAction) {
+    const row = rows.find(item => item.dataset.source === focusId);
+    const nextFocus = row?.querySelector(`[data-source-action="${focusAction}"]:not(:disabled)`)
+      ?? row?.querySelector('[data-source-action="pin"]:not(:disabled)') ?? $('search');
+    nextFocus.focus({ preventScroll: true });
+  }
+  if (revealId) rows.find(row => row.dataset.source === revealId)?.scrollIntoView({ block: 'nearest' });
 }
 
 async function probe(source, result, control) {
@@ -378,11 +431,29 @@ function openEditor(source) {
   editor.showModal();
 }
 
-function changeSources(sources) {
+function changeSources(sources, revealId) {
   config = { ...config, sources };
-  render();
+  render(revealId);
   siteManagement.render();
   onDraftChange();
+}
+
+function changeSourcePins(ids, revealId) {
+  const ranks = new Map(ids.map((id, index) => [id, index + 1]));
+  changeSources(config.sources.map(source => {
+    const rank = ranks.get(source.id) ?? 0;
+    if (rank === sourcePinOrder(source)) return source;
+    const updated = { ...source };
+    if (rank) updated.pin_order = rank;
+    else delete updated.pin_order;
+    return updated;
+  }), revealId);
+}
+
+function moveSourcePin(pins, rank, target) {
+  const ordered = [...pins];
+  [ordered[rank], ordered[target]] = [ordered[target], ordered[rank]];
+  changeSourcePins(ordered);
 }
 
 function toggleSource(source) {
@@ -602,15 +673,14 @@ for (const [label, filename, accelerated] of [
   row.append(badge, address, copy, feedback);
   $('subscriptions').append(row);
 }
-$('search').addEventListener('input', render);
+$('search').addEventListener('input', () => render());
 enhanceFilter($('filter'));
-$('filter').addEventListener('change', render);
+$('filter').addEventListener('change', () => render());
 const latencySortButtons = document.querySelectorAll('[data-latency-sort]');
 for (const control of latencySortButtons) {
   control.addEventListener('click', () => {
     const descending = latencySort === 'ascending';
     latencySort = descending ? 'descending' : 'ascending';
-    $('latency-heading').setAttribute('aria-sort', latencySort);
     for (const sortButton of latencySortButtons) {
       sortButton.textContent = descending ? '延迟 ↓' : '延迟 ↑';
       sortButton.setAttribute('aria-label', descending ? '延迟降序，点击切换升序' : '延迟升序，点击切换降序');
