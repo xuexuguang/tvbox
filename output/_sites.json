@@ -4207,6 +4207,11 @@
     },
     {
       "source": "qist",
+      "key": "八零",
+      "name": "八零 • 4K"
+    },
+    {
+      "source": "qist",
       "key": "虎斑",
       "name": "虎斑 • 4K"
     },
@@ -4219,6 +4224,16 @@
       "source": "qist",
       "key": "种子",
       "name": "种子 • 4K"
+    },
+    {
+      "source": "qist",
+      "key": "七味",
+      "name": "七味 • 4K"
+    },
+    {
+      "source": "qist",
+      "key": "立播",
+      "name": "立播 • 4K"
     },
     {
       "source": "qist",
@@ -4967,6 +4982,11 @@
     },
     {
       "source": "qist-xiaosa",
+      "key": "八零",
+      "name": "八零 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
       "key": "虎斑",
       "name": "虎斑 • 4K"
     },
@@ -4979,6 +4999,16 @@
       "source": "qist-xiaosa",
       "key": "种子",
       "name": "种子 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "七味",
+      "name": "七味 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "立播",
+      "name": "立播 • 4K"
     },
     {
       "source": "qist-xiaosa",
