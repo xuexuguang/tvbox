@@ -2895,6 +2895,66 @@
     {
       "source": "4k",
       "key": "阿里云盘登录"
+    },
+    {
+      "source": "aowu",
+      "key": "QTfm"
+    },
+    {
+      "source": "laoliubei",
+      "key": "Bili"
+    },
+    {
+      "source": "aowu",
+      "key": "BiliHeji"
+    },
+    {
+      "source": "laoliubei",
+      "key": "csp_Bili_meishi"
+    },
+    {
+      "source": "laoliubei",
+      "key": "csp_Bili_yanchh"
+    },
+    {
+      "source": "laoliubei",
+      "key": "csp_Bili_Yinl2"
+    },
+    {
+      "source": "qist",
+      "key": "哔哩合集"
+    },
+    {
+      "source": "noimank",
+      "key": "csp_Bili"
+    },
+    {
+      "source": "fish",
+      "key": "BiliHeji"
+    },
+    {
+      "source": "noimank",
+      "key": "我的哔哩(js)"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "哔哩合集"
+    },
+    {
+      "source": "laoliubei",
+      "key": "88js"
+    },
+    {
+      "source": "laoliubei",
+      "key": "csp_qiumi"
+    },
+    {
+      "source": "ouge",
+      "key": "应用商店"
+    },
+    {
+      "source": "xiaohezi",
+      "key": "csp_Bili"
     }
   ],
   "pinned": []
