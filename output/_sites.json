@@ -3,7 +3,7 @@
     {
       "source": "fantaiying",
       "key": "点我切源",
-      "name": "片单┃ <修复夸父扫码>"
+      "name": "片单┃ <Fix瓜子>"
     },
     {
       "source": "fantaiying",
@@ -117,18 +117,18 @@
     },
     {
       "source": "fantaiying",
-      "key": "奥特",
-      "name": "🏝奥特┃多线"
-    },
-    {
-      "source": "fantaiying",
-      "key": "新6V",
-      "name": "🧲新6V┃磁力"
+      "key": "皮蛋",
+      "name": "🏝皮蛋┃多线"
     },
     {
       "source": "fantaiying",
       "key": "AiDj",
       "name": "❤️AI剧┃弹幕"
+    },
+    {
+      "source": "fantaiying",
+      "key": "新6V",
+      "name": "🧲新6V┃磁力"
     },
     {
       "source": "fantaiying",
@@ -1899,11 +1899,6 @@
       "source": "ouge",
       "key": "夸快3",
       "name": "❤装歌APP"
-    },
-    {
-      "source": "ouge",
-      "key": "应用商店",
-      "name": "🛒本地包更新"
     },
     {
       "source": "easy",
@@ -4197,11 +4192,6 @@
     },
     {
       "source": "qist",
-      "key": "八零",
-      "name": "八零 • 4K"
-    },
-    {
-      "source": "qist",
       "key": "虎斑",
       "name": "虎斑 • 4K"
     },
@@ -4969,11 +4959,6 @@
       "source": "qist-xiaosa",
       "key": "多多",
       "name": "多多 • 4K"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "八零",
-      "name": "八零 • 4K"
     },
     {
       "source": "qist-xiaosa",
