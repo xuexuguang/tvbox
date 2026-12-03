@@ -2588,36 +2588,6 @@
       "ext": "./libs/cctv.py"
     },
     {
-      "key": "88js",
-      "name": "⚽ 88┃看球",
-      "playerType": 1,
-      "type": 3,
-      "api": "./libs/js/drpy2.min.js",
-      "ext": "./libs/js/88看球.js",
-      "style": {
-        "type": "rect",
-        "ratio": 1
-      },
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0
-    },
-    {
-      "key": "csp_qiumi",
-      "name": "⚽ Jrs┃球迷",
-      "playerType": 1,
-      "type": 3,
-      "api": "./libs/js/drpy2.min.js",
-      "ext": "./libs/js/jrk.js",
-      "style": {
-        "type": "rect",
-        "ratio": 1
-      },
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0
-    },
-    {
       "key": "csp_短剧",
       "name": "🎧刷刷｜短剧",
       "type": 3,
@@ -2676,20 +2646,6 @@
       }
     },
     {
-      "key": "Bili",
-      "name": "🅱哔哔┃合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "style": {
-        "type": "rect",
-        "ratio": 1.597
-      },
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "ext": "./libs/bilibili.json"
-    },
-    {
       "key": "dr_童趣",
       "name": "🧗‍┃童趣┃播视",
       "type": 3,
@@ -2698,17 +2654,6 @@
       "quickSearch": 1,
       "filterable": 1,
       "ext": "./libs/js/童趣.js"
-    },
-    {
-      "key": "csp_Bili_meishi",
-      "name": "🅱️┃美食┃合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/美食合集.json"
     },
     {
       "key": "csp_Bili_FBqx",
@@ -2720,28 +2665,6 @@
       "filterable": 1,
       "jar": "./libs/jar/HCCX.jar",
       "ext": "./libs/hccx/球队.json"
-    },
-    {
-      "key": "csp_Bili_yanchh",
-      "name": "🅱️┃歌手┃合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/歌手.json"
-    },
-    {
-      "key": "csp_Bili_Yinl2",
-      "name": "🅱️┃音悦┃合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "jar": "./libs/jar/HCCX.jar",
-      "ext": "./libs/hccx/音悦.json"
     },
     {
       "key": "laoliubei_AList",
@@ -2766,15 +2689,6 @@
           "https://ogkk.nxog.eu.org"
         ]
       }
-    },
-    {
-      "key": "应用商店",
-      "name": "🛒本地包更新",
-      "type": 3,
-      "api": "csp_Market",
-      "searchable": 0,
-      "changeable": 0,
-      "ext": "https://xn--dkw0c.v.nxog.top/zm/sd?b=欧歌"
     },
     {
       "key": "豆瓣",
@@ -2903,13 +2817,22 @@
       "timeout": 60
     },
     {
+      "key": "easy_立播",
+      "name": "立即播 | 4K",
+      "type": 3,
+      "api": "csp_Libvio",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": "https://www.libvio.to",
+      "timeout": 60
+    },
+    {
       "key": "搬运",
       "name": "货运 | 4K",
       "type": 3,
       "api": "csp_BanYunDao",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
       "timeout": 60
     },
     {
@@ -2919,7 +2842,6 @@
       "api": "csp_4KZhinan",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
       "ext": {
         "site": [
           "https://4kzn.cc"
@@ -2934,7 +2856,6 @@
       "api": "csp_4KZhinan",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
       "ext": {
         "site": [
           "https://4kxc.com"
@@ -2949,7 +2870,6 @@
       "api": "csp_HDmoli",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
       "ext": {
         "site": [
           "https://www.hdmoli.me",
@@ -2965,7 +2885,6 @@
       "api": "csp_AiPan",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
       "timeout": 60
     },
     {
@@ -2975,7 +2894,6 @@
       "api": "csp_Yidong4K",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
       "timeout": 60
     },
     {
@@ -3004,16 +2922,6 @@
       "type": 3,
       "api": "csp_AppHT",
       "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "枫叶影视",
-      "name": "红枫 | 免扫4K",
-      "type": 3,
-      "api": "csp_AppFENGYE",
-      "searchable": 1,
-      "changeable": 1,
       "quickSearch": 1,
       "filterable": 1
     },
@@ -3565,13 +3473,6 @@
       "api": "csp_XingChen"
     },
     {
-      "key": "旺旺影视",
-      "name": "兴旺 | 影视",
-      "type": 3,
-      "api": "csp_Wwys",
-      "ext": "https://vip.wwgz.cn:5200"
-    },
-    {
       "key": "独播影视",
       "name": "独映 | 影视",
       "type": 3,
@@ -3582,6 +3483,16 @@
       "name": "葵花籽 | 影视",
       "type": 3,
       "api": "csp_Gz360"
+    },
+    {
+      "key": "厂长影视",
+      "name": "厂主 | 影视",
+      "type": 3,
+      "api": "csp_Czsapp",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": "https://www.4kcz.com"
     },
     {
       "key": "金牌影视",
@@ -3614,18 +3525,6 @@
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0
-    },
-    {
-      "key": "easy_荐片",
-      "name": "推影 | 磁力",
-      "api": "csp_JianPian",
-      "type": 3,
-      "ext": {
-        "site": [
-          "https://www.whhyn.com",
-          "https://www.zxfmj.com"
-        ]
-      }
     },
     {
       "key": "New6v",
@@ -4092,16 +3991,6 @@
         "标题": "title=\"&&\"",
         "链接": "href=\"&&\""
       }
-    },
-    {
-      "key": "csp_Bili",
-      "name": "🅱️哔哩哔哩",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "http://xhztv.top/xhz/sub/Bili.json"
     },
     {
       "key": "少儿",
@@ -4627,34 +4516,6 @@
         "type": "rect",
         "ratio": 1.433
       }
-    },
-    {
-      "name": "🎉┃合集┃哔哩",
-      "key": "BiliHeji",
-      "type": 3,
-      "api": "csp_BiliAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": {
-        "home": "1",
-        "json": "https://file.icve.com.cn/file_doc/299/797/4AFC77E563EDEDB37F18BA6458610E16.aowu",
-        "cookie": ""
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      }
-    },
-    {
-      "name": "🎸┃蜻蜓┃电台",
-      "key": "QTfm",
-      "type": 3,
-      "api": "csp_QTfmAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "genre": "music"
     },
     {
       "name": "🏪┃应用┃商店",
@@ -6160,24 +6021,6 @@
       }
     },
     {
-      "key": "qist_哔哩合集",
-      "name": "哔哩 • 合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      },
-      "ext": {
-        "n": "哔哩合集",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
-      }
-    },
-    {
       "key": "qist_哔哩视频",
       "name": "哔哩 • 视频",
       "type": 3,
@@ -6483,7 +6326,7 @@
       "api": "csp_XingChen"
     },
     {
-      "key": "qist_旺旺影视",
+      "key": "旺旺影视",
       "name": "旺旺 • 影视",
       "type": 3,
       "api": "csp_Wwys",
@@ -6502,7 +6345,7 @@
       "api": "csp_Gz360"
     },
     {
-      "key": "厂长影视",
+      "key": "qist_厂长影视",
       "name": "厂长 • 影视",
       "type": 3,
       "api": "csp_Czsapp",
@@ -7426,24 +7269,6 @@
       "style": {
         "type": "rect",
         "ratio": 1.433
-      }
-    },
-    {
-      "key": "qist-xiaosa_哔哩合集",
-      "name": "哔哩 • 合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      },
-      "ext": {
-        "n": "哔哩合集",
-        "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       }
     },
     {
@@ -8721,22 +8546,6 @@
       "filterable": 0
     },
     {
-      "key": "fish_BiliHeji",
-      "name": "🎉┆笔璃┆合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "ext": {
-        "json": "https://nos.netease.com/ysf/0075389dca9afadd4614e9713765ff17.txt"
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      }
-    },
-    {
       "key": "Fishdrive",
       "name": "🐠┆摸鱼┆媒体库",
       "type": 3,
@@ -8926,22 +8735,6 @@
       "ext": "https://api123.adys.app/xgapp.php/v3/"
     },
     {
-      "key": "noimank_csp_Bili",
-      "name": "💕哔哩合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 1,
-      "quickSearch": 0,
-      "filterable": 1,
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      },
-      "ext": {
-        "json": "./conf/bili.json"
-      }
-    },
-    {
       "key": "noimank_csp_Czsapp",
       "name": "💕厂长",
       "type": 3,
@@ -9075,14 +8868,6 @@
       },
       "changeable": 0,
       "ext": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js/兔小贝.js"
-    },
-    {
-      "key": "我的哔哩(js)",
-      "name": "💥哔哩合集",
-      "type": 3,
-      "api": "https://www.agit.ai/fantaiying/dr_py/raw/branch/main/libs/drpy2.min.js",
-      "searchable": 1,
-      "ext": "https://www.agit.ai/fantaiying/dr_py/raw/branch/main/js/我的哔哩.js"
     },
     {
       "key": "爱看(js)",

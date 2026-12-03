@@ -365,16 +365,6 @@
       }
     },
     {
-      "key": "csp_Bili",
-      "name": "🅱️哔哩哔哩",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 0,
-      "quickSearch": 0,
-      "filterable": 1,
-      "ext": "http://xhztv.top/xhz/sub/Bili.json"
-    },
-    {
       "key": "少儿",
       "name": "🅱️少儿",
       "type": 3,

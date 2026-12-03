@@ -761,22 +761,6 @@
       "filterable": 0
     },
     {
-      "key": "BiliHeji",
-      "name": "🎉┆笔璃┆合集",
-      "type": 3,
-      "api": "csp_Bili",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "ext": {
-        "json": "https://nos.netease.com/ysf/0075389dca9afadd4614e9713765ff17.txt"
-      },
-      "style": {
-        "type": "rect",
-        "ratio": 1.433
-      }
-    },
-    {
       "key": "Fishdrive",
       "name": "🐠┆摸鱼┆媒体库",
       "type": 3,

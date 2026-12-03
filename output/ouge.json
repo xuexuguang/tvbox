@@ -19,15 +19,6 @@
           "https://ogkk.nxog.eu.org"
         ]
       }
-    },
-    {
-      "key": "应用商店",
-      "name": "🛒本地包更新",
-      "type": 3,
-      "api": "csp_Market",
-      "searchable": 0,
-      "changeable": 0,
-      "ext": "https://xn--dkw0c.v.nxog.top/zm/sd?b=欧歌"
     }
   ],
   "parses": [

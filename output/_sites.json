@@ -258,7 +258,7 @@
     {
       "source": "wangerxiao",
       "key": "Doubanaaaa",
-      "name": "🐮【更新日期:20261127】🐮"
+      "name": "🐮【更新日期:20261203】🐮"
     },
     {
       "source": "wangerxiao",
@@ -1918,7 +1918,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.01"
+      "name": "本机影库 | 12.02-2"
     },
     {
       "source": "easy",
@@ -1987,6 +1987,11 @@
     },
     {
       "source": "easy",
+      "key": "立播",
+      "name": "立即播 | 4K"
+    },
+    {
+      "source": "easy",
       "key": "搬运",
       "name": "货运 | 4K"
     },
@@ -2029,11 +2034,6 @@
       "source": "easy",
       "key": "河豚影视",
       "name": "气泡鱼 | 免扫4K"
-    },
-    {
-      "source": "easy",
-      "key": "枫叶影视",
-      "name": "红枫 | 免扫4K"
     },
     {
       "source": "easy",
@@ -2277,11 +2277,6 @@
     },
     {
       "source": "easy",
-      "key": "旺旺影视",
-      "name": "兴旺 | 影视"
-    },
-    {
-      "source": "easy",
       "key": "独播影视",
       "name": "独映 | 影视"
     },
@@ -2289,6 +2284,11 @@
       "source": "easy",
       "key": "瓜子影视",
       "name": "葵花籽 | 影视"
+    },
+    {
+      "source": "easy",
+      "key": "厂长影视",
+      "name": "厂主 | 影视"
     },
     {
       "source": "easy",
@@ -2327,11 +2327,6 @@
     },
     {
       "source": "easy",
-      "key": "稀饭动漫",
-      "name": "米粥 | 动漫"
-    },
-    {
-      "source": "easy",
       "key": "巴士动漫",
       "name": "公交 | 动漫"
     },
@@ -2349,11 +2344,6 @@
       "source": "easy",
       "key": "漫国动漫",
       "name": "漫画邦 | 动漫"
-    },
-    {
-      "source": "easy",
-      "key": "荐片",
-      "name": "推影 | 磁力"
     },
     {
       "source": "easy",
