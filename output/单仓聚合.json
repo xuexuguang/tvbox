@@ -1,5 +1,5 @@
 {
-  "spider": "https://xiuxiu-pro-new.meitudata.com/posters/daea11471ed95aa3b2e47092a31ebf97.jpg;md5;dfd864bebe16bc5a121ef1f008430bb2",
+  "spider": "https://xiuxiu-pro-new.meitudata.com/posters/94dd5c06a7edbcfa393025e969df9c36.jpg;md5;5016465ca87e33ac85c3d8468a44fcd5",
   "wallpaper": "https://动态壁纸.饭.eu.org/",
   "logo": "https://bdcache1-f1.v3mh.com/image/25-12-16/6941612717007.gif",
   "hosts": [
@@ -10,7 +10,7 @@
   "sites": [
     {
       "key": "点我切源",
-      "name": "片单┃ <Fix瓜子>",
+      "name": "片单┃ <Fix AI>",
       "type": 3,
       "api": "csp_DouDouGuard",
       "indexs": 1,
@@ -370,6 +370,15 @@
       "changeable": 0
     },
     {
+      "key": "WexAiGuLu",
+      "name": "💥咕噜┃秒播💥",
+      "type": 3,
+      "api": "csp_WexAiGuLuGuard",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
       "key": "WexAiDuBoKu",
       "name": "💥独播┃秒播💥",
       "type": 3,
@@ -410,6 +419,24 @@
       "name": "💥贱片┃秒播💥",
       "type": 3,
       "api": "csp_WexAiJianPianGuard",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "WexAiPingGuo",
+      "name": "💥苹果┃秒播💥",
+      "type": 3,
+      "api": "csp_WexAiPingGuoGuard",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0
+    },
+    {
+      "key": "WexAiJuZhi",
+      "name": "💥橘汁┃秒播💥",
+      "type": 3,
+      "api": "csp_WexAiJuZhiGuard",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 0
@@ -2747,24 +2774,6 @@
       "timeout": 60
     },
     {
-      "key": "八零",
-      "name": "八零后 | 4K",
-      "type": 3,
-      "api": "csp_PanWebShare",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "ext": {
-        "site": [
-          "https://woog.nxog.eu.org",
-          "https://ogkk.nxog.eu.org",
-          "https://woog.430520.xyz"
-        ]
-      },
-      "timeout": 60
-    },
-    {
       "key": "讴歌",
       "name": "颂歌 | 4K",
       "type": 3,
@@ -2945,16 +2954,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
-    },
-    {
-      "key": "快映fox",
-      "name": "疾映 | 免扫4K",
-      "type": 3,
-      "api": "csp_AppFox",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "ext": "https://www.pjb777.top/ky4kbgq7b273.json"
     },
     {
       "key": "一起看影视",
@@ -3186,19 +3185,6 @@
         "url": "https://www.douy32mf.top",
         "dataKey": "1234567887654321",
         "dataIv": "1234567887654321"
-      }
-    },
-    {
-      "key": "王子",
-      "name": "储君 | 免扫4K",
-      "type": 3,
-      "api": "csp_AppGet",
-      "searchable": 1,
-      "changeable": 1,
-      "ext": {
-        "url": "https://app.95112475.xyz",
-        "dataKey": "5a9w6x58dsq6z3a6",
-        "dataIv": "5a9w6x58dsq6z3a6"
       }
     },
     {
@@ -4072,42 +4058,24 @@
       "ext": "moWobg"
     },
     {
-      "name": "🚀┃韩剧┃秒播",
-      "key": "Hxq",
+      "name": "🍿┃橘汁┃4 K",
+      "key": "AppPtbJuzhi",
       "type": 3,
-      "api": "csp_HxqAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🚀┃瓜子┃秒播",
-      "key": "Guazi",
-      "type": 3,
-      "api": "csp_GuaziAmns",
+      "api": "csp_AppPtbAmns",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
-      "ext": "Guazi"
+      "ext": "Juzhi"
     },
     {
-      "name": "🚀┃金牌┃秒播",
-      "key": "JinPai",
+      "name": "🍿┃雪梨┃4 K",
+      "key": "AppPtbXpguo",
       "type": 3,
-      "api": "csp_JinPaiAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1
-    },
-    {
-      "name": "🚀┃秋天┃秒播",
-      "key": "NewGrV2",
-      "type": 3,
-      "api": "csp_NewGrV2Amns",
+      "api": "csp_AppPtbAmns",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
-      "ext": "NewGrV2"
+      "ext": "Xpguo"
     },
     {
       "name": "📦┃师兄┃APP",
@@ -4326,6 +4294,44 @@
       "changeable": 1
     },
     {
+      "name": "🚀┃韩剧┃秒播",
+      "key": "Hxq",
+      "type": 3,
+      "api": "csp_HxqAmns",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    },
+    {
+      "name": "🚀┃瓜子┃秒播",
+      "key": "Guazi",
+      "type": 3,
+      "api": "csp_GuaziAmns",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "Guazi"
+    },
+    {
+      "name": "🚀┃金牌┃秒播",
+      "key": "JinPai",
+      "type": 3,
+      "api": "csp_JinPaiAmns",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1
+    },
+    {
+      "name": "🚀┃冬天┃秒播",
+      "key": "NewGrV2",
+      "type": 3,
+      "api": "csp_NewGrV2Amns",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "NewGrV2"
+    },
+    {
       "name": "🛸┃厂长┃蓝光",
       "key": "Czzy",
       "type": 3,
@@ -4405,16 +4411,6 @@
       "quickSearch": 1,
       "changeable": 1,
       "genre": "shortdrama"
-    },
-    {
-      "name": "🔆┃橘汁┃快速",
-      "key": "Juzhi",
-      "type": 3,
-      "api": "csp_JuzhiAmns",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "ext": "Juzhi"
     },
     {
       "name": "🔆┃热播┃快速",
@@ -5753,7 +5749,7 @@
       "filterable": 0
     },
     {
-      "key": "qist_快映fox",
+      "key": "快映fox",
       "name": "快映 • APP",
       "type": 3,
       "api": "csp_AppFox",
@@ -5980,7 +5976,7 @@
       }
     },
     {
-      "key": "qist_王子",
+      "key": "王子",
       "name": "王子 • APP",
       "type": 3,
       "api": "csp_AppGet",
@@ -6129,7 +6125,13 @@
       "api": "csp_Libvio",
       "searchable": 1,
       "quickSearch": 1,
-      "ext": "https://www.libvio.to",
+      "ext": {
+        "site": [
+          "https://libvio.host",
+          "https://www.libvio.to",
+          "https://libviobd.com"
+        ]
+      },
       "timeout": 60
     },
     {
@@ -7368,7 +7370,13 @@
       "api": "csp_Libvio",
       "searchable": 1,
       "quickSearch": 1,
-      "ext": "https://www.libvio.to",
+      "ext": {
+        "site": [
+          "https://libvio.host",
+          "https://www.libvio.to",
+          "https://libviobd.com"
+        ]
+      },
       "timeout": 60
     },
     {

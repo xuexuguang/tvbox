@@ -3,7 +3,7 @@
     {
       "source": "fantaiying",
       "key": "点我切源",
-      "name": "片单┃ <Fix瓜子>"
+      "name": "片单┃ <Fix AI>"
     },
     {
       "source": "fantaiying",
@@ -258,7 +258,7 @@
     {
       "source": "wangerxiao",
       "key": "Doubanaaaa",
-      "name": "🐮【更新日期:20261203】🐮"
+      "name": "🐮【更新日期:20261203-1】🐮"
     },
     {
       "source": "wangerxiao",
@@ -362,6 +362,11 @@
     },
     {
       "source": "wangerxiao",
+      "key": "WexAiGuLu",
+      "name": "💥咕噜┃秒播💥"
+    },
+    {
+      "source": "wangerxiao",
       "key": "WexAiDuBoKu",
       "name": "💥独播┃秒播💥"
     },
@@ -384,6 +389,16 @@
       "source": "wangerxiao",
       "key": "賤賤",
       "name": "💥贱片┃秒播💥"
+    },
+    {
+      "source": "wangerxiao",
+      "key": "WexAiPingGuo",
+      "name": "💥苹果┃秒播💥"
+    },
+    {
+      "source": "wangerxiao",
+      "key": "WexAiJuZhi",
+      "name": "💥橘汁┃秒播💥"
     },
     {
       "source": "wangerxiao",
@@ -1913,7 +1928,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.02-2"
+      "name": "本机影库 | 12.04"
     },
     {
       "source": "easy",
@@ -1954,11 +1969,6 @@
       "source": "easy",
       "key": "多多",
       "name": "满满 | 4K"
-    },
-    {
-      "source": "easy",
-      "key": "八零",
-      "name": "八零后 | 4K"
     },
     {
       "source": "easy",
@@ -2042,11 +2052,6 @@
     },
     {
       "source": "easy",
-      "key": "快映fox",
-      "name": "疾映 | 免扫4K"
-    },
-    {
-      "source": "easy",
       "key": "一起看影视",
       "name": "共赏 | 免扫4K"
     },
@@ -2124,11 +2129,6 @@
       "source": "easy",
       "key": "魔方",
       "name": "幻方 | 免扫4K"
-    },
-    {
-      "source": "easy",
-      "key": "王子",
-      "name": "储君 | 免扫4K"
     },
     {
       "source": "easy",
@@ -2312,13 +2312,13 @@
     },
     {
       "source": "easy",
-      "key": "咕咕动漫",
-      "name": "斑鸠 | 动漫"
+      "key": "赏月动漫",
+      "name": "望月 | 动漫"
     },
     {
       "source": "easy",
-      "key": "赏月动漫",
-      "name": "望月 | 动漫"
+      "key": "稀饭动漫",
+      "name": "米粥 | 动漫"
     },
     {
       "source": "easy",
@@ -2459,11 +2459,6 @@
       "source": "easy",
       "key": "戏曲多多",
       "name": "梨园 | 戏曲"
-    },
-    {
-      "source": "easy",
-      "key": "童趣",
-      "name": "童趣 | 知识"
     },
     {
       "source": "easy",
@@ -2857,23 +2852,13 @@
     },
     {
       "source": "aowu",
-      "key": "Hxq",
-      "name": "🚀┃韩剧┃秒播"
+      "key": "AppPtbJuzhi",
+      "name": "🍿┃橘汁┃4 K"
     },
     {
       "source": "aowu",
-      "key": "Guazi",
-      "name": "🚀┃瓜子┃秒播"
-    },
-    {
-      "source": "aowu",
-      "key": "JinPai",
-      "name": "🚀┃金牌┃秒播"
-    },
-    {
-      "source": "aowu",
-      "key": "NewGrV2",
-      "name": "🚀┃秋天┃秒播"
+      "key": "AppPtbXpguo",
+      "name": "🍿┃雪梨┃4 K"
     },
     {
       "source": "aowu",
@@ -2987,6 +2972,26 @@
     },
     {
       "source": "aowu",
+      "key": "Hxq",
+      "name": "🚀┃韩剧┃秒播"
+    },
+    {
+      "source": "aowu",
+      "key": "Guazi",
+      "name": "🚀┃瓜子┃秒播"
+    },
+    {
+      "source": "aowu",
+      "key": "JinPai",
+      "name": "🚀┃金牌┃秒播"
+    },
+    {
+      "source": "aowu",
+      "key": "NewGrV2",
+      "name": "🚀┃冬天┃秒播"
+    },
+    {
+      "source": "aowu",
       "key": "DMlmm",
       "name": "🐱┃嗷嗚┃动漫"
     },
@@ -3059,11 +3064,6 @@
       "source": "aowu",
       "key": "Xydj",
       "name": "📽️┃星星┃短剧"
-    },
-    {
-      "source": "aowu",
-      "key": "Juzhi",
-      "name": "🔆┃橘汁┃快速"
     },
     {
       "source": "aowu",
