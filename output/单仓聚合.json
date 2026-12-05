@@ -2977,7 +2977,7 @@
       "key": "极影",
       "name": "极致 | 免扫4K",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/极影.js",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/极影.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -3191,7 +3191,7 @@
       "key": "Easy-EmbyJS",
       "name": "简易 | Emby免扫4K",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/Emby-Easy.js",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/Emby-Easy.js",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
@@ -3201,36 +3201,36 @@
       "key": "腾讯视频",
       "name": "📺️企鹅 | 官方",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/drpy2.min.js",
-      "ext": "https://easy888.dpdns.org/lib/腾讯.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/lib/腾讯.js"
     },
     {
       "key": "爱奇艺视频",
       "name": "🥝猕猴桃 | 官方",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/drpy2.min.js",
-      "ext": "https://easy888.dpdns.org/lib/爱奇艺.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/lib/爱奇艺.js"
     },
     {
       "key": "优酷视频",
       "name": "📺️优裤 | 官方",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/drpy2.min.js",
-      "ext": "https://easy888.dpdns.org/lib/优酷.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/lib/优酷.js"
     },
     {
       "key": "芒果视频",
       "name": "🥭芒果 | 官方",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/drpy2.min.js",
-      "ext": "https://easy888.dpdns.org/lib/芒果.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/lib/芒果.js"
     },
     {
       "key": "哔哩哔哩",
       "name": "📺️B站 | 官方",
       "type": 3,
-      "api": "https://easy888.dpdns.org/js/drpy2.min.js",
-      "ext": "https://easy888.dpdns.org/lib/B站.js"
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/drpy2.min.js",
+      "ext": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/lib/B站.js"
     },
     {
       "key": "渡渡鸟",
@@ -3305,7 +3305,7 @@
       "key": "新影视",
       "name": "新映 | 影视",
       "type": 3,
-      "api": "https://easy888.dpdns.org/py/新影视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/新影视.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -3314,7 +3314,7 @@
       "key": "VIP兔",
       "name": "贵宾兔 | 影视",
       "type": 3,
-      "api": "https://easy888.dpdns.org/py/VIP兔.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/VIP兔.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -3323,7 +3323,7 @@
       "key": "可可影视",
       "name": "可可豆 | 影视",
       "type": 3,
-      "api": "https://easy888.dpdns.org/py/可可影视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/可可影视.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -3332,7 +3332,7 @@
       "key": "easy_FreeOK",
       "name": "自由通 | 影视",
       "type": 3,
-      "api": "https://easy888.dpdns.org/py/FreeOK.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/FreeOK.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -3598,7 +3598,7 @@
       "key": "央视PY",
       "name": "央视 | 栏目",
       "type": 3,
-      "api": "https://easy888.dpdns.org/py/央视.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/py/央视.py",
       "searchable": 1,
       "changeable": 1,
       "quickSearch": 1,
@@ -4068,14 +4068,13 @@
       "ext": "Juzhi"
     },
     {
-      "name": "🍿┃雪梨┃4 K",
-      "key": "AppPtbXpguo",
+      "name": "🍿┃梦栖┃4 K",
+      "key": "AppMq",
       "type": 3,
-      "api": "csp_AppPtbAmns",
+      "api": "csp_AppMqAmns",
       "searchable": 1,
       "quickSearch": 1,
-      "changeable": 1,
-      "ext": "Xpguo"
+      "changeable": 1
     },
     {
       "name": "📦┃师兄┃APP",
@@ -4411,6 +4410,16 @@
       "quickSearch": 1,
       "changeable": 1,
       "genre": "shortdrama"
+    },
+    {
+      "name": "🔆┃雪梨┃快速",
+      "key": "AppPtbXpguo",
+      "type": 3,
+      "api": "csp_AppPtbAmns",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "ext": "Xpguo"
     },
     {
       "name": "🔆┃热播┃快速",
@@ -10286,9 +10295,9 @@
       "url": "Web"
     },
     {
-      "name": "小白解析（自行替换token）",
+      "name": "自定义解析（配置中心设置）",
       "type": 1,
-      "url": "https://api.52xiaobai.cn/api/parse.php?token=123456&url="
+      "url": "http://127.0.0.1:9978/proxy?do=jxp&url="
     },
     {
       "name": "七七",
