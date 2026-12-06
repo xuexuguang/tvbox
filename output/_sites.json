@@ -4062,11 +4062,6 @@
     },
     {
       "source": "qist",
-      "key": "未来",
-      "name": "未来 • APP"
-    },
-    {
-      "source": "qist",
       "key": "快映fox",
       "name": "快映 • APP"
     },
@@ -4819,11 +4814,6 @@
       "source": "qist-xiaosa",
       "key": "热播影视",
       "name": "热播 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "未来",
-      "name": "未来 • APP"
     },
     {
       "source": "qist-xiaosa",

@@ -5749,15 +5749,6 @@
       }
     },
     {
-      "key": "未来",
-      "name": "未来 • APP",
-      "type": 3,
-      "api": "csp_AppWL",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
       "key": "快映fox",
       "name": "快映 • APP",
       "type": 3,
@@ -6972,15 +6963,6 @@
       "ext": {
         "url": "http://v.rbotv.cn"
       }
-    },
-    {
-      "key": "qist-xiaosa_未来",
-      "name": "未来 • APP",
-      "type": 3,
-      "api": "csp_AppWL",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
     },
     {
       "key": "qist-xiaosa_快映fox",
