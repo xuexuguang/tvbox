@@ -1923,7 +1923,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.07-1"
+      "name": "本机影库 | 12.09"
     },
     {
       "source": "easy",
@@ -4512,11 +4512,6 @@
     },
     {
       "source": "qist",
-      "key": "童趣",
-      "name": "童趣 • 儿童"
-    },
-    {
-      "source": "qist",
       "key": "兔小贝",
       "name": "兔小贝 • 儿童"
     },
@@ -4584,6 +4579,11 @@
       "source": "qist",
       "key": "电影天堂",
       "name": "影视 • 电影天堂"
+    },
+    {
+      "source": "qist",
+      "key": "xkyk_4k_pan",
+      "name": "影视 • 星光4K[直连]"
     },
     {
       "source": "qist",
@@ -5264,11 +5264,6 @@
       "source": "qist-xiaosa",
       "key": "戏曲多多",
       "name": "戏曲 • 多多"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "童趣",
-      "name": "童趣 • 儿童"
     },
     {
       "source": "qist-xiaosa",
