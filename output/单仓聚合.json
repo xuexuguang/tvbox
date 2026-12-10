@@ -1,5 +1,5 @@
 {
-  "spider": "https://xiuxiu-pro-new.meitudata.com/posters/17d9edc960abb9846381a33009c8b0e7.jpg;md5;847e8bd93214a132475af1099e4cac05",
+  "spider": "https://xiuxiu-pro-new.meitudata.com/posters/dd67600ce22f3791f5147870f097396f.jpg;md5;260ed9feb9da3e76147be7ee9e017005",
   "wallpaper": "https://动态壁纸.饭.eu.org/",
   "logo": "https://bdcache1-f1.v3mh.com/image/25-12-16/6941612717007.gif",
   "hosts": [
@@ -10,7 +10,7 @@
   "sites": [
     {
       "key": "点我切源",
-      "name": "片单┃ <二修嘟嘟>",
+      "name": "片单┃ <修复所有>",
       "type": 3,
       "api": "csp_DouDouGuard",
       "indexs": 1,
@@ -5609,7 +5609,7 @@
       "key": "drpy_js_豆瓣",
       "name": "搜索 • 豆瓣",
       "type": 3,
-      "api": "./js/豆瓣.dual.js",
+      "api": "./js/豆瓣.js",
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0
@@ -5618,7 +5618,7 @@
       "key": "新闪雷",
       "name": "新闪雷 • MP4",
       "type": 3,
-      "api": "./js/新闪雷.dual.js",
+      "api": "./js/新闪雷.js",
       "header": {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
       }
@@ -5644,8 +5644,7 @@
       "key": "cupfox_in",
       "name": "茶杯狐 • cupfox.in",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/茶杯狐.js",
+      "api": "./js/茶杯狐.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -6869,77 +6868,56 @@
       "key": "drpy_js_360影视",
       "name": "官源 • 360",
       "type": 3,
-      "api": "./js/360影视.dual.js"
+      "api": "./js/360影视.js"
     },
     {
       "key": "drpy_js_百忙无果",
       "name": "官源 • 芒果",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/百忙无果.js"
+      "api": "./js/百忙无果.js"
     },
     {
       "key": "drpy_js_腾云驾雾",
       "name": "官源 • 腾讯",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/腾云驾雾.js"
+      "api": "./js/腾云驾雾.js"
     },
     {
       "key": "drpy_js_奇珍异兽",
       "name": "官源 • 爱奇艺",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/奇珍异兽.js"
-    },
-    {
-      "key": "drpy_js_菜狗",
-      "name": "官源 • 搜狗",
-      "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/菜狗.js"
+      "api": "./js/奇珍异兽.js"
     },
     {
       "key": "drpy_js_优酷",
       "name": "官源 • 优酷",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/优酷.js"
+      "api": "./js/优酷.js"
     },
     {
       "key": "drpy_js_蜻蜓FM",
       "name": "广播 • 蜻蜓FM",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "changeable": 0,
-      "ext": "./js/蜻蜓FM.js"
-    },
-    {
-      "key": "drpy_js_播客",
-      "name": "聚合 • 播客",
-      "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "ext": "./js/播客.js"
+      "api": "./js/蜻蜓FM.js",
+      "changeable": 0
     },
     {
       "key": "drpy_js_酷6网",
       "name": "聚合 • 酷6网",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
-      "changeable": 0,
-      "ext": "./js/酷6网.js"
+      "api": "./js/酷6网.js",
+      "changeable": 0
     },
     {
       "key": "drpy_js_网易公版影像",
       "name": "聚合 • 网易公版",
       "type": 3,
-      "api": "./lib/drpy2.min.js",
+      "api": "./js/网易公版影像.js",
       "changeable": 0,
       "style": {
         "type": "rect",
         "ratio": 1.597
-      },
-      "ext": "./js/网易公版影像.js"
+      }
     },
     {
       "key": "qist-xiaosa_豆瓣",
@@ -8748,7 +8726,7 @@
       "ext": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js/奇珍异兽.js"
     },
     {
-      "key": "noimank_drpy_js_菜狗",
+      "key": "drpy_js_菜狗",
       "name": "💥搜狗",
       "type": 3,
       "api": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js",
