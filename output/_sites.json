@@ -1923,12 +1923,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.09"
-    },
-    {
-      "source": "easy",
-      "key": "预告",
-      "name": "新映 | 预告"
+      "name": "本机影库 | 12.11"
     },
     {
       "source": "easy",
@@ -2009,6 +2004,11 @@
       "source": "easy",
       "key": "茉莉",
       "name": "素馨 | 4K"
+    },
+    {
+      "source": "easy",
+      "key": "泡沫",
+      "name": "泡泡 | 4K"
     },
     {
       "source": "easy",
@@ -2282,11 +2282,6 @@
     },
     {
       "source": "easy",
-      "key": "骚火影视",
-      "name": "烈焰 | 影视"
-    },
-    {
-      "source": "easy",
       "key": "爱看机器人",
       "name": "喜观 | 影视"
     },
@@ -2329,6 +2324,11 @@
       "source": "easy",
       "key": "漫国动漫",
       "name": "漫画邦 | 动漫"
+    },
+    {
+      "source": "easy",
+      "key": "荐片",
+      "name": "荐片 | 磁力"
     },
     {
       "source": "easy",
@@ -4607,11 +4607,6 @@
     },
     {
       "source": "qist",
-      "key": "卧龙资源",
-      "name": "影视 • 卧龙资源[直连]"
-    },
-    {
-      "source": "qist",
       "key": "U酷资源風",
       "name": "影视 • 尤酷[直连]"
     },
@@ -4627,21 +4622,6 @@
     },
     {
       "source": "qist",
-      "key": "金蝉采集",
-      "name": "影视 • 金蝉"
-    },
-    {
-      "source": "qist",
-      "key": "小绵阳采集",
-      "name": "影视 • 小绵阳"
-    },
-    {
-      "source": "qist",
-      "key": "789采集",
-      "name": "789采集"
-    },
-    {
-      "source": "qist",
       "key": "率率",
       "name": "影视 • 率率[直连]"
     },
@@ -4654,6 +4634,31 @@
       "source": "qist",
       "key": "暴風",
       "name": "影视 • 暴風[直连]"
+    },
+    {
+      "source": "qist",
+      "key": "juliang",
+      "name": "影视 • 巨量"
+    },
+    {
+      "source": "qist",
+      "key": "wujin",
+      "name": "影视 • 无尽"
+    },
+    {
+      "source": "qist",
+      "key": "modu",
+      "name": "影视 • 魔都"
+    },
+    {
+      "source": "qist",
+      "key": "zy360",
+      "name": "影视 • 360"
+    },
+    {
+      "source": "qist",
+      "key": "zuidazy",
+      "name": "影视 • 最大"
     },
     {
       "source": "qist",
