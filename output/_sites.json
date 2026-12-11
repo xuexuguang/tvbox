@@ -4217,6 +4217,11 @@
     },
     {
       "source": "qist",
+      "key": "泡沫",
+      "name": "泡沫 • 4K"
+    },
+    {
+      "source": "qist",
       "key": "爱盼",
       "name": "爱盼 • 4K"
     },
@@ -4309,11 +4314,6 @@
       "source": "qist",
       "key": "金牌影视",
       "name": "金牌 • 影视"
-    },
-    {
-      "source": "qist",
-      "key": "骚火影视",
-      "name": "骚火 • 影视"
     },
     {
       "source": "qist",
@@ -4742,11 +4742,6 @@
     },
     {
       "source": "qist-xiaosa",
-      "key": "预告",
-      "name": "新片 • 预告"
-    },
-    {
-      "source": "qist-xiaosa",
       "key": "热播影视",
       "name": "热播 • APP"
     },
@@ -4922,6 +4917,11 @@
     },
     {
       "source": "qist-xiaosa",
+      "key": "泡沫",
+      "name": "泡沫 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
       "key": "爱盼",
       "name": "爱盼 • 4K"
     },
@@ -5014,11 +5014,6 @@
       "source": "qist-xiaosa",
       "key": "金牌影视",
       "name": "金牌 • 影视"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "骚火影视",
-      "name": "骚火 • 影视"
     },
     {
       "source": "qist-xiaosa",
