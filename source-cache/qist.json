@@ -1,7 +1,7 @@
 {
   "origin": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
   "data": {
-    "spider": "./jar/spider.jar;md5;8ff7932639139ed592c55aacec6b5bc0",
+    "spider": "./jar/spider.jar;md5;2656d2c42dbc2c3a6e0fa432b688375c",
     "lives": [
       {
         "name": "live",
@@ -296,7 +296,7 @@
         "type": 3,
         "api": "csp_AppV7",
         "ext": {
-          "host": "http://app2.dsx.ac/ndsx.php",
+          "host": "http://appp.dsx.ac/ndsx.php",
           "version": "4.0.6",
           "version_number": "4006",
           "pk_id": "com.qdsj.zxt.hzjc",
