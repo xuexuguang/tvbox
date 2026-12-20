@@ -649,6 +649,14 @@
       "changeable": 0
     },
     {
+      "key": "BookYunTing",
+      "name": "🎃‍小云┃听书🎃",
+      "type": 3,
+      "api": "csp_BookYunTingGuard",
+      "searchable": 1,
+      "changeable": 0
+    },
+    {
       "key": "ChildrenAiBaoBao",
       "name": "👼宝宝┃儿歌👼",
       "type": 3,
