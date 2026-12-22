@@ -1923,7 +1923,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.20-2"
+      "name": "本机影库 | 12.21"
     },
     {
       "source": "easy",
@@ -1949,11 +1949,6 @@
       "source": "easy",
       "key": "闪电",
       "name": "惊雷 | 4K"
-    },
-    {
-      "source": "easy",
-      "key": "蜡笔",
-      "name": "彩笔 | 4K"
     },
     {
       "source": "easy",
@@ -2042,8 +2037,13 @@
     },
     {
       "source": "easy",
-      "key": "一起看影视",
-      "name": "共赏 | 免扫4K"
+      "key": "一起影视",
+      "name": "一起看 | 免扫4K"
+    },
+    {
+      "source": "easy",
+      "key": "天鹅",
+      "name": "‌鸿鹄 | 免扫4K"
     },
     {
       "source": "easy",
@@ -2059,11 +2059,6 @@
       "source": "easy",
       "key": "多多影视",
       "name": "满满 | 免扫4K"
-    },
-    {
-      "source": "easy",
-      "key": "大马猴影视",
-      "name": "巨猿 | 免扫4K"
     },
     {
       "source": "easy",
@@ -2294,11 +2289,6 @@
       "source": "easy",
       "key": "番社动漫",
       "name": "动漫社 | 动漫"
-    },
-    {
-      "source": "easy",
-      "key": "赏月动漫",
-      "name": "望月 | 动漫"
     },
     {
       "source": "easy",
