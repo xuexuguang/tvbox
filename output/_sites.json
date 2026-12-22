@@ -1923,7 +1923,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.21"
+      "name": "本机影库 | 12.22"
     },
     {
       "source": "easy",
@@ -1952,7 +1952,7 @@
     },
     {
       "source": "easy",
-      "key": "多多",
+      "key": "多多4K",
       "name": "满满 | 4K"
     },
     {
@@ -2057,13 +2057,13 @@
     },
     {
       "source": "easy",
-      "key": "多多影视",
-      "name": "满满 | 免扫4K"
+      "key": "韩圈",
+      "name": "韩流 | 免扫4K"
     },
     {
       "source": "easy",
-      "key": "韩圈",
-      "name": "韩流 | 免扫4K"
+      "key": "多多apk",
+      "name": "满满 | 免扫4K"
     },
     {
       "source": "easy",
@@ -4067,13 +4067,13 @@
     },
     {
       "source": "qist",
-      "key": "快映fox",
-      "name": "快映 • APP"
+      "key": "一起影视",
+      "name": "一起 • APP"
     },
     {
       "source": "qist",
-      "key": "一起影视",
-      "name": "一起 • APP"
+      "key": "天鹅",
+      "name": "天鹅 • APP"
     },
     {
       "source": "qist",
@@ -4082,18 +4082,13 @@
     },
     {
       "source": "qist",
-      "key": "布布",
-      "name": "布布 • APP"
-    },
-    {
-      "source": "qist",
-      "key": "马猴影视",
-      "name": "马猴 • APP"
-    },
-    {
-      "source": "qist",
       "key": "韩圈",
       "name": "韩圈 • APP"
+    },
+    {
+      "source": "qist",
+      "key": "多多",
+      "name": "多多 • APP"
     },
     {
       "source": "qist",
@@ -4174,11 +4169,6 @@
       "source": "qist",
       "key": "木偶",
       "name": "木偶 • 4K"
-    },
-    {
-      "source": "qist",
-      "key": "蜡笔",
-      "name": "蜡笔 • 4K"
     },
     {
       "source": "qist",
@@ -4454,6 +4444,11 @@
       "source": "qist",
       "key": "趣盘",
       "name": "趣盘 • 搜索"
+    },
+    {
+      "source": "qist",
+      "key": "鬼鬼",
+      "name": "鬼鬼 • 搜索"
     },
     {
       "source": "qist",
@@ -4757,13 +4752,13 @@
     },
     {
       "source": "qist-xiaosa",
-      "key": "快映fox",
-      "name": "快映 • APP"
+      "key": "一起影视",
+      "name": "一起 • APP"
     },
     {
       "source": "qist-xiaosa",
-      "key": "一起影视",
-      "name": "一起 • APP"
+      "key": "天鹅",
+      "name": "天鹅 • APP"
     },
     {
       "source": "qist-xiaosa",
@@ -4772,18 +4767,13 @@
     },
     {
       "source": "qist-xiaosa",
-      "key": "布布",
-      "name": "布布 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "马猴影视",
-      "name": "马猴 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
       "key": "韩圈",
       "name": "韩圈 • APP"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "多多",
+      "name": "多多 • APP"
     },
     {
       "source": "qist-xiaosa",
@@ -4869,11 +4859,6 @@
       "source": "qist-xiaosa",
       "key": "木偶",
       "name": "木偶 • 4K"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "蜡笔",
-      "name": "蜡笔 • 4K"
     },
     {
       "source": "qist-xiaosa",
@@ -5159,6 +5144,11 @@
       "source": "qist-xiaosa",
       "key": "趣盘",
       "name": "趣盘 • 搜索"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "鬼鬼",
+      "name": "鬼鬼 • 搜索"
     },
     {
       "source": "qist-xiaosa",
