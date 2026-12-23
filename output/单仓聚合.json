@@ -649,6 +649,14 @@
       "changeable": 0
     },
     {
+      "key": "AnimeVivyTV",
+      "name": "🤡微微┃动漫🤡",
+      "type": 3,
+      "api": "csp_AnimeVivyTVGuard",
+      "searchable": 1,
+      "changeable": 0
+    },
+    {
       "key": "BookYunTing",
       "name": "🎃‍小云┃听书🎃",
       "type": 3,
@@ -2916,8 +2924,8 @@
       "quickSearch": 1,
       "ext": {
         "site": [
-          "https://www.hdmoli.me",
-          "https://www.hdmoli.org"
+          "https://www.hdmoli.com",
+          "https://www.hdmoli.pro"
         ]
       },
       "timeout": 60
@@ -3209,6 +3217,19 @@
         "dataIv": "oW5UxZ5kWVr1DI69",
         "init": "initV122",
         "ua": "okhttp/3.10.0"
+      }
+    },
+    {
+      "key": "星缘",
+      "name": "星缘 | 免扫4K",
+      "type": 3,
+      "api": "csp_AppGet",
+      "searchable": 1,
+      "changeable": 1,
+      "ext": {
+        "site": "https://ys.vidz.asia/yz.txt",
+        "dataKey": "29f93259f461f29c",
+        "dataIv": "29f93259f461f29c"
       }
     },
     {
