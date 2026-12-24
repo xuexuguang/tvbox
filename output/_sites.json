@@ -3,7 +3,7 @@
     {
       "source": "fantaiying",
       "key": "点我切源",
-      "name": "片单┃ <Fix所有>"
+      "name": "片单┃ <Fix瓜子>"
     },
     {
       "source": "fantaiying",
@@ -1928,7 +1928,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.23-1"
+      "name": "本机影库 | 12.24"
     },
     {
       "source": "easy",
@@ -2049,6 +2049,11 @@
       "source": "easy",
       "key": "天鹅",
       "name": "‌鸿鹄 | 免扫4K"
+    },
+    {
+      "source": "easy",
+      "key": "看剧么",
+      "name": "观剧么 | 免扫4K"
     },
     {
       "source": "easy",
@@ -4082,6 +4087,11 @@
     },
     {
       "source": "qist",
+      "key": "看么",
+      "name": "看么 • APP"
+    },
+    {
+      "source": "qist",
       "key": "咕噜",
       "name": "咕噜 • APP"
     },
@@ -4139,6 +4149,11 @@
       "source": "qist",
       "key": "蓝鸟",
       "name": "蓝鸟 • APP"
+    },
+    {
+      "source": "qist",
+      "key": "星缘",
+      "name": "星梦 • APP"
     },
     {
       "source": "qist",
@@ -4767,6 +4782,11 @@
     },
     {
       "source": "qist-xiaosa",
+      "key": "看么",
+      "name": "看么 • APP"
+    },
+    {
+      "source": "qist-xiaosa",
       "key": "咕噜",
       "name": "咕噜 • APP"
     },
@@ -4824,6 +4844,11 @@
       "source": "qist-xiaosa",
       "key": "蓝鸟",
       "name": "蓝鸟 • APP"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "星缘",
+      "name": "星梦 • APP"
     },
     {
       "source": "qist-xiaosa",
