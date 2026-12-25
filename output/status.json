@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 17:54:15",
+  "updated_at": "2026-12-26 07:18:15",
   "repo": "xuexuguang/tvbox",
   "sources": [
     {
@@ -8,7 +8,7 @@
       "ok": true,
       "used_url": "http://www.xn--sss604efuw.net/tv (JPEG解包)",
       "error": null,
-      "request_ms": 641
+      "request_ms": 967
     },
     {
       "id": "wangerxiao",
@@ -16,7 +16,7 @@
       "ok": true,
       "used_url": "https://d.kstore.dev/download/9280/wex.json",
       "error": null,
-      "request_ms": 907
+      "request_ms": 783
     },
     {
       "id": "laoliubei",
@@ -24,7 +24,7 @@
       "ok": true,
       "used_url": "https://raw.liucn.cc/box/m.json",
       "error": null,
-      "request_ms": 264
+      "request_ms": 265
     },
     {
       "id": "ouge",
@@ -40,7 +40,7 @@
       "ok": true,
       "used_url": "https://15318.kstore.space/easytv.jpg",
       "error": null,
-      "request_ms": 556
+      "request_ms": 440
     },
     {
       "id": "xiaohezi",
@@ -48,7 +48,7 @@
       "ok": true,
       "used_url": "http://xhztv.top/xhz/",
       "error": null,
-      "request_ms": 377
+      "request_ms": 362
     },
     {
       "id": "aowu",
@@ -56,7 +56,7 @@
       "ok": true,
       "used_url": "https://9763.kstore.vip/aowu.json",
       "error": null,
-      "request_ms": 605
+      "request_ms": 778
     },
     {
       "id": "hezimi",
@@ -80,7 +80,7 @@
       "ok": true,
       "used_url": "https://jihulab.com/z-blog/xh2/-/raw/main/t.json",
       "error": null,
-      "request_ms": 712
+      "request_ms": 438
     },
     {
       "id": "qist",
@@ -88,7 +88,7 @@
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
       "error": null,
-      "request_ms": 126
+      "request_ms": 58
     },
     {
       "id": "qist-xiaosa",
@@ -96,7 +96,7 @@
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/api.json",
       "error": null,
-      "request_ms": 165
+      "request_ms": 126
     },
     {
       "id": "fish",
@@ -104,7 +104,7 @@
       "ok": true,
       "used_url": "https://6800.kstore.vip/fish.json",
       "error": null,
-      "request_ms": 471
+      "request_ms": 444
     },
     {
       "id": "noimank",
@@ -112,7 +112,7 @@
       "ok": true,
       "used_url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json",
       "error": null,
-      "request_ms": 160
+      "request_ms": 112
     },
     {
       "id": "fongmi",
@@ -120,7 +120,7 @@
       "ok": true,
       "used_url": "https://www.252035.xyz/z/FongMi.json",
       "error": null,
-      "request_ms": 519
+      "request_ms": 533
     },
     {
       "id": "dongli",

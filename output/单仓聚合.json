@@ -5867,6 +5867,15 @@
       "changeable": 1
     },
     {
+      "key": "qist_咕噜",
+      "name": "咕噜 • APP",
+      "type": 3,
+      "api": "./py/咕噜.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
+    },
+    {
       "key": "qist_热播影视",
       "name": "热播 • APP",
       "type": 3,
@@ -5904,15 +5913,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
-    },
-    {
-      "key": "qist_咕噜",
-      "name": "咕噜 • APP",
-      "type": 3,
-      "api": "csp_Gulu",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
     },
     {
       "key": "qist_韩圈",
