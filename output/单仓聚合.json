@@ -9647,7 +9647,6 @@
       "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
       "logo": "https://logo.wyfc.qzz.io/{name}.png"
     },
-    {},
     {
       "name": "superiptv",
       "type": 0,
