@@ -1928,7 +1928,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.26"
+      "name": "本机影库 | 12.27-3"
     },
     {
       "source": "easy",
@@ -4232,11 +4232,6 @@
     },
     {
       "source": "qist",
-      "key": "搬运",
-      "name": "搬运 • 4K"
-    },
-    {
-      "source": "qist",
       "key": "指南",
       "name": "指南 • 4K"
     },
@@ -4249,6 +4244,21 @@
       "source": "qist",
       "key": "泡沫",
       "name": "泡沫 • 4K"
+    },
+    {
+      "source": "qist",
+      "key": "六维",
+      "name": "六维 • 4K"
+    },
+    {
+      "source": "qist",
+      "key": "搬运",
+      "name": "搬运 • 4K"
+    },
+    {
+      "source": "qist",
+      "key": "港湾",
+      "name": "港湾 • 4K"
     },
     {
       "source": "qist",
@@ -4302,11 +4312,6 @@
     },
     {
       "source": "qist",
-      "key": "果果短剧",
-      "name": "果果 • 短剧"
-    },
-    {
-      "source": "qist",
       "key": "看剧",
       "name": "看剧 • 影视"
     },
@@ -4352,11 +4357,6 @@
     },
     {
       "source": "qist",
-      "key": "赏月动漫",
-      "name": "赏月 • 动漫"
-    },
-    {
-      "source": "qist",
       "key": "稀饭动漫",
       "name": "稀饭 • 动漫"
     },
@@ -4384,11 +4384,6 @@
       "source": "qist",
       "key": "荐片",
       "name": "荐片 • 磁力"
-    },
-    {
-      "source": "qist",
-      "key": "New6v",
-      "name": "New6V • 磁力"
     },
     {
       "source": "qist",
@@ -4932,11 +4927,6 @@
     },
     {
       "source": "qist-xiaosa",
-      "key": "搬运",
-      "name": "搬运 • 4K"
-    },
-    {
-      "source": "qist-xiaosa",
       "key": "指南",
       "name": "指南 • 4K"
     },
@@ -4949,6 +4939,21 @@
       "source": "qist-xiaosa",
       "key": "泡沫",
       "name": "泡沫 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "六维",
+      "name": "六维 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "搬运",
+      "name": "搬运 • 4K"
+    },
+    {
+      "source": "qist-xiaosa",
+      "key": "港湾",
+      "name": "港湾 • 4K"
     },
     {
       "source": "qist-xiaosa",
@@ -4999,11 +5004,6 @@
       "source": "qist-xiaosa",
       "key": "星芽短剧",
       "name": "星芽 • 短剧"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "果果短剧",
-      "name": "果果 • 短剧"
     },
     {
       "source": "qist-xiaosa",
@@ -5062,11 +5062,6 @@
     },
     {
       "source": "qist-xiaosa",
-      "key": "赏月动漫",
-      "name": "赏月 • 动漫"
-    },
-    {
-      "source": "qist-xiaosa",
       "key": "稀饭动漫",
       "name": "稀饭 • 动漫"
     },
@@ -5094,11 +5089,6 @@
       "source": "qist-xiaosa",
       "key": "荐片",
       "name": "荐片 • 磁力"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "New6v",
-      "name": "New6V • 磁力"
     },
     {
       "source": "qist-xiaosa",
