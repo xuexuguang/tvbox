@@ -7494,19 +7494,25 @@
       "timeout": 60
     },
     {
-      "key": "qist_搬运",
-      "name": "搬运 • 4K",
-      "type": 3,
-      "api": "csp_BanYunDao",
-      "searchable": 1,
-      "quickSearch": 1,
-      "timeout": 60
-    },
-    {
       "key": "港湾",
       "name": "港湾 • 4K",
       "type": 3,
       "api": "csp_DianYingG",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://www.dyg123.net",
+          "https://www.dyg123.cc"
+        ]
+      },
+      "timeout": 60
+    },
+    {
+      "key": "qist_搬运",
+      "name": "搬运 • 4K",
+      "type": 3,
+      "api": "csp_BanYunDao",
       "searchable": 1,
       "quickSearch": 1,
       "timeout": 60
@@ -7673,6 +7679,14 @@
       "filterable": 0
     },
     {
+      "key": "微微动漫",
+      "name": "微微 • 动漫",
+      "type": 3,
+      "api": "csp_AnimeVivy",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
       "key": "qist_荐片",
       "name": "荐片 • 磁力",
       "api": "csp_JianPian",
@@ -7688,15 +7702,6 @@
       "name": "美剧迷 • 磁力",
       "type": 3,
       "api": "csp_MeijuMi",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "qist_电影港",
-      "name": "电影港 • 磁力",
-      "type": 3,
-      "api": "csp_DianYingG",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
@@ -8679,19 +8684,25 @@
       "timeout": 60
     },
     {
-      "key": "qist-xiaosa_搬运",
-      "name": "搬运 • 4K",
-      "type": 3,
-      "api": "csp_BanYunDao",
-      "searchable": 1,
-      "quickSearch": 1,
-      "timeout": 60
-    },
-    {
       "key": "qist-xiaosa_港湾",
       "name": "港湾 • 4K",
       "type": 3,
       "api": "csp_DianYingG",
+      "searchable": 1,
+      "quickSearch": 1,
+      "ext": {
+        "site": [
+          "https://www.dyg123.net",
+          "https://www.dyg123.cc"
+        ]
+      },
+      "timeout": 60
+    },
+    {
+      "key": "qist-xiaosa_搬运",
+      "name": "搬运 • 4K",
+      "type": 3,
+      "api": "csp_BanYunDao",
       "searchable": 1,
       "quickSearch": 1,
       "timeout": 60
@@ -8874,6 +8885,14 @@
       "filterable": 0
     },
     {
+      "key": "qist-xiaosa_微微动漫",
+      "name": "微微 • 动漫",
+      "type": 3,
+      "api": "csp_AnimeVivy",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
       "key": "qist-xiaosa_荐片",
       "name": "荐片 • 磁力",
       "api": "csp_JianPian",
@@ -8889,15 +8908,6 @@
       "name": "美剧迷 • 磁力",
       "type": 3,
       "api": "csp_MeijuMi",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
-      "key": "qist-xiaosa_电影港",
-      "name": "电影港 • 磁力",
-      "type": 3,
-      "api": "csp_DianYingG",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
