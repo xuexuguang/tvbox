@@ -1928,7 +1928,7 @@
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.27-3"
+      "name": "本机影库 | 12.28"
     },
     {
       "source": "easy",
@@ -1937,198 +1937,213 @@
     },
     {
       "source": "easy",
+      "key": "荣荣资源",
+      "name": "荣荣影视 | 网盘"
+    },
+    {
+      "source": "easy",
       "key": "玩偶",
-      "name": "布偶 | 4K"
+      "name": "布偶 | 网盘"
     },
     {
       "source": "easy",
       "key": "快映",
-      "name": "速映 | 4K"
+      "name": "速映 | 网盘"
     },
     {
       "source": "easy",
       "key": "木偶",
-      "name": "傀儡 | 4K"
+      "name": "傀儡 | 网盘"
     },
     {
       "source": "easy",
       "key": "闪电",
-      "name": "惊雷 | 4K"
+      "name": "惊雷 | 网盘"
     },
     {
       "source": "easy",
       "key": "多多4K",
-      "name": "满满 | 4K"
+      "name": "满满 | 网盘"
     },
     {
       "source": "easy",
       "key": "虎斑",
-      "name": "虎纹 | 4K"
+      "name": "虎纹 | 网盘"
     },
     {
       "source": "easy",
       "key": "讴歌",
-      "name": "颂歌 | 4K"
+      "name": "颂歌 | 网盘"
     },
     {
       "source": "easy",
       "key": "花卷",
-      "name": "花馍 | 4K"
+      "name": "花馍 | 网盘"
     },
     {
       "source": "easy",
       "key": "种子",
-      "name": "籽粒 | 4K"
+      "name": "籽粒 | 网盘"
     },
     {
       "source": "easy",
       "key": "立播",
-      "name": "立即播 | 4K"
+      "name": "立即播 | 网盘"
+    },
+    {
+      "source": "easy",
+      "key": "New6v",
+      "name": "6V | 网盘"
+    },
+    {
+      "source": "easy",
+      "key": "电影港",
+      "name": "影埠 | 网盘"
     },
     {
       "source": "easy",
       "key": "搬运",
-      "name": "货运 | 4K"
+      "name": "货运 | 网盘"
     },
     {
       "source": "easy",
       "key": "指南",
-      "name": "罗盘 | 4K"
+      "name": "罗盘 | 网盘"
     },
     {
       "source": "easy",
       "key": "小丑",
-      "name": "丑角 | 4K"
+      "name": "丑角 | 网盘"
     },
     {
       "source": "easy",
       "key": "茉莉",
-      "name": "素馨 | 4K"
+      "name": "素馨 | 网盘"
     },
     {
       "source": "easy",
       "key": "泡沫",
-      "name": "泡泡 | 4K"
+      "name": "泡泡 | 网盘"
     },
     {
       "source": "easy",
       "key": "爱盼",
-      "name": "期盼 | 4K"
+      "name": "期盼 | 网盘"
     },
     {
       "source": "easy",
       "key": "移动",
-      "name": "迁徙 | 4K"
+      "name": "迁徙 | 网盘"
     },
     {
       "source": "easy",
       "key": "即刻",
-      "name": "即时 | 4K"
+      "name": "即时 | 网盘"
     },
     {
       "source": "easy",
       "key": "双星",
-      "name": "双子星 | 4K"
+      "name": "双子星 | 网盘"
     },
     {
       "source": "easy",
       "key": "河豚影视",
-      "name": "气泡鱼 | 免扫4K"
+      "name": "气泡鱼 | APP"
     },
     {
       "source": "easy",
       "key": "热播影视",
-      "name": "热映 | 免扫4K"
+      "name": "热映 | APP"
     },
     {
       "source": "easy",
       "key": "一起影视",
-      "name": "一起看 | 免扫4K"
+      "name": "一起看 | APP"
     },
     {
       "source": "easy",
       "key": "天鹅",
-      "name": "‌鸿鹄 | 免扫4K"
+      "name": "‌鸿鹄 | APP"
     },
     {
       "source": "easy",
       "key": "看剧么",
-      "name": "观剧么 | 免扫4K"
+      "name": "观剧么 | APP"
     },
     {
       "source": "easy",
       "key": "咕噜",
-      "name": "轱辘 | 免扫4K"
+      "name": "轱辘 | APP"
     },
     {
       "source": "easy",
       "key": "极影",
-      "name": "极致 | 免扫4K"
+      "name": "极致 | APP"
     },
     {
       "source": "easy",
       "key": "韩圈",
-      "name": "韩流 | 免扫4K"
+      "name": "韩流 | APP"
     },
     {
       "source": "easy",
       "key": "多多apk",
-      "name": "满满 | 免扫4K"
+      "name": "满满 | APP"
     },
     {
       "source": "easy",
       "key": "师兄",
-      "name": "大徒弟 | 免扫4K"
+      "name": "大徒弟 | APP"
     },
     {
       "source": "easy",
       "key": "剧圈99",
-      "name": "剧坛 | 免扫4K"
+      "name": "剧坛 | APP"
     },
     {
       "source": "easy",
       "key": "半日99",
-      "name": "半日暇 | 免扫4K"
+      "name": "半日暇 | APP"
     },
     {
       "source": "easy",
       "key": "天堂",
-      "name": "影乐园 | 免扫4K"
+      "name": "影乐园 | APP"
     },
     {
       "source": "easy",
       "key": "苹果",
-      "name": "青苹 | 免扫4K"
+      "name": "青苹 | APP"
     },
     {
       "source": "easy",
       "key": "橘汁",
-      "name": "橘浆 | 免扫4K"
+      "name": "橘浆 | APP"
     },
     {
       "source": "easy",
       "key": "华谊",
-      "name": "华友 | 免扫4K"
+      "name": "华友 | APP"
     },
     {
       "source": "easy",
       "key": "蓝鹰",
-      "name": "苍鹰 | 免扫4K"
+      "name": "苍鹰 | APP"
     },
     {
       "source": "easy",
       "key": "蓝鸟",
-      "name": "青鸟 | 免扫4K"
+      "name": "青鸟 | APP"
     },
     {
       "source": "easy",
       "key": "星缘",
-      "name": "星缘 | 免扫4K"
+      "name": "星缘 | APP"
     },
     {
       "source": "easy",
       "key": "魔方",
-      "name": "幻方 | 免扫4K"
+      "name": "幻方 | APP"
     },
     {
       "source": "easy",
@@ -2138,7 +2153,7 @@
     {
       "source": "easy",
       "key": "腾讯视频",
-      "name": "📺️企鹅 | 官方"
+      "name": "🐧企鹅 | 官方"
     },
     {
       "source": "easy",
@@ -2148,7 +2163,7 @@
     {
       "source": "easy",
       "key": "优酷视频",
-      "name": "📺️优裤 | 官方"
+      "name": "🩳优裤 | 官方"
     },
     {
       "source": "easy",
@@ -2252,11 +2267,6 @@
     },
     {
       "source": "easy",
-      "key": "果果短剧",
-      "name": "果实 | 短剧"
-    },
-    {
-      "source": "easy",
       "key": "看剧",
       "name": "观剧 | 影视"
     },
@@ -2307,6 +2317,11 @@
     },
     {
       "source": "easy",
+      "key": "薇薇动漫",
+      "name": "薇薇 | 动漫"
+    },
+    {
+      "source": "easy",
       "key": "稀饭动漫",
       "name": "米粥 | 动漫"
     },
@@ -2337,11 +2352,6 @@
     },
     {
       "source": "easy",
-      "key": "New6v",
-      "name": "新6V | 磁力"
-    },
-    {
-      "source": "easy",
       "key": "美剧迷",
       "name": "美剧痴 | 磁力"
     },
@@ -2349,11 +2359,6 @@
       "source": "easy",
       "key": "迅雷吧",
       "name": "疾雷吧 | 磁力"
-    },
-    {
-      "source": "easy",
-      "key": "电影港",
-      "name": "影埠 | 磁力"
     },
     {
       "source": "easy",
@@ -3337,8 +3342,8 @@
     },
     {
       "source": "aowu",
-      "key": "DMxifan",
-      "name": "🐱┃新帆┃动漫"
+      "key": "DMcyc",
+      "name": "🐱┃次元┃动漫"
     },
     {
       "source": "aowu",
