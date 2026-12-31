@@ -1923,7 +1923,7 @@
     {
       "source": "easy",
       "key": "配置中心",
-      "name": "配置中心 | 本接口免费"
+      "name": "配置中心 | 2027新年快乐"
     },
     {
       "source": "easy",
@@ -4429,6 +4429,31 @@
       "source": "qist",
       "key": "咕噜",
       "name": "咕噜 • APP"
+    },
+    {
+      "source": "qist",
+      "key": "dushe",
+      "name": "毒舌 • 电影"
+    },
+    {
+      "source": "qist",
+      "key": "kkys",
+      "name": "可可 • 影视"
+    },
+    {
+      "source": "qist",
+      "key": "yangguang",
+      "name": "阳光 • 影视"
+    },
+    {
+      "source": "qist",
+      "key": "fqdm",
+      "name": "番茄 • 动漫"
+    },
+    {
+      "source": "qist",
+      "key": "fantuansjz",
+      "name": "饭团 • 影视"
     },
     {
       "source": "qist",
