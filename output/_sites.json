@@ -1923,12 +1923,12 @@
     {
       "source": "easy",
       "key": "配置中心",
-      "name": "配置中心 | 2027新年快乐"
+      "name": "配置中心 | 元旦快乐"
     },
     {
       "source": "easy",
       "key": "本地",
-      "name": "本机影库 | 12.28"
+      "name": "本机影库 | 01.01"
     },
     {
       "source": "easy",
@@ -2057,21 +2057,6 @@
     },
     {
       "source": "easy",
-      "key": "一起影视",
-      "name": "一起看 | APP"
-    },
-    {
-      "source": "easy",
-      "key": "天鹅",
-      "name": "‌鸿鹄 | APP"
-    },
-    {
-      "source": "easy",
-      "key": "看剧么",
-      "name": "观剧么 | APP"
-    },
-    {
-      "source": "easy",
       "key": "咕噜",
       "name": "轱辘 | APP"
     },
@@ -2089,11 +2074,6 @@
       "source": "easy",
       "key": "多多apk",
       "name": "满满 | APP"
-    },
-    {
-      "source": "easy",
-      "key": "师兄",
-      "name": "大徒弟 | APP"
     },
     {
       "source": "easy",
@@ -3153,7 +3133,7 @@
     {
       "source": "aowu",
       "key": "Douban",
-      "name": "🔥┃豆瓣┃主线：http://嗷呜cc/tv"
+      "name": "🔥┃豆瓣┃推荐"
     },
     {
       "source": "aowu",
@@ -4462,21 +4442,6 @@
     },
     {
       "source": "qist",
-      "key": "一起影视",
-      "name": "一起 • APP"
-    },
-    {
-      "source": "qist",
-      "key": "天鹅",
-      "name": "天鹅 • APP"
-    },
-    {
-      "source": "qist",
-      "key": "看么",
-      "name": "看么 • APP"
-    },
-    {
-      "source": "qist",
       "key": "韩圈",
       "name": "韩圈 • APP"
     },
@@ -4484,11 +4449,6 @@
       "source": "qist",
       "key": "多多",
       "name": "多多 • APP"
-    },
-    {
-      "source": "qist",
-      "key": "师兄",
-      "name": "师兄 • APP"
     },
     {
       "source": "qist",
@@ -4729,11 +4689,6 @@
       "source": "qist",
       "key": "番社动漫",
       "name": "番社 • 动漫"
-    },
-    {
-      "source": "qist",
-      "key": "微微动漫",
-      "name": "微微 • 动漫"
     },
     {
       "source": "qist",
@@ -5128,7 +5083,7 @@
     {
       "source": "qist-xiaosa",
       "key": "豆瓣",
-      "name": "豆瓣 • 首页"
+      "name": "元旦 • 快乐"
     },
     {
       "source": "qist-xiaosa",
@@ -5147,21 +5102,6 @@
     },
     {
       "source": "qist-xiaosa",
-      "key": "一起影视",
-      "name": "一起 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "天鹅",
-      "name": "天鹅 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "看么",
-      "name": "看么 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
       "key": "咕噜",
       "name": "咕噜 • APP"
     },
@@ -5174,11 +5114,6 @@
       "source": "qist-xiaosa",
       "key": "多多",
       "name": "多多 • APP"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "师兄",
-      "name": "师兄 • APP"
     },
     {
       "source": "qist-xiaosa",
@@ -5434,11 +5369,6 @@
       "source": "qist-xiaosa",
       "key": "番社动漫",
       "name": "番社 • 动漫"
-    },
-    {
-      "source": "qist-xiaosa",
-      "key": "微微动漫",
-      "name": "微微 • 动漫"
     },
     {
       "source": "qist-xiaosa",
